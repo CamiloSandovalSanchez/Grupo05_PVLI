@@ -3,8 +3,6 @@ import AttackHandler from "./attackhandler.js";
 // Clase con el ataque por defecto del juego.
 export default class MultiAttack extends AttackHandler
 {
-    #multiAttackTargets = [];
-    #multiAttackInfos = [];
     constructor(attack, attackCooldown)
     {
         super(attack, attackCooldown);
@@ -18,13 +16,12 @@ export default class MultiAttack extends AttackHandler
         // Si estamos en la posición de en medio, atacamos a las 3 bestias enemigas
         if (attackPosition === 2)
         {
-            //for (let i = 0; i < 3; i++) this.#multiAttackTargets.push(i+1);
-            //this._attackInfo.multiAttackSetter(this.#multiAttackTargets);
-            //this.doMultiAttack(this._attackInfo);
             for (let i = 0; i < 3; i++){
                 this._attackInfo.setAttackTarget(i+1);
                 this.doAttack(this._attackInfo);
             }
+            // TODO: solo un ataque puede darle el líder
+            // Arreglar los errores de los multiattacks y el líder
         }
         else
         {

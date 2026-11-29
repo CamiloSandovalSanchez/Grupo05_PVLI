@@ -183,11 +183,20 @@ export default class Beast
         let attackInfo = event.detail;
         if (attackInfo instanceof AttackInfo)
         {
-            if (this.#rivalPentagon !== null) {
-                this.#rivalPentagon.attackPosition(attackInfo); 
-                this.activateanim(1, 1000);
+            if (attackInfo.getAttackEnemy()){
+                if (this.#rivalPentagon !== null) {
+                    this.#rivalPentagon.attackPosition(attackInfo); 
+                    this.activateanim(1, 1000);
+                }
+                else console.error("Una Beast ha intentado atacar antes de recibir el setRivalPentagon(). No podrá atacar.");
             }
-            else console.error("Una Beast ha intentado atacar antes de recibir el setRivalPentagon(). No podrá atacar.");
+            else{
+                if (this.#pentagon !== null) {
+                    this.#pentagon.attackPosition(attackInfo); 
+                    this.activateanim(1, 1000);
+                }
+                else console.error("Una Beast ha intentado atacar antes de recibir el setPlayerPentagon(). No podrá atacar.");
+            }
         }
         else console.error("Una Beast no ha recibido un objeto AttackInfo en la escucha onAttack. No podrá acabar de atacar");
     }
