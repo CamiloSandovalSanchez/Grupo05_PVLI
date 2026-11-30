@@ -57,6 +57,10 @@ export default class AttackInfo
         
         if (typeof attackEnemy === "boolean") this.#attackEnemy = attackEnemy;
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"attackEnemy\" no booleano.");
+
+        // Suscripción al evento de cambio de daño.
+        // Podrá ser útil en el futuro para la implementación de las herramientas así que lo dejo aquí
+        // this.addEventListener("addAttack",(event) => this.addAttack(event));
     }
 
     /* -- Getters -- */
@@ -108,6 +112,13 @@ export default class AttackInfo
     }
 
     /* -- Setters -- */
+
+    // Método para cambiar la estadística de ataque de esta bestia
+    addAttack(value){
+        if (typeof value === "number" && (this.#damage + value) >= 0) this.#damage += value;
+        else throw new TypeError("El argumento introducido en el cambio de ataque no es compatible");
+    }
+
     // Método para establecer el #attackTarget.
     setAttackTarget(attackTarget)
     {
@@ -122,8 +133,15 @@ export default class AttackInfo
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"attackOrigin\" incorrecto.");
     }
 
-    setTargetPentagon(target){
-        if(target instanceof Boolean) this.#attackEnemy = target;
+    // Método para establecer el pentágono a atacar
+    setTargetEnemyPentagon(target){
+        if(typeof target === "boolean") this.#attackEnemy = target;
+        else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"target\" incorrecto.");
+    }
+
+    // Método para establecer si la bestia cambia a poder atacar al líder o no
+    setcanHurtLeader(bool){
+        if(typeof bool === "boolean") this.#canHurtLeader = bool;
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"target\" incorrecto.");
     }
 }

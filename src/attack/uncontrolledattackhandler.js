@@ -1,6 +1,7 @@
 import AttackHandler from "./attackhandler.js";
 
 // Clase con el ataque por defecto del juego.
+// Script exclusivo de bloodbath
 export default class UncontrolledAttack extends AttackHandler
 {
     constructor(attack, attackCooldown)
@@ -13,16 +14,33 @@ export default class UncontrolledAttack extends AttackHandler
     {
         let attackPosition = this._attackInfo.getAttackOrigin();
         if(attackPosition >= 1 && attackPosition <= 3){
-            this._attackInfo.setTargetPentagon(true);
+
+            // En caso de que la haya perdido le devolvemos la propiedad de poder atacar al líder
+            this._attackInfo.setcanHurtLeader(true);
+
+            // Atacamos como el ataque por defecto
+            this._attackInfo.setTargetEnemyPentagon(true);
             this._attackInfo.setAttackTarget(attackPosition);
             this.doAttack(this._attackInfo);
         }
         else{
             for (let i = 0; i < 5; i++){
-                this._attackInfo.setAttackTarget(false);
+
+                // Desactivamos que esta bestia pueda atacar al líder
+                this._attackInfo.setcanHurtLeader(false);
+                
+                // Ataca a todo tu pentágono
+                this._attackInfo.setTargetEnemyPentagon(false);
                 this._attackInfo.setAttackTarget(i+1);
                 this.doAttack(this._attackInfo);
+
+                // Se cura a si mismo por cada ataque hecho a su pentágono
+                this.setAttackTarget(attackPosition);
+                this.doHeal(this._attackInfo.getDamage());
             }
+
+            // Aumenta su ataque después de hacer daño a tu pentágono
+            this._attackInfo.addAttack(5);
         }
     }
 

@@ -387,7 +387,7 @@ export default class EntityManager
         return new Beast(
                     new HasHealth(45, 5, elementDeath),
                     new UncontrolledAttack(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementDeath), 2000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.75, 'barco', 0),
+                    new SpriteContainer(this.#scene, 0, 0, 0.75, 'puff', 0),
                     new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
                     new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
     }

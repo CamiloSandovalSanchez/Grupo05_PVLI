@@ -37,6 +37,11 @@ export default class HasHealth extends EventTarget
         {
             throw new TypeError("Se ha intentado crear un objeto HasHealth con el parámetro \"element\" sin ser un elemento");
         }
+
+        // Suscripción al evento de cambio de defensa.
+        this.addEventListener("changeDef", (event) => {this.changeDefense(event)});
+
+
     }
 
     getCurrentHealth()
@@ -88,6 +93,12 @@ export default class HasHealth extends EventTarget
             else console.error("Se ha mandado al método heal() de un HasHealth una curación negativa. Se ignorará la curación");
         }
         else console.error("Se ha mandado al método heal() de un HasHealth un parámetro que no es un número. Se ignorará la curación.")
+    }
+
+    // Método de cambio de defensa de la bestia
+    changeDefense(value){
+        if (typeof value === "number" && (this.#defense + value) >= 0) this.#defense += value;
+        else throw new TypeError("El argumento introducido en el cambio de defensa no es compatible");
     }
 
     // Método de muerte del objeto con vida.

@@ -47,6 +47,8 @@ export default class Beast
         lifeObject.addEventListener("death", (event) => {this.onDeath(event)});
         // Suscripción al evento "attack" del attackObject.
         attackObject.addEventListener("attack",(event) => this.onAttack(event));
+        // Suscripción al evento "heal" del attackObject.
+        attackObject.addEventListener("heal",(event) => this.recieveHeal(event));
         
         this.#sprite.setDepth(2);
 
