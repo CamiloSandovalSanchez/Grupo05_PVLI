@@ -8,6 +8,8 @@ import SpriteContainer from '../render/spritecontainer.js';
 import HealthBar from '../render/filldisplay/healthbar.js';
 import BuildupBar from '../render/filldisplay/buildupbar.js';
 import TeamLeader from '../combat/teamleader.js';
+import GlobalAttack from '../attack/globalattackhandler.js';
+import UncontrolledAttack from '../attack/uncontrolledattackhandler.js';
 
 export default class EntityManager
 {
@@ -47,27 +49,29 @@ export default class EntityManager
         //VIDA: 5,
 
         //MUERTE: 6,
+        Bloodbath: [15,"DEATH"],
+
 
         //LIDERES: 7,
-        Janitor: 15,
+        Janitor: 16,
         
-        T1Enemy1: 16,
-        T1Enemy2: 17,
-        T1Enemy3: 18,
-        T1Enemy4: 19,
-        T1Enemy5: 20,
-        T1Enemy6: 21,
+        T1Enemy1: 17,
+        T1Enemy2: 18,
+        T1Enemy3: 19,
+        T1Enemy4: 20,
+        T1Enemy5: 21,
+        T1Enemy6: 22,
+    
+        T2Enemy1: 23,
+        T2Enemy2: 24,
+        T2Enemy3: 25,
+        T2Enemy4: 26,
         
-        T2Enemy1: 22,
-        T2Enemy2: 23,
-        T2Enemy3: 24,
-        T2Enemy4: 25,
-        
-        T3Enemy1: 26,
-        T3Enemy2: 27,
-        T3Enemy3: 28,
-        T3Enemy4: 29,
-        T3Enemy5: 30,
+        T3Enemy1: 27,
+        T3Enemy2: 28,
+        T3Enemy3: 29,
+        T3Enemy4: 30,
+        T3Enemy5: 31,
     });
     
     // Las exceciones ya son controladas a la hora de tratar de crear una bestia asi que no son necesarias en este manager
@@ -212,6 +216,9 @@ export default class EntityManager
     {
         switch(tag)
         {
+            case (EntityManager.tags.Bloodbath[0]):
+                return this.#loadBloodbath();
+
             default: 
                 console.error("no se ha encontrado a la bestia de muerte");
         }
@@ -298,7 +305,7 @@ export default class EntityManager
         let elementFire = new Element(Element.types.FIRE);
         return new Beast(
                     new HasHealth(120, 0, elementFire),//(HP, def)
-                    new MultiAttack(new AttackInfo(20, AttackInfo.attackTypes.NORMAL, elementFire), 5000),//(att)
+                    new MultiAttack(new AttackInfo(20, AttackInfo.attackTypes.NORMAL, elementFire, false), 5000),//(att)
                     new SpriteContainer(this.#scene, 0, 0, 0.7, 'cerbero', 0),
                     new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
                     new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
@@ -307,7 +314,7 @@ export default class EntityManager
         let elementAir = new Element(Element.types.AIR);
         return new Beast(
                     new HasHealth(50, 10, elementAir),
-                    new DeafultAttack(new AttackInfo(5, AttackInfo.attackTypes.NORMAL, elementAir), 5000),
+                    new GlobalAttack(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementAir), 5000),
                     new SpriteContainer(this.#scene, 0, 0, 0.7, 'hada', 0),
                     new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
                     new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
@@ -375,8 +382,13 @@ export default class EntityManager
                     new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
                     new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
     }
-
-    beastTagfromString(string){
-        return EntityManager.tags[string];
+    #loadBloodbath(){
+        let elementDeath = new Element(Element.types.DEATH);
+        return new Beast(
+                    new HasHealth(45, 5, elementDeath),
+                    new UncontrolledAttack(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementDeath), 2000),
+                    new SpriteContainer(this.#scene, 0, 0, 0.75, 'puff', 0),
+                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
+                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
     }
 }

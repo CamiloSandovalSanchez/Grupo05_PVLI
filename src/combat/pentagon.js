@@ -128,7 +128,7 @@ export default class Pentagon
     // Método para intentar rotar el pentágono. Puede fallar, devolviendo un booleano que indica su éxito.
     tryToRotate(direction)
     {
-        if (this.#tPassedSinceRotation >= this.#rotationCooldown) 
+        if (this.#tPassedSinceRotation >= this.#rotationCooldown && GameManager.instance.getBattleOn()) 
         {
             this.forceRotate(direction);
             return true;
@@ -187,7 +187,10 @@ export default class Pentagon
             if (this.#beasts[attack.getAttackTarget() - 1] === null || // si no hay bestia
              this.#beasts[attack.getAttackTarget() - 1].isDead() || // o si el objetivo ha muerto
               attack.getAttackType() === AttackInfo.attackTypes.DIRECT) // o si el tipo de ataque es directo
-                this.#leader.recieveHit(attack); // atacar al lider
+              {
+                if (attack.getCanHurtLeader())
+                    this.#leader.recieveHit(attack); // atacar al lider
+              }
                 
             else this.#beasts[attack.getAttackTarget() - 1].recieveHit(attack); // atacar a la bestia
         }

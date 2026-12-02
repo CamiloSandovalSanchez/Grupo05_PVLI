@@ -21,6 +21,9 @@ export default class AttackHandler extends EventTarget
 
         if (typeof attackCooldown === "number" && attackCooldown > 0) this.#attackCooldown = attackCooldown;
         else throw new TypeError("Se ha intentado crear un AttackHandler con el parámetro \"attackCooldown\" invalido");
+
+        // Suscripción al evento de cambio de cooldown.
+        this.addEventListener("changeBuildup", (event) => {this.changeBuildup(event)});
     }
 
     // Devuelve el cooldown entre ataques del objeto.
@@ -33,6 +36,12 @@ export default class AttackHandler extends EventTarget
     getBuildup()
     {
         return this.#attackBuildup;
+    }
+
+    // Método de cambio de la stat de buildup de esta bestia.
+    changeBuildup(value){
+        if (typeof value === "number" && (this.#attackBuildup + value) >= 1000) this.#attackBuildup += value;
+        else throw new TypeError("El argumento introducido en el cambio de buidup no es compatible");
     }
 
     // Actualiza la posición del objeto en el pentágono.
@@ -63,21 +72,17 @@ export default class AttackHandler extends EventTarget
         this.#attackBuildup = 0;
     }
 
-    // Método para añadir buildup al ataque.
-    addBuildup(extraBuildup)
-    {
-        if (typeof extraBuildup === "number")
-        {
-            this.#attackBuildup -= extraBuildup; 
-            // POR AHORA LO QUITO: SE PERMITE QUE EL BUILD-UP AUMENTE MÁS ALLÁ DEL COOLDOWN DE LA BESTIA; PUEDE SER NEGATIVO. if (this.#attackBuildup < 0 ) this.#attackBuildup = 0;
-        }
-    }
-
     // Método para lanzar el evento con el AttackInfo de la bestia.
     doAttack(attack)
     {
         if (attack instanceof AttackInfo) this.dispatchEvent(new CustomEvent("attack", {detail: attack}));
         else console.error("Se ha llamado a doAttack con un objeto que no era un AttackInfo. Se ignorará el ataque");
+    }
+
+    // Método de lanzamiento de evento para curar a la bestia.
+    doHeal(heal){
+        if (heal instanceof Number) this.dispatchEvent(new CustomEvent("heal", {detail: heal}));
+        else console.error("Se ha llamado a doHeal con una posición inválida. Se ignorará la curación");
     }
 
     // Método para atacar (Crea el AttackInfo y se lo envia a doAttack).

@@ -69,7 +69,7 @@ import RivalInfo from '../utility/rivalinfo.js';
 
         this.puff6 = this.EntityManager.spawnBeast(elementEarth, EntityManager.tags.Golem);
         
-        this.puff7 = this.EntityManager.spawnBeast(elementAir, EntityManager.tags.SmokePuff);
+        this.puff7 = this.EntityManager.spawnBeast(elementAir, EntityManager.tags.Hada);
 
         this.puff8 = this.EntityManager.spawnBeast(elementWater, EntityManager.tags.AquaBlob);
 

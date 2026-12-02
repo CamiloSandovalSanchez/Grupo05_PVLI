@@ -47,6 +47,8 @@ export default class Beast
         lifeObject.addEventListener("death", (event) => {this.onDeath(event)});
         // Suscripción al evento "attack" del attackObject.
         attackObject.addEventListener("attack",(event) => this.onAttack(event));
+        // Suscripción al evento "heal" del attackObject.
+        attackObject.addEventListener("heal",(event) => this.recieveHeal(event));
         
         this.#sprite.setDepth(2);
 
@@ -183,11 +185,20 @@ export default class Beast
         let attackInfo = event.detail;
         if (attackInfo instanceof AttackInfo)
         {
-            if (this.#rivalPentagon !== null) {
-                this.#rivalPentagon.attackPosition(attackInfo); 
-                this.activateanim(1, 1000);
+            if (attackInfo.getAttackEnemy()){
+                if (this.#rivalPentagon !== null) {
+                    this.#rivalPentagon.attackPosition(attackInfo); 
+                    this.activateanim(1, 1000);
+                }
+                else console.error("Una Beast ha intentado atacar antes de recibir el setRivalPentagon(). No podrá atacar.");
             }
-            else console.error("Una Beast ha intentado atacar antes de recibir el setRivalPentagon(). No podrá atacar.");
+            else{
+                if (this.#pentagon !== null) {
+                    this.#pentagon.attackPosition(attackInfo); 
+                    this.activateanim(1, 1000);
+                }
+                else console.error("Una Beast ha intentado atacar antes de recibir el setPlayerPentagon(). No podrá atacar.");
+            }
         }
         else console.error("Una Beast no ha recibido un objeto AttackInfo en la escucha onAttack. No podrá acabar de atacar");
     }
