@@ -659,7 +659,6 @@ import PosibleRivals from "../utility/posiblerivals.js";
                 aura.seleccionTier3Pendiente = false;
                 // Borra las opciones temporales del premio ya recogido
                 delete aura.opcionesTier3Pendientes;
-                // Guarda el estado del aura para que otras escenas puedan recuperarlo
                 this.registry.set('aura', aura);
             } else {
                 // Marca como recogida la recompensa normal de esta batalla
@@ -676,8 +675,7 @@ import PosibleRivals from "../utility/posiblerivals.js";
         // Lee el objeto compartido con el progreso actual del jugador
         const aura = this.registry.get('aura');
 
-        // En el nivel maximo termina sin seguir acumulando experiencia
-        if (aura.nivel >= 5) return;
+        if (aura.nivel >= 5) return;// En el nivel maximo termina sin seguir acumulando experiencia
 
         aura.experiencia += cantidad;
 
@@ -689,11 +687,9 @@ import PosibleRivals from "../utility/posiblerivals.js";
         while (aura.nivel < 5 && aura.experiencia >= experienciaNecesaria) {
             // Resta el coste de esta subida
             aura.experiencia -= experienciaNecesaria;
-            // Aumenta el nivel en uno
             aura.nivel += 1;
 
-            // Al llegar al nivel 3 entrega cinco almas, una sola vez al pasar por este nivel
-            // Esto podemos cambiarñp, por balanceo puede que 5 no sea una cantidad adecuada
+            // Esto podemos cambiarlo, por balanceo puede que 5 no sea una cantidad adecuada
             if (aura.nivel === 3) {
                 aura.almas += 5;
             }
@@ -713,7 +709,6 @@ import PosibleRivals from "../utility/posiblerivals.js";
         }
 
         this.registry.set('aura', aura);
-        // Actualiza el texto y la barra con los valores guardados
         this.actualizarInterfazAura();
 
         // Al llegar al nivel 5 deja pendiente la seleccion extra de Tier 3
@@ -727,29 +722,22 @@ import PosibleRivals from "../utility/posiblerivals.js";
         }
     }
 
-    // Phaser ejecuta este metodo en cada fotograma.
-    // t es el tiempo del juego y dt el tiempo desde el fotograma anterior. Aqui no necesitamos usarlos.
+    
     update(t, dt) {
-        // Si el janitor no esta viajando, no hay que comprobar ninguna llegada
+        
         if (this.destino === null) return;
 
-        // dx es lo que falta en horizontal hasta el destino
         const dx = this.destino.x - this.janitor.x;
-        // dy es lo que falta en vertical hasta el destino
         const dy = this.destino.y - this.janitor.y;
 
-        // Math.hypot calcula la distancia recta usando dx y dy
         // Aceptar 3 pixeles de margen evita exigir que coincidan exactamente entre dos fotogramas
         // No se si hacerlo por físicas fue lo correcto, puede que innecesario 
         if (Math.hypot(dx, dy) <= 3) {
-            // Frena el cuerpo fisico y coloca al janitor exactamente en las coordenadas del destino
+
             this.janitor.body.reset(this.destino.x, this.destino.y);
-            // La casilla a la que ibamos pasa a ser la casilla actual
             this.casillaActual = this.destino;
-            // El trayecto ha terminado y se pueden volver a aceptar caminos
             this.destino = null;
 
-            // Guarda la posición antes de abrir el encuentro o el menu
             this.registry.set('progresoMapa', this.casillaActual.id);
 
             // Consulta el encuentro de la casilla en la que esta el jugador
@@ -774,6 +762,7 @@ import PosibleRivals from "../utility/posiblerivals.js";
                 }
             }
         }
+        this.backbutton.update(dt);
         
     }
 }

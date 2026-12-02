@@ -45,8 +45,12 @@ export default class MenuButton extends Phaser.GameObjects.Container
 
         this.#roundRect.setInteractive({ useHandCursor: true});
 
+        
         this.#roundRect.on('pointerdown', () =>{
-            if (this.#buttonCallback != null) this.#buttonCallback();
+            if (this.#buttonCallback != null) {
+                console.log("ejecutando callback");
+                this.#buttonCallback();
+            }
             if(this.#targetScene != null){
                 this.scene.scene.start(this.#targetScene);
             }

@@ -44,100 +44,27 @@ export default class encounterScene extends Phaser.Scene {
         // Debajo muestra el nombre del rival asignado a esta casilla.
         this.add.text(40, 90, encuentro.nombre, { fontSize: '22px' });
 
-        let funcButton = 
-        this.buttonMapa = new MenuButton("Volver al mapa", this, 0.25, 0.4, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
-        this.buttonMapa.setFuncionality(null,  
-            function()
-            {
-                if ((this instanceof MenuButton)){
-                    if (encuentro.tipo === 'Combate') {
-                        // Usa la casilla que envio el mapa. Si falta, recupera la ultima posicion guardada.
-                        const casillaId = datos.casillaId || this.registry.get('progresoMapa');
-                        // Vuelve al mapa y le envia el aviso de combate terminado.
-                        this.scene.scene.start('mapScene', {
-                            // Este aviso permite que el mapa conceda XP y muestre la eleccion de bestias.
-                            // { casillaId } es una forma corta de guardar la variable con su mismo nombre.
-                            combateCompletado: { casillaId }
-                        });
-                    // En el caso del jefe vuelve al mapa sin enviar la recompensa normal de combate.
-                    } else {
-                        // Abre de nuevo el mapa.
-                        this.scene.scene.start('mapScene');
-                    }
-                }
-            }
-        );
-        
-        this.buttonCombate = new MenuButton("COMBAT", this, 0.75, 0.4, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        //BOTON DE VUELTA AL MAPA
+        this.buttonMapa = new MenuButton("Volver al mapa", this, 0.25, 0.8, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        this.buttonMapa.setFuncionality('mapScene');
+        //BOTON PARA IR AL COMBATE
+        this.buttonCombate = new MenuButton("COMBAT", this, 0.75, 0.8, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.buttonCombate.setFuncionality(null, 
             function(datosButton = datos)
             {
                 console.log(datosButton);
-                if ((this instanceof MenuButton)){
-                    this.scene.scene.start(
-                        'genCombat', 
-                        datosButton.encuentro.rivalInfo, 
-                        /*function()
-                        {
-                            if ((this instanceof MenuButton)){
-                                if (encuentro.tipo === 'Combate') {
-                                    // Usa la casilla que envio el mapa. Si falta, recupera la ultima posicion guardada.
-                                    const casillaId = datos.casillaId || this.registry.get('progresoMapa');
-                                    // Vuelve al mapa y le envia el aviso de combate terminado.
-                                    this.scene.scene.start('mapScene', {
-                                        // Este aviso permite que el mapa conceda XP y muestre la eleccion de bestias.
-                                        // { casillaId } es una forma corta de guardar la variable con su mismo nombre.
-                                        combateCompletado: { casillaId }
-                                    });
-                                // En el caso del jefe vuelve al mapa sin enviar la recompensa normal de combate.
-                                } else {
-                                    // Abre de nuevo el mapa.
-                                    this.scene.scene.start('mapScene');
-                                }
-                            }
-                        }*/
-                    );
-                }
+                this.scene.scene.start(
+                    'genCombat', 
+                    datosButton,
+                );
             }
         );
+    }
 
-        /*
-        // Crea el rectangulo morado del boton en 150, 240 con ancho 220 y alto 50.
-        const botonVolver = this.add.rectangle(150, 240, 220, 50, 0x880099);
-        // Permite pulsarlo y muestra una mano al poner el raton encima.
-        botonVolver.setInteractive({ useHandCursor: true });
-
-        // Dibuja el texto del boton en su centro. setOrigin(0.5) centra las letras en ese punto.
-        this.add.text(150, 240, 'Volver al mapa', {
-            fontSize: '24px'
-        }).setOrigin(0.5);
-
-        // Recuerda si ya hemos pulsado el boton para evitar dos regresos seguidos.
-        let regresando = false;
-
-        // Esta funcion se ejecuta al pulsar el rectangulo del boton.
-        botonVolver.on('pointerdown', () => {
-            // Si ya se esta cambiando de escena, ignora otro clic.
-            if (regresando) return;
-            // Marca el regreso como iniciado antes de cambiar de escena.
-            regresando = true;
-
-            // En las batallas normales prepara el titulo con su tier.
-            if (encuentro.tipo === 'Combate') {
-                // Usa la casilla que envio el mapa. Si falta, recupera la ultima posicion guardada.
-                const casillaId = datos.casillaId || this.registry.get('progresoMapa');
-                // Vuelve al mapa y le envia el aviso de combate terminado.
-                this.scene.start('mapScene', {
-                    // Este aviso permite que el mapa conceda XP y muestre la eleccion de bestias.
-                    // { casillaId } es una forma corta de guardar la variable con su mismo nombre.
-                    combateCompletado: { casillaId }
-                });
-            // En el caso del jefe vuelve al mapa sin enviar la recompensa normal de combate.
-            } else {
-                // Abre de nuevo el mapa.
-                this.scene.start('mapScene');
-            }
-        });*/
+    update(t, dt)
+    {
+        this.buttonMapa.update(dt);
+        this.buttonCombate.update(dt);
     }
 }
 
