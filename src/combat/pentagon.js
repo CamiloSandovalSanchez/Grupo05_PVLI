@@ -184,15 +184,17 @@ export default class Pentagon
     {
         if (attack instanceof AttackInfo) 
         {
-            if (this.#beasts[attack.getAttackTarget() - 1] === null || // si no hay bestia
-             this.#beasts[attack.getAttackTarget() - 1].isDead() || // o si el objetivo ha muerto
-              attack.getAttackType() === AttackInfo.attackTypes.DIRECT) // o si el tipo de ataque es directo
-              {
-                if (attack.getCanHurtLeader())
-                    this.#leader.recieveHit(attack); // atacar al lider
-              }
+            if (attack.getAttackType() !== AttackInfo.attackTypes.UNABLE){ // Solo si la bestia no está marcada como no poder atacar
+                if (this.#beasts[attack.getAttackTarget() - 1] === null || // si no hay bestia
+                this.#beasts[attack.getAttackTarget() - 1].isDead() || // o si el objetivo ha muerto
+                attack.getAttackType() === AttackInfo.attackTypes.DIRECT) // o si el tipo de ataque es directo
+                {
+                    if (attack.getCanHurtLeader())
+                        this.#leader.recieveHit(attack); // atacar al lider
+                }
                 
-            else this.#beasts[attack.getAttackTarget() - 1].recieveHit(attack); // atacar a la bestia
+                else this.#beasts[attack.getAttackTarget() - 1].recieveHit(attack); // atacar a la bestia
+            }
         }
         else console.error("Se esta intentando atacar en un Pentagon con un objeto que no es un AttackInfo. Se ignorará el ataque");
     }

@@ -9,7 +9,7 @@ import HealthBar from '../render/filldisplay/healthbar.js';
 import BuildupBar from '../render/filldisplay/buildupbar.js';
 import TeamLeader from '../combat/teamleader.js';
 import GlobalAttack from '../attack/globalattackhandler.js';
-import UncontrolledAttack from '../attack/uncontrolledattackhandler.js';
+import Bloodbath from '../attack/beastExclusive/bloodbath.js';
 
 export default class EntityManager
 {
@@ -386,7 +386,7 @@ export default class EntityManager
         let elementDeath = new Element(Element.types.DEATH);
         return new Beast(
                     new HasHealth(45, 5, elementDeath),
-                    new UncontrolledAttack(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementDeath), 2000),
+                    new Bloodbath(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementDeath), 2000),
                     new SpriteContainer(this.#scene, 0, 0, 0.75, 'puff', 0),
                     new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
                     new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));

@@ -7,7 +7,6 @@ export default class GlobalAttack extends AttackHandler
     {
         super(attack, attackCooldown);
     }
-
     // Sobreescribe el ataque para crear el de por defecto: se atacan las posiciones (1 <-> 1, 2 <-> 2 y 3 <-> 3)
     _attack()
     {

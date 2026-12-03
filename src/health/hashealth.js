@@ -95,7 +95,7 @@ export default class HasHealth extends EventTarget
         else console.error("Se ha mandado al método heal() de un HasHealth un parámetro que no es un número. Se ignorará la curación.")
     }
 
-    // Método de cambio de defensa de la bestia
+    // Método de cambio de la stat de defensa de la bestia
     changeDefense(value){
         if (typeof value === "number" && (this.#defense + value) >= 0) this.#defense += value;
         else throw new TypeError("El argumento introducido en el cambio de defensa no es compatible");
