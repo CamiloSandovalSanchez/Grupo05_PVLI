@@ -40,7 +40,7 @@ export default class RivalInfo
             
         this.leader = this.EntityManager.spawnLeader(EntityManager.tags[this.names[0]]);
 
-        console.log(this.beastList);
+        console.log(this.leader);
     }
     
     getTier(){

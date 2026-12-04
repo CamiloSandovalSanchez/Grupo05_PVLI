@@ -50,6 +50,7 @@ export default class Pentagon
     // Método para establecer a un lider en el pentágono.
     setLeader(leader)
     {
+        console.log(leader);
         if (leader instanceof TeamLeader)
         {
             this.#leader = leader;

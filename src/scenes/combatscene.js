@@ -77,7 +77,7 @@ import RivalInfo from '../utility/rivalinfo.js';
 
         this.puff10 = this.EntityManager.spawnBeast(elementAir, EntityManager.tags.SmokePuff);
         
-        this.leader2 = this.EntityManager.spawnLeader(EntityManager.tags.Enemy);
+        this.leader2 = this.EntityManager.spawnLeader(EntityManager.tags.T1Enemy1);
 
         this.pentagon2 = new Pentagon(this.puff6, this.puff7, this.puff8, this.puff9, this.puff10, this.leader2,
             new SpriteContainer(this, 0.72, 0.65, 1, 'pent', 0),
