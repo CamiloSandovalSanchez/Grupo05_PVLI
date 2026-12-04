@@ -9,7 +9,8 @@ import HealthBar from '../render/filldisplay/healthbar.js';
 import BuildupBar from '../render/filldisplay/buildupbar.js';
 import TeamLeader from '../combat/teamleader.js';
 import GlobalAttack from '../attack/globalattackhandler.js';
-import Bloodbath from '../attack/beastExclusive/bloodbath.js';
+import Bloodbath from '../attack/beastexclusives/bloodbath.js';
+
 
 export default class EntityManager
 {
