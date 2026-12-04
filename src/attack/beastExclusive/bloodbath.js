@@ -2,7 +2,7 @@ import AttackHandler from "./attackhandler.js";
 
 // Clase con el ataque por defecto del juego.
 // Script exclusivo de bloodbath
-export default class UncontrolledAttack extends AttackHandler
+export default class Bloodbath extends AttackHandler
 {
     constructor(attack, attackCooldown)
     {

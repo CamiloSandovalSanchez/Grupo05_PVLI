@@ -11,6 +11,7 @@ export default class AttackInfo
         PIERCING: 1, // ignora la defensa
         DIRECT: 2, // ignora bestías; ataca directamente al líder
         DEATH_TOUCH: 3, // elimina de inmediato a las criaturas
+        UNABLE: 4 // No puede atacar da igual la situación
     });
 
     static ELEMENT_STRENGHT_MULTIPLIER = 1.5;
@@ -28,9 +29,10 @@ export default class AttackInfo
     #attackOrigin; // entero que indica la posición de la bestía atacante en su pentágono. Será >= 1 y <=5.
     #attackTarget; // entero que indica a atacar. Será >= 1 y <=5.
     #attackEnemy; // booleano que determina si se debe atacar al pentágono oponente o al tuyo propio
+    #statBlock; // Booleano que determina si la bestia puede recibir cambios de estadísticas o no
 
     // Constructora de la clase.
-    constructor(damage, type, element, canHurtLeader = true, addBuildupSlow = -1, attackEnemy = true)
+    constructor(damage, type, element, canHurtLeader = true, addBuildupSlow = -1, attackEnemy = true, statBlock = false)
     {
         // Asignación de parámetros de entrada, asegurandose de que los tipos sean correctos.
         if(Object.values(AttackInfo.attackTypes).includes(type)) this.#type = type;
@@ -57,6 +59,9 @@ export default class AttackInfo
         
         if (typeof attackEnemy === "boolean") this.#attackEnemy = attackEnemy;
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"attackEnemy\" no booleano.");
+
+        if (typeof statBlock === "boolean") this.#statBlock = statBlock;
+        else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"statBlock\" no booleano.");
 
         // Suscripción al evento de cambio de daño.
         // Podrá ser útil en el futuro para la implementación de las herramientas así que lo dejo aquí
@@ -107,16 +112,24 @@ export default class AttackInfo
         return this.#addBuildupSlow;
     }
 
+    //Devuelve si el objetivo del ataque es el pentágono enemigo o el aliado
     getAttackEnemy(){
         return this.#attackEnemy;
+    }
+
+    // Devuelve la capacidad de la bestia para poder tener sus estadísticas alteradas
+    getStatBlock(){
+        return this.#statBlock;
     }
 
     /* -- Setters -- */
 
     // Método para cambiar la estadística de ataque de esta bestia
     addAttack(value){
-        if (typeof value === "number" && (this.#damage + value) >= 0) this.#damage += value;
-        else throw new TypeError("El argumento introducido en el cambio de ataque no es compatible");
+        if (this.#statBlock === false){
+            if (typeof value === "number" && (this.#damage + value) >= 0) this.#damage += value;
+            else throw new TypeError("El argumento introducido en el cambio de ataque no es compatible");
+        }
     }
 
     // Método para establecer el #attackTarget.
@@ -142,6 +155,13 @@ export default class AttackInfo
     // Método para establecer si la bestia cambia a poder atacar al líder o no
     setcanHurtLeader(bool){
         if(typeof bool === "boolean") this.#canHurtLeader = bool;
-        else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"target\" incorrecto.");
+        else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"bool (de canhurtLeader)\" incorrecto.");
     }
+
+    // Método para establecer si la bestia cambia a poder atacar al líder o no
+    setcanStatBlock(bool){
+        if(typeof bool === "boolean") this.#statBlock = bool;
+        else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"bool (de statBlock)\" incorrecto.");
+    }
+
 }

@@ -40,8 +40,10 @@ export default class AttackHandler extends EventTarget
 
     // Método de cambio de la stat de buildup de esta bestia.
     changeBuildup(value){
-        if (typeof value === "number" && (this.#attackBuildup + value) >= 1000) this.#attackBuildup += value;
-        else throw new TypeError("El argumento introducido en el cambio de buidup no es compatible");
+        if (this._attackInfo.getStatBlock() === false){
+            if (typeof value === "number" && (this.#attackBuildup + value) >= 1000) this.#attackBuildup += value;
+            else throw new TypeError("El argumento introducido en el cambio de buidup no es compatible");
+        }
     }
 
     // Actualiza la posición del objeto en el pentágono.
