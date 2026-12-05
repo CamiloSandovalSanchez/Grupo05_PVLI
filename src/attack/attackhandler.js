@@ -83,7 +83,7 @@ export default class AttackHandler extends EventTarget
 
     // Método de lanzamiento de evento para curar a la bestia.
     doHeal(heal){
-        if (heal instanceof Number) this.dispatchEvent(new CustomEvent("heal", {detail: heal}));
+        if (typeof heal === "number") this.dispatchEvent(new CustomEvent("heal", {detail: heal}));
         else console.error("Se ha llamado a doHeal con una posición inválida. Se ignorará la curación");
     }
 

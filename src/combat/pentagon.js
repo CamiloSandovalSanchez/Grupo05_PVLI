@@ -9,7 +9,7 @@ import GameManager from "../managers/gamemanager.js"
 // Clase encargada de representar un pentágono del juego.
 // Se encarga de recibir y repartir todas las interacciones del juego.
 // A su vez se encarga de llevar toda la lógica de las rotaciones del juego.
-export default class Pentagon
+export default class Pentagon extends EventTarget
 {
     static DEFAULT_ROTATIONCOOLDOWN = 5;
 
@@ -80,6 +80,8 @@ export default class Pentagon
     // Constructora de la clase.
     constructor(beast1, beast2, beast3, beast4, beast5, leader, sprite, clockwiseRotationButton, counterClockwiseRotationButton, rotationCooldown = Pentagon.DEFAULT_ROTATIONCOOLDOWN)
     {
+        super();
+
         // Asegurarse del tipo de las variables y asignación.
         if (sprite instanceof SpriteContainer) 
         {
@@ -96,7 +98,7 @@ export default class Pentagon
         this.setBeast(beast4, 3);
         this.setBeast(beast5, 4);
         
-        if (typeof rotationCooldown === "number") this.#rotationCooldown = Pentagon.DEFAULT_ROTATIONCOOLDOWN;
+        if (typeof rotationCooldown === "number" && rotationCooldown > 0) this.#rotationCooldown = rotationCooldown;
         else throw new TypeError("Constructora de Pentagon llamada con parámetro rotationCooldwon no número");
 
         if (clockwiseRotationButton instanceof RotateButton) this.#clockwiseRotationButton = clockwiseRotationButton;
@@ -132,7 +134,7 @@ export default class Pentagon
     // Método para intentar rotar el pentágono. Puede fallar, devolviendo un booleano que indica su éxito.
     tryToRotate(direction)
     {
-        if (this.#tPassedSinceRotation >= this.#rotationCooldown && GameManager.instance.getBattleOn()) 
+        if (this.#tPassedSinceRotation >= this.#rotationCooldown * 1000 && GameManager.instance.getBattleOn())   
         {
             this.forceRotate(direction);
 
@@ -187,6 +189,8 @@ export default class Pentagon
     // Método para mandar un ataque a las bestias de este pentágono.
     attackPosition(attack)
     {
+        if (!GameManager.instance.getBattleOn()) return;
+
         if (attack instanceof AttackInfo) 
         {
             if (attack.getAttackType() !== AttackInfo.attackTypes.UNABLE){ // Solo si la bestia no está marcada como no poder atacar
@@ -228,6 +232,8 @@ export default class Pentagon
     }
 
     teamLeaderDied(){
+        if (this.#leader === null) return;
+
         GameManager.instance.endBattle(this.isPlayerPentagon()); // Si el líder muere acaba la batalla
         this.#leader = null; // Desactivamos el lider
     }
@@ -245,6 +251,8 @@ export default class Pentagon
 
 
     emptyPentagon(){
+        if (!GameManager.instance.getBattleOn()) return;
+
         let empty = true;
         let i = 0;
 

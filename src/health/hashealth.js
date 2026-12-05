@@ -58,6 +58,8 @@ export default class HasHealth extends EventTarget
     // Asume que attack es un AttackInfo (delega la tarea al objeto que actua como intermediario; Beast o TeamLeader son ejemplos)
     hit(attack)
     {
+        if (this.isDead()) return;
+        
         // Cálculo de la modificación elemental del daño
         let dealtDamage = attack.getDamage();
         if ((attack.getElement().isStrongAgainst(this.#element))) dealtDamage = Math.round(dealtDamage * AttackInfo.ELEMENT_STRENGHT_MULTIPLIER);
@@ -67,7 +69,7 @@ export default class HasHealth extends EventTarget
         switch(attack.getAttackType())
         {
             case (AttackInfo.attackTypes.NORMAL):
-                this.#currentLifePoints -= dealtDamage - this.#defense;
+                this.#currentLifePoints -= Math.max(0, dealtDamage - this.#defense);
                 break;
             case (AttackInfo.attackTypes.PIERCING):
                 this.#currentLifePoints -= dealtDamage;
