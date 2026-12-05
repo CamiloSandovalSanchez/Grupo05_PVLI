@@ -112,6 +112,9 @@ export default class Pentagon
         this.#sprite.setDepth(0);
         if (!this.isPlayerPentagon()) this.#sprite.flipX(true);
 
+        // Suscripción al evento de cambio de cooldown.
+        this.addEventListener("rotateEnemy", (event) => {this.forceRotate(event)});
+
     }
 
     // Método para acceder al valor de x del sprite del pentágono.
@@ -132,6 +135,7 @@ export default class Pentagon
         if (this.#tPassedSinceRotation >= this.#rotationCooldown && GameManager.instance.getBattleOn()) 
         {
             this.forceRotate(direction);
+
             return true;
         }
         else return false;
@@ -233,6 +237,12 @@ export default class Pentagon
     {
         return this.#leader.getIsPlayer();
     }
+
+    // Método que cambia el cooldown de rotación del pentágono
+    changeRotationCooldown(){
+
+    }
+
 
     emptyPentagon(){
         let empty = true;

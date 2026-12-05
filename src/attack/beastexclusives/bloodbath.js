@@ -25,13 +25,16 @@ export default class Bloodbath extends AttackHandler
             this.doAttack(this._attackInfo);
         }
         else{
+
+            // Desactivamos que esta bestia pueda atacar al líder
+            this._attackInfo.setcanHurtLeader(false);
+                
+            // Ataca a todo tu pentágono
+            this._attackInfo.setTargetEnemyPentagon(false);
+
             for (let i = 0; i < 5; i++){
 
-                // Desactivamos que esta bestia pueda atacar al líder
-                this._attackInfo.setcanHurtLeader(false);
-                
-                // Ataca a todo tu pentágono
-                this._attackInfo.setTargetEnemyPentagon(false);
+                // Atacamos a todas las bestias de tu    
                 this._attackInfo.setAttackTarget(i+1);
                 this.doAttack(this._attackInfo);
 
