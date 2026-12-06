@@ -1,7 +1,7 @@
 import DropZone from "./dropzone.js";
 import DraggableBeastCard from "../draggablesprites/draggablebeastcard.js";
 import Pentagon from "../../combat/pentagon.js";
-import BeastManager from "../../managers/beastmanager.js";
+import EntityManager from "../../managers/entitymanager.js";
 
 export default class PentagonSelector extends DropZone 
 {
@@ -29,7 +29,7 @@ export default class PentagonSelector extends DropZone
     {
         if (infoObject.object instanceof DraggableBeastCard) // carta de bestia
         {
-            if (BeastManager.instance) this.#pentagon.setBeast(BeastManager.instance.spawnBeast(infoObject.element, infoObject.beastID), this.#targetPosition - 1);
+            if (EntityManager.instance) this.#pentagon.setBeast(EntityManager.instance.spawnBeast(infoObject.element, infoObject.beastID), this.#targetPosition - 1);
             else console.error("No hay instancia de BeastManager!");
         }
         // else if (infoObject.object instanceof DraggableEquipmentCard) // carta de equipamiento

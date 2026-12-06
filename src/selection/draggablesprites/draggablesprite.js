@@ -4,6 +4,12 @@ export default class DraggableSprite extends Phaser.GameObjects.Sprite
     #ghostImage = null; // Imagen fantasma que se dejará atras al recoger el sprite
     #eventTarget = new EventTarget();
 
+    #xDisplacementWhenGrabbed = 0; // float que hace que al desplazar el sprite con el mouse se quede centrado en este.
+    #yDisplacementWhenGrabbed = 0; // ""
+    #lastDropZone = null; // Variable que guarda la última dropZone sobre la que se nos ha soltado
+    #currentDropZone = null; // Variable que indica la última dropZone sobre la que hemos entrado. Null si no estamos sobre ninguna.
+    #overzonesCounter = 0; // Contador sobre las zonas que estamos encima. Evita errores en caso de que nos pongamos encima de varias DropZone.
+
     constructor(scene, x, y, texture, frame)
     {
         super(scene, x, y, texture, frame);
@@ -14,42 +20,73 @@ export default class DraggableSprite extends Phaser.GameObjects.Sprite
         scene.input.setDraggable(this);
 
         // Al cogerse
-        this.on('dragstart', (pointer) =>
+        this.on('dragstart', (pointer, dragX, dragY) =>
         {
-            this.#ghostImage = this.scene.add.image(this.x, this.y, this.texture.key, this.frame.name);
+            let worldPoint = this.getWorldTransformMatrix().transformPoint(0, 0);
+            let myX = worldPoint.x;
+            let myY = worldPoint.y;
+
+
+            this.#ghostImage = this.scene.add.image(myX, myY, this.texture.key, this.frame.name);
             this.#ghostImage.setAlpha(0.3);
             this.#ghostImage.setDisplaySize(this.displayWidth, this.displayHeight);
+
+            this.#xDisplacementWhenGrabbed = pointer.x - myX;
+            this.#yDisplacementWhenGrabbed = pointer.y - myY;
+            this.setPosition(pointer.x, pointer.y);
         }      );
 
         // Al moverse
         this.on('drag', (pointer, dragX, dragY) => 
         {
-            this.setPosition(dragX, dragY);
+            this.setPosition(dragX + this.#xDisplacementWhenGrabbed, dragY + this.#yDisplacementWhenGrabbed);
         }      );
 
-        // Al soltarse de forma global; dropped devuelve booleano que indica si se solto en una zona. Si fuese solo this.on devolveria coordenadas.
-        this.scene.input.on('dragend', (pointer, gameObject, dropped) => 
+        // Al entrar sobre una dropZone
+        this.on('dragenter', (pointer, target) => 
         {
-            if (gameObject === this)
-            {
-                // Reinicio de la posición del sprite
-                if (!dropped) // si se solto en cualquier parte y no en una zona
-                {
-                    this.setPosition(this.#ghostImage.x, this.#ghostImage.y); // devolverla a su posición original
-                }
-                else // se solto en una nueva zona
-                {
-                    this.#eventTarget.dispatchEvent(new CustomEvent("onDropZoneLand", {detail: this}))
-                }
+            ++this.#overzonesCounter;
+            this.#currentDropZone = target; // registrar zona actual
+        }      );
 
-                // Se borra la imagen fantasma
-                if (this.#ghostImage) // si es distinta de null
+        // Al salir de una dropZone
+        this.on('dragleave', (pointer, target) => 
+        {
+            --this.#overzonesCounter;
+            if (this.#overzonesCounter === 0) this.#currentDropZone = null; // dejar la zona actual vacia
+            else
+            {
+                // estamos sobre 2 dropzones o más, acabamos de salir de una, registramos sobre la que estemos ahora
+                this.once('dragover', (pointer, target) =>
                 {
-                    this.#ghostImage.destroy();
-                    this.#ghostImage = null;
-                }
+                    this.#currentDropZone = target;
+                }        );
             }
-            
+        }      );
+
+        // Al soltarse. Dropped indica si ha caido sobre una zona.
+        this.on('dragend', (pointer, dragX, dragY, dropped) => 
+        {
+            // Reinicio de la posición del sprite
+            if (!dropped) // si se solto en cualquier parte y no en una zona
+            {
+                this.setPosition(this.#ghostImage.x, this.#ghostImage.y); // devolverla a su posición original
+            }
+            else // se solto en una nueva zona
+            {
+                // Enviar el evento del cambio
+                this.#eventTarget.dispatchEvent(new CustomEvent("onDropZoneLand", { detail: {DraggableSprite: this, DropZone: this.#currentDropZone} }))
+                
+                // Registrar la nueva DropZone.
+                this.#lastDropZone = this.#currentDropZone;
+            }
+
+            // Se borra la imagen fantasma
+            if (this.#ghostImage) // si es distinta de null
+            {
+                this.#ghostImage.destroy();
+                this.#ghostImage = null;
+            }
         }                  );
     }
 
@@ -63,9 +100,11 @@ export default class DraggableSprite extends Phaser.GameObjects.Sprite
 
     // Evento que se lanza cuando el DraggableSprite se suelta sobre una nueva DropZone.
     // Recibe un callback con parámetro de entrada event.detail (un objeto clase DraggableSprite).
-    onDropZoneLand(callback)
+    onNewDropZoneLand(callback)
     {
-        this.#eventTarget.addEventListener("onDropZoneLand", (event) => {callback(event.detail)});
+        console.log(this.#currentDropZone);
+        console.log(this.#lastDropZone);
+        if (this.#currentDropZone === this.#lastDropZone) this.#eventTarget.addEventListener("onDropZoneLand", (event) => {callback(event.detail)});
     }
 
     

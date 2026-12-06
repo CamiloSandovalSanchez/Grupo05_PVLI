@@ -24,7 +24,7 @@ export default class DropZone extends Phaser.GameObjects.Container
             {
                 if (gameObject instanceof DraggableSprite) 
                 {
-                    gameObject.setPosition(this.#dropzoneSprite.x + this.x, this.#dropzoneSprite.y + this.y);
+                    gameObject.setPosition(this.#dropzoneSprite.x + this.x, this.#dropzoneSprite.y + this.y); // posicionar donde el sprite de la DropZone.
                     this.whenDropped(gameObject.readInfo())
                 }
             }
@@ -47,5 +47,11 @@ export default class DropZone extends Phaser.GameObjects.Container
     getHeight()
     {
         return this.#dropzoneSprite.height;
+    }
+
+    setDropZonePosition(x, y)
+    {
+        this.#dropzone.setPosition(x, y);
+        this.#dropzoneSprite.setPosition(x, y);
     }
 }
