@@ -5,6 +5,7 @@ import combatScene from "./scenes/combatscene.js";
 import creditScene from "./scenes/creditscene.js";
 import encounterScene from './scenes/encounterscene.js';
 import genCombat from "./scenes/gencombat.js";
+import bootScene from "./scenes/bootscene.js";
 /**
  * Inicio del juego en Phaser. Creamos el archivo de configuración del juego y creamos
  * la clase Game de Phaser, encargada de crear e iniciar el juego.
@@ -22,7 +23,7 @@ let config = {
     pixelArt: false,
     backgroundColor: '#FFFFFF',
     physics: { default: "arcade" },
-    scene: [mainmenu, mapScene, combatScene, creditScene, encounterScene, genCombat], // El juego contiene una escena de la clase Village, que extiende de Phaser.Scene
+    scene: [bootScene, mainmenu, mapScene, combatScene, creditScene, encounterScene, genCombat], // El juego contiene una escena de la clase Village, que extiende de Phaser.Scene
 };
 
 new Phaser.Game(config);

@@ -1,4 +1,6 @@
 import menuButton from '../render/menubutton.js';
+import BeastCard from '../selection/cards/beastcard.js';
+
 
  export default class mainmenu extends Phaser.Scene{
 
@@ -10,42 +12,7 @@ import menuButton from '../render/menubutton.js';
 
     preload()
     {
-		this.load.image('puff', './assets/criaturas/smokepuff_jtr.png');
-		this.load.image('aquablob', './assets/criaturas/aquablob_jtr.png');
-		this.load.image('golem', './assets/criaturas/golem_jtr.png');
-		this.load.image('lavaslime', './assets/criaturas/lavaslime_jtr.png');
-		this.load.image('lightspirit', './assets/criaturas/lightningspirit_jtr.png');
-		this.load.image('cerbero', './assets/criaturas/cerbero_jtr.png');
-		this.load.image('hada', './assets/criaturas/hada_jtr.png');
-		this.load.image('sirena', './assets/criaturas/sirena_jtr.png');
-		this.load.image('torbellino', './assets/criaturas/torbellino_jtr.png');
-		this.load.image('atlas', './assets/criaturas/atlas_jtr.png');
-		this.load.image('barco', './assets/criaturas/barcopirata_jtr.png');
-		this.load.image('apolo', './assets/criaturas/apolo_dios_de_sol_jtr.png');
-		this.load.image('hecaton', './assets/criaturas/hecatonquiros_jtr.png');
-		this.load.image('medusa', './assets/criaturas/medusa_jtr.png');
-
-
-        this.load.image('logo', './assets/logo_janitortherotator.png');
-        this.load.image('janitor', './assets/janitor.png');
-        this.load.image('fondo', './assets/fondo_jantherot.png');
-        this.load.image('fondoPasillo', './assets/pasillo_jantherot.png');
-        this.load.image('pent', './assets/pentagon.png');
-        this.load.image('healthbarBG', './assets/health_bar/health_background.png');
-        this.load.image('healthbarFILL', './assets/health_bar/health_fill.png');
-		this.load.image('start', 'assets/start.png');
-        this.load.image('buildupbarBG', './assets/buildup_bar/buildup_background.png');
-        this.load.image('buildupbarFILL', './assets/buildup_bar/buildup_fill.png');
-
-        this.load.image('rotatebuttonBG', './assets/rotate_button/rotatebutton_background.png');
-        this.load.image('rotatebuttonFILL', './assets/rotate_button/rotatebutton_fill.png');
-        this.load.image('rotatebuttonFG_CW', './assets/rotate_button/rotatebutton_clockwise_foreground.png');
-        this.load.image('rotatebuttonFG_CCW', './assets/rotate_button/rotatebutton_counterclockwise_foreground.png');
-
-        this.load.spritesheet('janitorSheet', './assets/janitor_1.png', {
-            frameWidth: 1200,
-            frameHeight: 1440
-        });
+        
 	}
 
     create()
@@ -84,6 +51,8 @@ import menuButton from '../render/menubutton.js';
         this.creditButton = new menuButton("CREDITOS", this, 0.5, 0.9, 0.4, 0xaa00bb, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.creditButton.setFuncionality('creditScene');
         
+        //this.card = new BeastCard(this, 0.5, 0.5, 1, "cApolo", null, "Apolo", 3);
+        //this.card = new BeastCard(this, 0.7, 0.5, 1, "cAtlas", null, "Atlas", 3);
 
         this.menuTweens();
     }
