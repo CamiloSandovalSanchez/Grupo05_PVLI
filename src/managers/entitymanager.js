@@ -78,7 +78,10 @@ export default class EntityManager
     // Las exceciones ya son controladas a la hora de tratar de crear una bestia asi que no son necesarias en este manager
     constructor(scene)
     {
-        if (EntityManager.instance){ return EntityManager.instance; }
+       if (EntityManager.instance) {
+            EntityManager.instance.#scene = scene;
+            return EntityManager.instance;
+        }
         
         // Todo el código del constructor aquí
         //console.log(scene);

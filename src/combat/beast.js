@@ -48,7 +48,7 @@ export default class Beast
         // Suscripción al evento "attack" del attackObject.
         attackObject.addEventListener("attack",(event) => this.onAttack(event));
         // Suscripción al evento "heal" del attackObject.
-        attackObject.addEventListener("heal",(event) => this.recieveHeal(event));
+        attackObject.addEventListener("heal", (event) => this.recieveHeal(event.detail));
         
         this.#sprite.setDepth(2);
 
@@ -116,6 +116,8 @@ export default class Beast
     // Método para actualizar la bestia
     update(dt)
     {
+        if (this.isDead()) return;
+
         this.#attackObject.updateBuildup(dt);
         this.#sprite.update();
         this._updateBuildupBar();

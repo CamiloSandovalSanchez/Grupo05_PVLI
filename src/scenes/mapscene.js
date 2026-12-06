@@ -762,7 +762,7 @@ import PosibleRivals from "../utility/posiblerivals.js";
                 }
             }
         }
-        this.backbutton.update(dt);
-        
+
+       this.backbutton.update(dt);
     }
 }

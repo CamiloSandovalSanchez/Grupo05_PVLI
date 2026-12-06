@@ -9,8 +9,8 @@ import AttackInfo from '../utility/attackinfo.js';
 import Element from '../utility/element.js';
 import EntityManager from '../managers/entitymanager.js';
 import GameManager from '../managers/gamemanager.js';
-import MenuButton from '../render/menubutton.js';
 import RivalInfo from '../utility/rivalinfo.js';
+// import MenuButton from '../render/menubutton.js';
 
 
  export default class genCombat extends Phaser.Scene{
@@ -30,6 +30,8 @@ import RivalInfo from '../utility/rivalinfo.js';
 
     create(datos = null)
     {
+        this.datosCombate = datos;
+
         var bgImage = this.add.image(0,0,'fondoPasillo').setOrigin(0,0);
         bgImage.setScale(0.338);
         
@@ -82,28 +84,28 @@ import RivalInfo from '../utility/rivalinfo.js';
         this.pentagon1.setRivalPentagon(this.pentagon2);
         this.pentagon2.setRivalPentagon(this.pentagon1);
     
-        this.backButton = new MenuButton("Back to map", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        // this.backButton = new MenuButton("Back to map", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         
-        this.backButton.setFuncionality(
-            'mapScene',
-            function f2()
-            {
-                if (datos.encuentro.tipo === 'Combate') {
-                    // Usa la casilla que envio el mapa. Si falta, recupera la ultima posicion guardada.
-                    const casillaId = datos.casillaId || this.registry.get('progresoMapa');
-                    // Vuelve al mapa y le envia el aviso de combate terminado.
-                    this.scene.scene.start('mapScene', {
-                        // Este aviso permite que el mapa conceda XP y muestre la eleccion de bestias.
-                        // { casillaId } es una forma corta de guardar la variable con su mismo nombre.
-                        combateCompletado: { casillaId }
-                    });
-                // En el caso del jefe vuelve al mapa sin enviar la recompensa normal de combate.
-                } else {
-                    // Abre de nuevo el mapa.
-                    this.scene.scene.start('mapScene');
-                }
+        // this.backButton.setFuncionality(
+        //     'mapScene',
+        //     function f2()
+        //     {
+        //         if (datos.encuentro.tipo === 'Combate') {
+        //             // Usa la casilla que envio el mapa. Si falta, recupera la ultima posicion guardada.
+        //             const casillaId = datos.casillaId || this.registry.get('progresoMapa');
+        //             // Vuelve al mapa y le envia el aviso de combate terminado.
+        //             this.scene.scene.start('mapScene', {
+        //                 // Este aviso permite que el mapa conceda XP y muestre la eleccion de bestias.
+        //                 // { casillaId } es una forma corta de guardar la variable con su mismo nombre.
+        //                 combateCompletado: { casillaId }
+        //             });
+        //         // En el caso del jefe vuelve al mapa sin enviar la recompensa normal de combate.
+        //         } else {
+        //             // Abre de nuevo el mapa.
+        //             this.scene.scene.start('mapScene');
+        //         }
             
-        });
+        // });
         
     }
 
@@ -111,7 +113,7 @@ import RivalInfo from '../utility/rivalinfo.js';
     {
         this.pentagon1.update(dt);
         this.pentagon2.update(dt);
-        this.backButton.update(dt);
+        // this.backButton.update(dt);
     }
 
     setSceneRival(rivalinfo){
