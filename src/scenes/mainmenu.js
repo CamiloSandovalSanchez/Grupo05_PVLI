@@ -1,5 +1,6 @@
 import menuButton from '../render/menubutton.js';
-import BeastCard from '../selection/cards/beastcard.js';
+import BeastCard from '../selection/logicinventory/cards/beastcard.js';
+import InventoryData from '../selection/logicinventory/inventorydata.js';
 
 
  export default class mainmenu extends Phaser.Scene{
@@ -54,6 +55,19 @@ import BeastCard from '../selection/cards/beastcard.js';
         //this.card = new BeastCard(this, 0.5, 0.5, 1, "cApolo", null, "Apolo", 3);
         //this.card = new BeastCard(this, 0.7, 0.5, 1, "cAtlas", null, "Atlas", 3);
 
+        this.invent = new InventoryData(this);
+        this.invent.addBeast("Apolo", "bleh");
+        this.invent.addBeast("Atlas", "bleh2");
+        this.invent.addBeast("AquaBlob", "bleh3");
+        this.invent.addBeast("LavaSlime", "bleh");
+        //this.invent.addBeast("SmokePuff", "bleh2");
+        //this.invent.addBeast("LightningSpirit", "bleh3");
+        //this.invent.addBeast("Golem", "bleh3");
+        this.inventoryAct = this.invent.showcaseBeasts(0.5,0.3);
+
+        this.inventoryAct.y += 50;
+        this.inventoryAct.x -= 150;
+
         this.menuTweens();
     }
 
@@ -62,6 +76,7 @@ import BeastCard from '../selection/cards/beastcard.js';
         this.startButton.update(dt);
         this.mapButton.update(dt);
         this.creditButton.update(dt);
+        //this.inventoryAct.y--;
     }
     
     createAnims(){ //Esto mejor en una escena de boot, donde vaya a ejecutarse una única vez.

@@ -45,7 +45,11 @@ export default class bootScene extends Phaser.Scene{
         //cartas criaturas
         this.load.image('cApolo', './assets/cartas/carta_apolo.png');
         this.load.image('cAtlas', './assets/cartas/carta_atlas.png');
-        this.load.image('cAquablob', './assets/cartas/carta_aquablob.png');
+        this.load.image('cAquaBlob', './assets/cartas/carta_aquablob.png');
+        this.load.image('cGolem', './assets/cartas/carta_golem.png');
+        this.load.image('cSmokePuff', './assets/cartas/carta_smokepuff.png');
+        this.load.image('cLightningSpirit', './assets/cartas/carta_lightspirit.png');
+        this.load.image('cLavaSlime', './assets/cartas/carta_lavaslime.png');
 
 
         this.load.image('logo', './assets/logo_janitortherotator.png');

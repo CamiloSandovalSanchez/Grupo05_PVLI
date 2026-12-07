@@ -22,10 +22,8 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
 
         // Añadirlo a nuestro contenedor
         this.add(this.#sprite); 
-        //this.setVisible(false);
 
         this.textureForAnim = texture;
-        //console.log(this.#sprite.texture.key);
     }
 
     flipX(bool)
@@ -36,7 +34,6 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
     preUpdate(t, dt){
         if (this.textureForAnim == 'janitorSheet'){
             this.#sprite.play("janitor_idle", true);
-            //console.log(this.textureForAnim);
         }
     }
 
@@ -50,8 +47,7 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
         let calculated = currentTime-1000*Math.floor(currentTime/1000);
         if(calculated == 999) {
 
-            //console.log("soy hurt");
-            
+            this.#sprite.clearTint();
             let posObj = this.#sprite.x + 15*(this.#sprite.flipX ? 1 : -1);
 		    this.#currentAnim = this.scene.tweens.add({
 			    targets: this.#sprite,
@@ -70,8 +66,7 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
         let calculated = currentTime-1000*Math.floor(currentTime/1000);
         if(calculated == 999) {
             
-            //console.log("soy attack");
-
+            this.#sprite.clearTint();
             let posObj = this.#sprite.x + 25*(this.#sprite.flipX ? -1 : 1);
 		    this.#currentAnim = this.scene.tweens.add({
 			    targets: this.#sprite, 
@@ -89,12 +84,12 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
         let calculated = currentTime-1000*Math.floor(currentTime/1000);
         if(calculated == 999) {
 
-            //console.log("soy idle");
-
+            this.#sprite.clearTint();
 		    this.#currentAnim = this.scene.tweens.add({
 		    	targets: this.#sprite,
 		    	scale: '*=0.95',
 		    	y: 2,
+                x: 0,
 		    	duration: calculated*1,
 		    	ease: 'linear',
 		    	yoyo: true, 
@@ -129,7 +124,6 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
         }
 
     }
-    // Actualiza el texto.
     shapeScale(x, y)
     {
         this.setDisplaySize(this.displayWidth*x, this.displayHeight*y);

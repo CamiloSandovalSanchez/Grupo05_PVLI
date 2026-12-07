@@ -18,7 +18,7 @@ export default class PosibleRivals
             this.Tier3Rivals = [RivalInfo, Boolean]
         ];
 
-        this.Tier1Rivals[0] = [new RivalInfo(scene, 1, "Janitor", "Apolo", "BarcoPirata", "LavaSlime", "Atlas", "Sirena"), true];
+        this.Tier1Rivals[0] = [new RivalInfo(scene, 1, "T1Enemy1", "Apolo", "BarcoPirata", "LavaSlime", "Atlas", "Sirena"), true];
         this.Tier1Rivals[1] = [new RivalInfo(scene, 1, "T1Enemy1", "Cerbero", "Cerbero", "LavaSlime", "Medusa", "LavaSlime"), true];
         this.Tier1Rivals[2] = [new RivalInfo(scene, 1, "T1Enemy2", "AquaBlob", "BarcoPirata", "Torbellino", "SmokePuff", "Sirena"), true];
         this.Tier1Rivals[3] = [new RivalInfo(scene, 1, "T1Enemy3", "Apolo", "BarcoPirata", "LavaSlime", "Atlas", "Sirena"), true];
