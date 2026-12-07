@@ -38,6 +38,26 @@ export default class AttackHandler extends EventTarget
         return this.#attackBuildup;
     }
 
+    getDamage()
+    {
+        return this._attackInfo.getDamage();
+    }
+
+    getAttackPower()
+    {
+        if (this._attackInfo.getAttackType() === AttackInfo.attackTypes.UNABLE) {
+            return 0;
+        }
+
+        return this._attackInfo.getDamage() / (this.#attackCooldown / 1000);
+    }
+
+    setDamage(value)
+    {
+        const difference = value - this._attackInfo.getDamage();
+        this._attackInfo.addAttack(difference);
+    }
+
     // Método de cambio de la stat de buildup de esta bestia.
     changeBuildup(value){
         if (this._attackInfo.getStatBlock() === false){

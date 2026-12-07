@@ -23,6 +23,8 @@ export default class Beast
     #healthBar; // HealthBar de la bestia
     #buildupBar; // Barra de buildup de la bestia
 
+    #hasNeighborStats = false;
+
     constructor(lifeObject, attackObject, sprite, healthBar, buildupBar)
     {
         // Inicialización de las variables, comprobando su tipo.
@@ -111,6 +113,31 @@ export default class Beast
             
         }
         else console.error("Se ha intentado cambiar la posición de una bestia a una inválida.");
+    }
+
+    getStats()
+    {
+        return {
+            health: this.#lifeObject.getMaxHealth(),
+            attack: this.#attackObject.getDamage(),
+            defense: this.#lifeObject.getDefense(),
+            attackPower: this.#attackObject.getAttackPower()
+        };
+    }
+    
+    setInitialStats(health, attack, defense)
+    {
+        this.#lifeObject.setInitialHealth(health);
+        this.#attackObject.setDamage(attack);
+        this.#lifeObject.setDefense(defense);
+
+        this._updateHealthBar();
+    }
+    
+    // Método que usara Hecaronquiros para el calculo de sus stats
+    hasNeighborStats()
+    {
+        return this.#hasNeighborStats;
     }
 
     // Método para actualizar la bestia
@@ -203,6 +230,30 @@ export default class Beast
             }
         }
         else console.error("Una Beast no ha recibido un objeto AttackInfo en la escucha onAttack. No podrá acabar de atacar");
+    }
+
+    applyNeighborStats(own, counterClockwise, clockwise)
+    {
+        if (!this.#hasNeighborStats) return;
+
+        if (counterClockwise === null) {
+            counterClockwise = {health: 0, attack: 0, defense: 0};
+        }
+
+        if (clockwise === null) {
+            clockwise = {health: 0, attack: 0, defense: 0};
+        }
+
+        const health = Math.max(1, own.health + counterClockwise.health - clockwise.health);
+        const attack = Math.max(1, own.attack + counterClockwise.attack - clockwise.attack);
+        const defense = Math.max(1, own.defense + counterClockwise.defense - clockwise.defense);
+
+        this.setInitialStats(health, attack, defense);
+    }
+
+    enableNeighborStats()
+    {
+        this.#hasNeighborStats = true;
     }
 
     _updateHealthBar()

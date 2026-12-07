@@ -199,7 +199,7 @@ import PosibleRivals from "../utility/posiblerivals.js";
                     let disponible = false;
                     let subIndex = 0;
                     //while(!disponible){
-                        let indice = Math.floor(Math.random() * (rivalesNTier.length - 1));
+                        let indice = Math.floor(Math.random() * rivalesNTier.length);
                         disponible = rivalesNTier[indice][1];
                     //    rivalesNTier[indice][1] = false;
                         subIndex = indice;

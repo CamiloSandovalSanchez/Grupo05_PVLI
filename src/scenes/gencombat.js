@@ -59,13 +59,13 @@ import RivalInfo from '../utility/rivalinfo.js';
             this.combatRival.getLeader(),
             new SpriteContainer(this, 0.72, 0.65, 1, 'pent', 0), 
             new RotateButton(this, -0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CCW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, false, {textLeftMargin: 40, textRightMargin: 40}),
-            new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40})
+            new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40}), 10
         );
             
     
         this.puff6 = this.EntityManager.spawnBeast(elementEarth, EntityManager.tags.Golem);
         
-        this.puff7 = this.EntityManager.spawnBeast(elementAir, EntityManager.tags.SmokePuff);
+        this.puff7 = this.EntityManager.spawnBeast(elementEarth, EntityManager.tags.Hecatonquiros);
     
         this.puff8 = this.EntityManager.spawnBeast(elementWater, EntityManager.tags.AquaBlob);
     
@@ -83,6 +83,27 @@ import RivalInfo from '../utility/rivalinfo.js';
     
         this.pentagon1.setRivalPentagon(this.pentagon2);
         this.pentagon2.setRivalPentagon(this.pentagon1);
+
+        const pentagons = [this.pentagon1, this.pentagon2];
+
+        for (const pentagon of pentagons) {
+            const beasts = pentagon.getBeasts();
+
+            const stats = beasts.map(beast => {
+                if (beast === null) return null;
+                return beast.getStats();
+            });
+
+            for (let i = 0; i < beasts.length; i++) {
+                if (beasts[i] === null) continue;
+
+                beasts[i].applyNeighborStats(
+                    stats[i],
+                    stats[(i + 4) % 5],
+                    stats[(i + 1) % 5]
+                );
+            }
+        }
     
         // this.backButton = new MenuButton("Back to map", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         

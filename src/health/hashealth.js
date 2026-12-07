@@ -54,6 +54,26 @@ export default class HasHealth extends EventTarget
         return this.#maxLifePoints;
     }
 
+    getDefense()
+    {
+        return this.#defense;
+    }
+
+    setDefense(value)
+    {
+        const difference = value - this.#defense;
+        this.changeDefense(difference);
+    }
+    setInitialHealth(value)
+    {
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 1) {
+            throw new TypeError("La vida inicial debe ser un número válido mayor o igual a 1");
+        }
+
+        this.#maxLifePoints = value;
+        this.#currentLifePoints = value;
+    }
+
     // Método encargado de realizar el daño al objeto con vida según el tipo de ataque.
     // Asume que attack es un AttackInfo (delega la tarea al objeto que actua como intermediario; Beast o TeamLeader son ejemplos)
     hit(attack)

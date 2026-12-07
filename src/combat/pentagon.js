@@ -112,7 +112,13 @@ export default class Pentagon extends EventTarget
         this.#sprite.add(this.#counterClockwiseRotationButton);
 
         this.#sprite.setDepth(0);
-        if (!this.isPlayerPentagon()) this.#sprite.flipX(true);
+        this.#sprite.setDepth(0);
+
+        if (!this.isPlayerPentagon()) {
+            this.#sprite.flipX(true);
+            this.#clockwiseRotationButton.setVisible(false);
+            this.#counterClockwiseRotationButton.setVisible(false);
+        }
 
         // Suscripción al evento de cambio de cooldown.
         this.addEventListener("rotateEnemy", (event) => {this.forceRotate(event)});
@@ -129,6 +135,11 @@ export default class Pentagon extends EventTarget
     getSpriteY()
     {
         return this.#sprite.y;
+    }
+
+    getBeasts()
+    {
+        return this.#beasts.slice();
     }
 
     // Método para intentar rotar el pentágono. Puede fallar, devolviendo un booleano que indica su éxito.
@@ -174,15 +185,30 @@ export default class Pentagon extends EventTarget
     // Actualiza el pentágono.
     update(dt)
     {
-        // Solo sí la batalla está activa se ejecutará el update del pentágono
-        if (GameManager.instance.getBattleOn()){
-            this.#tPassedSinceRotation += dt;
+        if (!GameManager.instance.getBattleOn()) return;
 
-            for(let i = 0; i < this.#beasts.length; ++i) if (this.#beasts[i] !== null) this.#beasts[i].update(dt);
+        this.#tPassedSinceRotation += dt;
 
-            // Actualización lógica y visual de los botones.
-            this.#clockwiseRotationButton.updateButton(this.#tPassedSinceRotation/1000, this.#rotationCooldown);
-            this.#counterClockwiseRotationButton.updateButton(this.#tPassedSinceRotation/1000, this.#rotationCooldown);
+        for (let i = 0; i < this.#beasts.length; i++) {
+            if (this.#beasts[i] !== null) {
+                this.#beasts[i].update(dt);
+            }
+        }
+
+        if (!GameManager.instance.getBattleOn()) return;
+
+        if (!this.isPlayerPentagon()) {
+            if (this.#tPassedSinceRotation >= this.#rotationCooldown * 1000) {
+                this.chooseRotation();
+            }
+        }
+
+        this.#clockwiseRotationButton.updateButton(this.#tPassedSinceRotation / 1000, this.#rotationCooldown);
+        this.#counterClockwiseRotationButton.updateButton(this.#tPassedSinceRotation / 1000, this.#rotationCooldown);
+
+        if (!this.isPlayerPentagon()) {
+            this.#clockwiseRotationButton.disableButton();
+            this.#counterClockwiseRotationButton.disableButton();
         }
     }
 
@@ -206,6 +232,35 @@ export default class Pentagon extends EventTarget
             }
         }
         else console.error("Se esta intentando atacar en un Pentagon con un objeto que no es un AttackInfo. Se ignorará el ataque");
+    }
+
+    chooseRotation()
+    {
+        const getScore = offset => {
+            let score = 0;
+
+            for (let position = 0; position < 3; position++) {
+                const index = (position - offset + 5) % 5;
+                const beast = this.#beasts[index];
+
+                if (beast === null || beast.isDead()) continue;
+
+                score += 5 + beast.getStats().attackPower;
+            }
+
+            return score;
+        };
+
+        const currentScore = getScore(0);
+        const clockwiseScore = getScore(1);
+        const counterClockwiseScore = getScore(-1);
+
+        if (clockwiseScore > currentScore && clockwiseScore >= counterClockwiseScore) {
+            this.tryToRotate(true);
+        }
+        else if (counterClockwiseScore > currentScore) {
+            this.tryToRotate(false);
+        }
     }
 
     // Método para curar a las bestias de este pentágono.

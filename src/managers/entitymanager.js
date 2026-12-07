@@ -19,61 +19,84 @@ export default class EntityManager
     #scene;
 
     // Se guardan los tags de las bestias aquí
-    static tags = Object.freeze({
+static tags = Object.freeze({
+    AquaBlob: [1, "WATER"],
+    Kraken: [2, "WATER"],
+    BarcoPirata: [3, "WATER"],
+    OraculoDeLasMareas: [4, "WATER"],
+    HorrorAbisal: [5, "WATER"],
+    Sirena: [6, "WATER"],
+    Leviathan: [7, "WATER"],
+    EsponjaDeMar: [8, "WATER"],
 
-        //ELECTRICO: 0
-        LightningSpirit: [1,"ELECTRIC"],
-        
-        //AGUA: 1
-        AquaBlob: [2,"WATER"],
-        Sirena: [3,"WATER"],
-        BarcoPirata: [4,"WATER"],
-        
-        //AIRE: 2,
-        SmokePuff:[5,"AIR"],
-        Hada: [6,"AIR"],
-        Torbellino: [7,"AIR"],
-        
-        
-        //FUEGO: 3,
-        LavaSlime: [8,"FIRE"],
-        Apolo: [9,"FIRE"],
-        Cerbero: [10,"FIRE"], 
+    LavaSlime: [9, "FIRE"],
+    Cerbero: [10, "FIRE"],
+    ElHorno: [11, "FIRE"],
+    AveFenix: [12, "FIRE"],
+    LeonDeFuego: [13, "FIRE"],
+    Taurox: [14, "FIRE"],
+    Ifrit: [15, "FIRE"],
+    Apolo: [16, "FIRE"],
 
-        
-        //TIERRA: 4,
-        Golem: [11,"EARTH"],
-        Atlas: [12,"EARTH"],
-        Hecatonquiros: [13,"EARTH"],
-        Medusa: [14,"EARTH"],
-        
-        //VIDA: 5,
+    SmokePuff: [17, "AIR"],
+    Grifo: [18, "AIR"],
+    Djinn: [19, "AIR"],
+    Pegaso: [20, "AIR"],
+    Hada: [21, "AIR"],
+    Arcangel: [22, "AIR"],
+    Querubin: [23, "AIR"],
+    Torbellino: [24, "AIR"],
 
-        //MUERTE: 6,
-        Bloodbath: [15,"DEATH"],
+    Golem: [25, "EARTH"],
+    OvejaDePiedra: [26, "EARTH"],
+    Hydra: [27, "EARTH"],
+    Medusa: [28, "EARTH"],
+    GargolaDePiedra: [29, "EARTH"],
+    Hecatonquiros: [30, "EARTH"],
+    Atlas: [31, "EARTH"],
+    Tifon: [32, "EARTH"],
 
+    LightningSpirit: [33, "ELECTRIC"],
+    Chispas: [34, "ELECTRIC"],
+    AceleradorDeParticulas: [35, "ELECTRIC"],
+    ElefanteElectrico: [36, "ELECTRIC"],
+    Seth: [37, "ELECTRIC"],
+    MaestroDeLasBaratijas: [38, "ELECTRIC"],
+    RelojeroMaestro: [39, "ELECTRIC"],
+    Fenrir: [40, "ELECTRIC"],
 
-        //LIDERES: 7,
-        Janitor: 16,
-        
-        T1Enemy1: 17,
-        T1Enemy2: 18,
-        T1Enemy3: 19,
-        T1Enemy4: 20,
-        T1Enemy5: 21,
-        T1Enemy6: 22,
-    
-        T2Enemy1: 23,
-        T2Enemy2: 24,
-        T2Enemy3: 25,
-        T2Enemy4: 26,
-        
-        T3Enemy1: 27,
-        T3Enemy2: 28,
-        T3Enemy3: 29,
-        T3Enemy4: 30,
-        T3Enemy5: 31,
-    });
+    BestiaEnredadera: [41, "LIFE"],
+    ArbolSabio: [42, "LIFE"],
+    Gaia: [43, "LIFE"],
+    Leshen: [44, "LIFE"],
+    Ninfa: [45, "LIFE"],
+
+    Aracne: [46, "DEATH"],
+    Hades: [47, "DEATH"],
+    Baihu: [48, "DEATH"],
+    Wendigo: [49, "DEATH"],
+    Bloodbath: [50, "DEATH"],
+
+    Janitor: 51,
+
+    T1Enemy1: 52,
+    T1Enemy2: 53,
+    T1Enemy3: 54,
+    T1Enemy4: 55,
+    T1Enemy5: 56,
+    T1Enemy6: 57,
+
+    T2Enemy1: 58,
+    T2Enemy2: 59,
+    T2Enemy3: 60,
+    T2Enemy4: 61,
+
+    T3Enemy1: 62,
+    T3Enemy2: 63,
+    T3Enemy3: 64,
+    T3Enemy4: 65,
+    T3Enemy5: 66
+});
     
     // Las exceciones ya son controladas a la hora de tratar de crear una bestia asi que no son necesarias en este manager
     constructor(scene)
@@ -95,24 +118,24 @@ export default class EntityManager
         switch(tag){
             case (EntityManager.tags.Janitor): return this.#loadJanitor();
             
-            case (EntityManager.tags.T1Enemy1): return this.#loadEenemy();
-            case (EntityManager.tags.T1Enemy2): return this.#loadEenemy();
-            case (EntityManager.tags.T1Enemy3): return this.#loadEenemy();
-            case (EntityManager.tags.T1Enemy4): return this.#loadEenemy();
-            case (EntityManager.tags.T1Enemy5): return this.#loadEenemy();
-            case (EntityManager.tags.T1Enemy6): return this.#loadEenemy();
+            case (EntityManager.tags.T1Enemy1): return this.#loadEnemy();
+            case (EntityManager.tags.T1Enemy2): return this.#loadEnemy();
+            case (EntityManager.tags.T1Enemy3): return this.#loadEnemy();
+            case (EntityManager.tags.T1Enemy4): return this.#loadEnemy();
+            case (EntityManager.tags.T1Enemy5): return this.#loadEnemy();
+            case (EntityManager.tags.T1Enemy6): return this.#loadEnemy();
             
-            case (EntityManager.tags.T2Enemy1): return this.#loadEenemy();
-            case (EntityManager.tags.T2Enemy2): return this.#loadEenemy();
-            case (EntityManager.tags.T2Enemy3): return this.#loadEenemy();
-            case (EntityManager.tags.T2Enemy4): return this.#loadEenemy();
+            case (EntityManager.tags.T2Enemy1): return this.#loadEnemy();
+            case (EntityManager.tags.T2Enemy2): return this.#loadEnemy();
+            case (EntityManager.tags.T2Enemy3): return this.#loadEnemy();
+            case (EntityManager.tags.T2Enemy4): return this.#loadEnemy();
 
-            case (EntityManager.tags.T3Enemy1): return this.#loadEenemy();
-            case (EntityManager.tags.T3Enemy2): return this.#loadEenemy();
-            case (EntityManager.tags.T3Enemy3): return this.#loadEenemy();
-            case (EntityManager.tags.T3Enemy4): return this.#loadEenemy();
-            case (EntityManager.tags.T3Enemy5): return this.#loadEenemy();
-            default: this.#loadEenemy();//PROVISIONAL
+            case (EntityManager.tags.T3Enemy1): return this.#loadEnemy();
+            case (EntityManager.tags.T3Enemy2): return this.#loadEnemy();
+            case (EntityManager.tags.T3Enemy3): return this.#loadEnemy();
+            case (EntityManager.tags.T3Enemy4): return this.#loadEnemy();
+            case (EntityManager.tags.T3Enemy5): return this.#loadEnemy();
+            default: return this.#loadEnemy();
         }
     }
 
@@ -144,89 +167,111 @@ export default class EntityManager
         else console.error("Se ha introducido en spawnBeast del BeastManager el parámetro elemento mal.")
     }
 
-    #searchAir(tag)
+    #searchWater(tag)
+{
+    switch(tag)
     {
-        switch(tag)
-        {
-            case (EntityManager.tags.SmokePuff[0]): 
-                return this.#loadSmokePuff();
-            case (EntityManager.tags.Hada[0]): 
-                return this.#loadHada();
-            case (EntityManager.tags.Torbellino[0]): 
-                return this.#loadTorbellino();
-            default: 
-                console.error("no se ha encontrado a la bestia de viento");
-        }
+        case EntityManager.tags.AquaBlob[0]: return this.#loadAquaBlob();
+        case EntityManager.tags.Kraken[0]: return this.#loadKraken();
+        case EntityManager.tags.BarcoPirata[0]: return this.#loadBarcoPirata();
+        case EntityManager.tags.OraculoDeLasMareas[0]: return this.#loadOraculoDeLasMareas();
+        case EntityManager.tags.HorrorAbisal[0]: return this.#loadHorrorAbisal();
+        case EntityManager.tags.Sirena[0]: return this.#loadSirena();
+        case EntityManager.tags.Leviathan[0]: return this.#loadLeviathan();
+        case EntityManager.tags.EsponjaDeMar[0]: return this.#loadEsponjaDeMar();
+        default: throw new Error("No se ha encontrado la bestia de agua.");
     }
+}
 
-    #searchFire(tag)
+#searchFire(tag)
+{
+    switch(tag)
     {
-        switch(tag)
-        {
-            case (EntityManager.tags.LavaSlime[0]): 
-                return this.#loadLavaSlime();
-            case (EntityManager.tags.Apolo[0]): 
-                return this.#loadApolo();
-            case (EntityManager.tags.Cerbero[0]): 
-                return this.#loadCerbero();
-            default: console.error("no se ha encontrado a la bestia de fuego");
-        }
+        case EntityManager.tags.LavaSlime[0]: return this.#loadLavaSlime();
+        case EntityManager.tags.Cerbero[0]: return this.#loadCerbero();
+        case EntityManager.tags.ElHorno[0]: return this.#loadElHorno();
+        case EntityManager.tags.AveFenix[0]: return this.#loadAveFenix();
+        case EntityManager.tags.LeonDeFuego[0]: return this.#loadLeonDeFuego();
+        case EntityManager.tags.Taurox[0]: return this.#loadTaurox();
+        case EntityManager.tags.Ifrit[0]: return this.#loadIfrit();
+        case EntityManager.tags.Apolo[0]: return this.#loadApolo();
+        default: throw new Error("No se ha encontrado la bestia de fuego.");
     }
-    #searchWater(tag){
-        switch(tag){
-            case (EntityManager.tags.AquaBlob[0]): 
-                return this.#loadAquaBlob();
-            case (EntityManager.tags.Sirena[0]): 
-                return this.#loadSirena();
-            case (EntityManager.tags.BarcoPirata[0]): 
-                return this.#loadBarcoPirata();
-            default: 
-                console.error("no se ha encontrado a la bestia de agua");
-        }
-    }
-    #searchEarth(tag){
-        switch(tag)
-        {
-            case (EntityManager.tags.Golem[0]): 
-                return this.#loadGolem();
-            case (EntityManager.tags.Atlas[0]): 
-                return this.#loadAtlas();
-            case (EntityManager.tags.Hecatonquiros[0]): 
-                return this.#loadHecatonquiros();
-            case (EntityManager.tags.Medusa[0]): 
-                return this.#loadMedusa();
-            default: 
-                console.error("no se ha encontrado a la bestia de tierra");
-        }
-    }
-    #searchElectric(tag){
-        switch(tag)
-        {
-            case (EntityManager.tags.LightningSpirit[0]): 
-                return this.#loadLightningSpirit();
-            default: 
-                console.error("no se ha encontrado a la bestia de eléctrico");
-        }
-    }
-    #searchLife(tag)
-    {
-        switch(tag)
-        {
-            default: 
-                console.error("no se ha encontrado a la bestia de vida");
-        }
-    }
-    #searchDeath(tag)
-    {
-        switch(tag)
-        {
-            case (EntityManager.tags.Bloodbath[0]):
-                return this.#loadBloodbath();
+}
 
-            default: 
-                console.error("no se ha encontrado a la bestia de muerte");
-        }
+#searchAir(tag)
+{
+    switch(tag)
+    {
+        case EntityManager.tags.SmokePuff[0]: return this.#loadSmokePuff();
+        case EntityManager.tags.Grifo[0]: return this.#loadGrifo();
+        case EntityManager.tags.Djinn[0]: return this.#loadDjinn();
+        case EntityManager.tags.Pegaso[0]: return this.#loadPegaso();
+        case EntityManager.tags.Hada[0]: return this.#loadHada();
+        case EntityManager.tags.Arcangel[0]: return this.#loadArcangel();
+        case EntityManager.tags.Querubin[0]: return this.#loadQuerubin();
+        case EntityManager.tags.Torbellino[0]: return this.#loadTorbellino();
+        default: throw new Error("No se ha encontrado la bestia de aire.");
     }
+}
+
+#searchEarth(tag)
+{
+    switch(tag)
+    {
+        case EntityManager.tags.Golem[0]: return this.#loadGolem();
+        case EntityManager.tags.OvejaDePiedra[0]: return this.#loadOvejaDePiedra();
+        case EntityManager.tags.Hydra[0]: return this.#loadHydra();
+        case EntityManager.tags.Medusa[0]: return this.#loadMedusa();
+        case EntityManager.tags.GargolaDePiedra[0]: return this.#loadGargolaDePiedra();
+        case EntityManager.tags.Hecatonquiros[0]: return this.#loadHecatonquiros();
+        case EntityManager.tags.Atlas[0]: return this.#loadAtlas();
+        case EntityManager.tags.Tifon[0]: return this.#loadTifon();
+        default: throw new Error("No se ha encontrado la bestia de tierra.");
+    }
+}
+
+#searchElectric(tag)
+{
+    switch(tag)
+    {
+        case EntityManager.tags.LightningSpirit[0]: return this.#loadLightningSpirit();
+        case EntityManager.tags.Chispas[0]: return this.#loadChispas();
+        case EntityManager.tags.AceleradorDeParticulas[0]: return this.#loadAceleradorDeParticulas();
+        case EntityManager.tags.ElefanteElectrico[0]: return this.#loadElefanteElectrico();
+        case EntityManager.tags.Seth[0]: return this.#loadSeth();
+        case EntityManager.tags.MaestroDeLasBaratijas[0]: return this.#loadMaestroDeLasBaratijas();
+        case EntityManager.tags.RelojeroMaestro[0]: return this.#loadRelojeroMaestro();
+        case EntityManager.tags.Fenrir[0]: return this.#loadFenrir();
+        default: throw new Error("No se ha encontrado la bestia de electricidad.");
+    }
+}
+
+#searchLife(tag)
+{
+    switch(tag)
+    {
+        case EntityManager.tags.BestiaEnredadera[0]: return this.#loadBestiaEnredadera();
+        case EntityManager.tags.ArbolSabio[0]: return this.#loadArbolSabio();
+        case EntityManager.tags.Gaia[0]: return this.#loadGaia();
+        case EntityManager.tags.Leshen[0]: return this.#loadLeshen();
+        case EntityManager.tags.Ninfa[0]: return this.#loadNinfa();
+        default: throw new Error("No se ha encontrado la bestia de vida.");
+    }
+}
+
+#searchDeath(tag)
+{
+    switch(tag)
+    {
+        case EntityManager.tags.Aracne[0]: return this.#loadAracne();
+        case EntityManager.tags.Hades[0]: return this.#loadHades();
+        case EntityManager.tags.Baihu[0]: return this.#loadBaihu();
+        case EntityManager.tags.Wendigo[0]: return this.#loadWendigo();
+        case EntityManager.tags.Bloodbath[0]: return this.#loadBloodbath();
+        default: throw new Error("No se ha encontrado la bestia de muerte.");
+    }
+}
 
 
     /* ------------------------------------------- */
@@ -237,18 +282,18 @@ export default class EntityManager
         let elementLeader = new Element(Element.types.NEUTRAL);
         return new TeamLeader(
             true,
-            new HasHealth(50, 0, elementLeader),
+            new HasHealth(100, 0, elementLeader),
             new DeafultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementLeader), 5000),
             new SpriteContainer(this.#scene, -0.2, 0, 0.8, 'janitorSheet', 0),
             new HealthBar(this.#scene, -15, 100, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100)
         );
     }
 
-    #loadEenemy(){
+    #loadEnemy(){
         let elementLeader = new Element(Element.types.NEUTRAL);
         return new TeamLeader(
             false,
-            new HasHealth(50, 0, elementLeader),
+            new HasHealth(100, 0, elementLeader),
             new DeafultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementLeader), 5000),
             new SpriteContainer(this.#scene, 0.2, 0, 0.8, 'janitor', 0),
             new HealthBar(this.#scene, 15, 100, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100)
@@ -258,141 +303,227 @@ export default class EntityManager
     /* ------------------------------------------- */
     /* ----- Métodos de creación de bestias ------ */
     /* ------------------------------------------- */
-    
-    #loadSmokePuff(){
-        let elementAir = new Element(Element.types.AIR);
+    #createBeast(health, attack, defense, cooldown, elementType, texture, scale = 0.7, AttackClass = DeafultAttack, attackType = AttackInfo.attackTypes.NORMAL, canHurtLeader = true)
+    {
+        const element = new Element(elementType);
+        const cannotAttack = cooldown === null;
+
+        if (cannotAttack) {
+            attackType = AttackInfo.attackTypes.UNABLE;
+            cooldown = 1000;
+        }
+
+        if (!this.#scene.textures.exists(texture)) {
+            texture = "puff";
+        }
+
         return new Beast(
-                    new HasHealth(100, 5, elementAir),
-                    new DeafultAttack(new AttackInfo(30, AttackInfo.attackTypes.NORMAL, elementAir), 5000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.65, 'puff', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
+            new HasHealth(health, defense, element),
+            new AttackClass(new AttackInfo(attack, attackType, element, canHurtLeader), cooldown),
+            new SpriteContainer(this.#scene, 0, 0, scale, texture, 0),
+            new HealthBar(this.#scene, 0, -75, "healthbarBG", 0, "healthbarFILL", 0, health, health),
+            new BuildupBar(this.#scene, 0, 75, "buildupbarBG", 0, "buildupbarFILL", 0, 0, cooldown)
+        );
+    }
+     #loadAquaBlob(){
+    return this.#createBeast(65, 10, 0, 5000, Element.types.WATER, "aquablob", 0.65);
     }
 
-    #loadAquaBlob(){
-        let elementWater = new Element(Element.types.WATER);
-        return new Beast(
-                    new HasHealth(100, 5, elementWater),
-                    new DeafultAttack(new AttackInfo(30, AttackInfo.attackTypes.NORMAL, elementWater), 5000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.65, 'aquablob', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
+    #loadKraken(){
+        return this.#createBeast(105, 20, 0, 9000, Element.types.WATER, "kraken");
     }
-    #loadGolem(){
-        let elementEarth = new Element(Element.types.EARTH);
-        return new Beast(
-                    new HasHealth(70, 5, elementEarth),
-                    new DeafultAttack(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementEarth), 5000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.65, 'golem', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadLightningSpirit(){
-        let elementElectric = new Element(Element.types.ELECTRIC);
-        return new Beast(
-                    new HasHealth(100, 5, elementElectric),
-                    new DeafultAttack(new AttackInfo(30, AttackInfo.attackTypes.NORMAL, elementElectric), 5000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.65, 'lightspirit', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadLavaSlime(){
-        let elementFire = new Element(Element.types.FIRE);
-        return new Beast(
-                    new HasHealth(50, 0, elementFire),//(HP, def)
-                    new DeafultAttack(new AttackInfo(20, AttackInfo.attackTypes.NORMAL, elementFire), 1000),//(att)
-                    new SpriteContainer(this.#scene, 0, 0, 0.7, 'lavaslime', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadCerbero(){
-        let elementFire = new Element(Element.types.FIRE);
-        return new Beast(
-                    new HasHealth(120, 0, elementFire),//(HP, def)
-                    new MultiAttack(new AttackInfo(20, AttackInfo.attackTypes.NORMAL, elementFire, false), 5000),//(att)
-                    new SpriteContainer(this.#scene, 0, 0, 0.7, 'cerbero', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadHada(){
-        let elementAir = new Element(Element.types.AIR);
-        return new Beast(
-                    new HasHealth(50, 10, elementAir),
-                    new GlobalAttack(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementAir), 5000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.7, 'hada', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadTorbellino(){
-        let elementAir = new Element(Element.types.AIR);
-        return new Beast(
-                    new HasHealth(50, 10, elementAir),
-                    new DeafultAttack(new AttackInfo(5, AttackInfo.attackTypes.NORMAL, elementAir), 1000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.7, 'torbellino', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadAtlas(){
-        let elementEarth = new Element(Element.types.EARTH);
-        return new Beast(
-                    new HasHealth(230, 0, elementEarth),
-                    new DeafultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementEarth), 1000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.8, 'atlas', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadMedusa(){
-        let elementEarth = new Element(Element.types.EARTH);
-        return new Beast(
-                    new HasHealth(230, 0, elementEarth),
-                    new DeafultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementEarth), 1000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.8, 'medusa', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadHecatonquiros(){
-        let elementEarth = new Element(Element.types.EARTH);
-        return new Beast(
-                    new HasHealth(100, 0, elementEarth),
-                    new DeafultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementEarth), 1000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.7, 'hecaton', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadSirena(){
-        let elementWater = new Element(Element.types.WATER);
-        return new Beast(
-                    new HasHealth(45, 5, elementWater),
-                    new DeafultAttack(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementWater), 1000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.7, 'sirena', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 45, 45),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
-    #loadApolo(){
-        let elementFire = new Element(Element.types.FIRE);
-        return new Beast(
-                    new HasHealth(45, 5, elementFire),
-                    new DeafultAttack(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementFire), 1000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.7, 'apolo', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 45, 45),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
-    }
+
     #loadBarcoPirata(){
-        let elementWater = new Element(Element.types.WATER);
-        return new Beast(
-                    new HasHealth(45, 5, elementWater),
-                    new DeafultAttack(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementWater), 1000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.75, 'barco', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
+        return this.#createBeast(55, 25, 0, 5000, Element.types.WATER, "barco", 0.75);
     }
+
+    #loadOraculoDeLasMareas(){
+        return this.#createBeast(75, 5, 0, 5000, Element.types.WATER, "oraculo");
+    }
+
+    #loadHorrorAbisal(){
+        return this.#createBeast(75, 15, 0, 5000, Element.types.WATER, "horrorabisal");
+    }
+
+    #loadSirena(){
+        return this.#createBeast(45, 10, 5, 5000, Element.types.WATER, "sirena");
+    }
+
+    #loadLeviathan(){
+        return this.#createBeast(125, 20, 0, 15000, Element.types.WATER, "leviathan");
+    }
+
+    #loadEsponjaDeMar(){
+        return this.#createBeast(60, 0, 5, null, Element.types.WATER, "esponja");
+    }
+
+    #loadLavaSlime(){
+        return this.#createBeast(50, 20, 0, 5000, Element.types.FIRE, "lavaslime");
+    }
+
+    #loadCerbero(){
+        return this.#createBeast(70, 10, 0, 4000, Element.types.FIRE, "cerbero", 0.7, MultiAttack, AttackInfo.attackTypes.NORMAL, false);
+    }
+
+    #loadElHorno(){
+        return this.#createBeast(100, 5, 10, 20000, Element.types.FIRE, "elhorno");
+    }
+
+    #loadAveFenix(){
+        return this.#createBeast(40, 10, 0, 5000, Element.types.FIRE, "avefenix");
+    }
+
+    #loadLeonDeFuego(){
+        return this.#createBeast(110, 20, 0, 7500, Element.types.FIRE, "leondefuego");
+    }
+
+    #loadTaurox(){
+        return this.#createBeast(100, 30, 0, 12000, Element.types.FIRE, "taurox", 0.7, DeafultAttack, AttackInfo.attackTypes.PIERCING);
+    }
+
+    #loadIfrit(){
+        return this.#createBeast(80, 0, 0, 4000, Element.types.FIRE, "ifrit", 0.7, DeafultAttack, AttackInfo.attackTypes.PIERCING);
+    }
+
+    #loadApolo(){
+        return this.#createBeast(130, 40, 0, 12000, Element.types.FIRE, "apolo");
+    }
+
+    #loadSmokePuff(){
+        return this.#createBeast(50, 10, 5, 5000, Element.types.AIR, "puff", 0.65);
+    }
+
+    #loadGrifo(){
+        return this.#createBeast(90, 10, 0, 10000, Element.types.AIR, "grifo");
+    }
+
+    #loadDjinn(){
+        return this.#createBeast(75, 0, 0, 6000, Element.types.AIR, "djinn");
+    }
+
+    #loadPegaso(){
+        return this.#createBeast(50, 15, 0, 4500, Element.types.AIR, "pegaso");
+    }
+
+    #loadHada(){
+        return this.#createBeast(50, 5, 10, 5000, Element.types.AIR, "hada", 0.7, GlobalAttack);
+    }
+
+    #loadArcangel(){
+        return this.#createBeast(100, 5, 5, 8000, Element.types.AIR, "arcangel");
+    }
+
+    #loadQuerubin(){
+        return this.#createBeast(100, 15, 10, 10000, Element.types.AIR, "querubin");
+    }
+
+    #loadTorbellino(){
+        return this.#createBeast(65, 10, 5, 7000, Element.types.AIR, "torbellino");
+    }
+
+    #loadGolem(){
+        return this.#createBeast(70, 15, 5, 8000, Element.types.EARTH, "golem", 0.65);
+    }
+
+    #loadOvejaDePiedra(){
+        return this.#createBeast(15, 5, 30, 5000, Element.types.EARTH, "ovejapiedra");
+    }
+
+    #loadHydra(){
+        return this.#createBeast(60, 15, 0, 5000, Element.types.EARTH, "hydra");
+    }
+
+    #loadMedusa(){
+        return this.#createBeast(40, 0, 0, 15000, Element.types.EARTH, "medusa", 0.8);
+    }
+
+    #loadGargolaDePiedra(){
+        return this.#createBeast(75, 15, 10, null, Element.types.EARTH, "gargola");
+    }
+
+    #loadHecatonquiros(){
+        const beast = this.#createBeast(50, 0, 0, 6500, Element.types.EARTH, "hecaton");
+        beast.enableNeighborStats();
+        return beast;
+    }
+
+    #loadAtlas(){
+        return this.#createBeast(230, 0, 0, null, Element.types.EARTH, "atlas", 0.8);
+    }
+
+    #loadTifon(){
+        return this.#createBeast(100, 5, 25, 10000, Element.types.EARTH, "tifon");
+    }
+
+    #loadLightningSpirit(){
+        return this.#createBeast(50, 10, 0, 3000, Element.types.ELECTRIC, "lightspirit", 0.65);
+    }
+
+    #loadChispas(){
+        return this.#createBeast(80, 5, 0, 3500, Element.types.ELECTRIC, "chispas");
+    }
+
+    #loadAceleradorDeParticulas(){
+        return this.#createBeast(90, 5, 0, 8000, Element.types.ELECTRIC, "acelerador");
+    }
+
+    #loadElefanteElectrico(){
+        return this.#createBeast(140, 20, 0, 15000, Element.types.ELECTRIC, "elefante");
+    }
+
+    #loadSeth(){
+        return this.#createBeast(125, 15, 10, 7000, Element.types.ELECTRIC, "seth", 0.7, GlobalAttack);
+    }
+
+    #loadMaestroDeLasBaratijas(){
+        return this.#createBeast(65, 5, 5, 5000, Element.types.ELECTRIC, "maestrobaratijas");
+    }
+
+    #loadRelojeroMaestro(){
+        return this.#createBeast(50, 5, 5, 5000, Element.types.ELECTRIC, "relojero");
+    }
+
+    #loadFenrir(){
+        return this.#createBeast(80, 30, 0, 6000, Element.types.ELECTRIC, "fenrir");
+    }
+
+    #loadBestiaEnredadera(){
+        return this.#createBeast(60, 0, 5, null, Element.types.LIFE, "enredadera");
+    }
+
+    #loadArbolSabio(){
+        return this.#createBeast(100, 0, 10, null, Element.types.LIFE, "arbolsabio");
+    }
+
+    #loadGaia(){
+        return this.#createBeast(70, 0, 0, null, Element.types.LIFE, "gaia");
+    }
+
+    #loadLeshen(){
+        return this.#createBeast(75, 20, 5, 10000, Element.types.LIFE, "leshen");
+    }
+
+    #loadNinfa(){
+        return this.#createBeast(80, 0, 0, null, Element.types.LIFE, "ninfa");
+    }
+
+    #loadAracne(){
+        return this.#createBeast(100, 20, 0, 10000, Element.types.DEATH, "aracne");
+    }
+
+    #loadHades(){
+        return this.#createBeast(135, 1, 0, 3000, Element.types.DEATH, "hades", 0.7, GlobalAttack, AttackInfo.attackTypes.PIERCING);
+    }
+
+    #loadBaihu(){
+        return this.#createBeast(30, 30, 0, 6000, Element.types.DEATH, "baihu");
+    }
+
+    #loadWendigo(){
+        throw new Error("Wendigo necesita copiar la bestia rival antes de crearse.");
+    }
+
     #loadBloodbath(){
-        let elementDeath = new Element(Element.types.DEATH);
-        return new Beast(
-                    new HasHealth(45, 5, elementDeath),
-                    new Bloodbath(new AttackInfo(10, AttackInfo.attackTypes.NORMAL, elementDeath), 2000),
-                    new SpriteContainer(this.#scene, 0, 0, 0.75, 'puff', 0),
-                    new HealthBar(this.#scene, 0, -75, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100),
-                    new BuildupBar(this.#scene, 0, 75, 'buildupbarBG', 0, 'buildupbarFILL', 0, 0, 5));
+        return this.#createBeast(80, 1, 0, 3500, Element.types.DEATH, "bloodbath", 0.75, Bloodbath);
     }
 }
