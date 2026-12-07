@@ -6,6 +6,7 @@ import creditScene from "./scenes/creditscene.js";
 import encounterScene from './scenes/encounterscene.js';
 import genCombat from "./scenes/gencombat.js";
 import bootScene from "./scenes/bootscene.js";
+import ProtoSelection from "./scenes/protoselection.js";
 /**
  * Inicio del juego en Phaser. Creamos el archivo de configuración del juego y creamos
  * la clase Game de Phaser, encargada de crear e iniciar el juego.
