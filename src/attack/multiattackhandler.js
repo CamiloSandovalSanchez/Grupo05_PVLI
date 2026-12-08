@@ -33,6 +33,7 @@ export default class MultiAttack extends AttackHandler
     // Solo puede atacar desde las posiciones 1, 2 y 3.
     _canAttack()
     {
+        if (this._attackInfo.getAttackType() === AttackInfo.attackTypes.UNABLE) return false;
         let attackPosition = this._attackInfo.getAttackOrigin();
         return (attackPosition === 1 || attackPosition === 2 || attackPosition == 3);
     }

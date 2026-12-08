@@ -5,6 +5,7 @@ import AttackInfo from "../utility/attackinfo.js"
 import SpriteContainer from "../render/spritecontainer.js"
 import RotateButton from "../render/filldisplay/rotatebutton.js"
 import GameManager from "../managers/gamemanager.js"
+import Element from "../utility/element.js"
 
 // Clase encargada de representar un pentágono del juego.
 // Se encarga de recibir y repartir todas las interacciones del juego.
@@ -320,5 +321,21 @@ export default class Pentagon extends EventTarget
         if (empty) {
             GameManager.instance.endBattle(this.isPlayerPentagon());
         };
+    }
+
+    // MÉTODOS DE FUNCIONAMIENTO DE BESTIAS
+
+    getHighestHPBeast(){
+        let pos = 1;
+        for (let i = 0; i < 5; i++){
+            if (this.#beasts[i] !== null && !this.#beasts[i].isDead() && (this.#beasts[i].getBeastHP() > this.#beasts[pos-1].getBeastHP())) pos = i + 1;
+        }
+        return pos;
+    }
+
+    reduceNonWaterAttackStat(value){
+        for (let i = 0; i < 5; i++){
+            if (this.#beasts[i] !== null && !this.#beasts[i].isDead() && (this.#beasts[i].getBeastattackElem() !== Element.types.WATER)) this.#beasts[i].addAttack(value);
+        }
     }
 }

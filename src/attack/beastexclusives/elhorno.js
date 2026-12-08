@@ -1,7 +1,7 @@
 import AttackHandler from "./attackhandler.js";
 
 // Clase con el ataque por defecto del juego.
-export default class DeafultAttack extends AttackHandler
+export default class ElHorno extends AttackHandler
 {
     constructor(attack, attackCooldown)
     {
@@ -14,7 +14,6 @@ export default class DeafultAttack extends AttackHandler
         let attackPosition = this._attackInfo.getAttackOrigin();
         this._attackInfo.setAttackTarget(attackPosition);
         this.doAttack(this._attackInfo);
-
         this._attackInfo.addAttack(5);
     }
 

@@ -43,6 +43,10 @@ export default class AttackHandler extends EventTarget
         return this._attackInfo.getDamage();
     }
 
+    getAttackElement(){
+        return this._attackInfo.getElement();
+    }
+
     getAttackPower()
     {
         if (this._attackInfo.getAttackType() === AttackInfo.attackTypes.UNABLE) {
@@ -97,6 +101,11 @@ export default class AttackHandler extends EventTarget
     // Forma parte de la cadena para aumentar el ataque de una bestia desde el pentagon
     addAttack(value){
         this._attackInfo.addAttack(value);
+    }
+
+    // Método que permite cambiar el objetivo de ataque del attackInfo
+    setAttackTarget(target) {
+        this._attackInfo.setAttackTarget(target);
     }
 
     // Método para lanzar el evento con el AttackInfo de la bestia.

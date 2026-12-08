@@ -54,12 +54,6 @@ export default class HasHealth extends EventTarget
         return this.#defense;
     }
 
-    addDefense(value)
-    {
-        const difference = value - this.#defense;
-        this.changeDefense(difference);
-    }
-    
     setInitialHealth(value)
     {
         if (typeof value !== "number" || !Number.isFinite(value) || value < 1) {

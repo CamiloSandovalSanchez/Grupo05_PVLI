@@ -14,6 +14,10 @@ import Hada from '../attack/beastexclusives/hada.js';
 import Kraken from '../attack/beastexclusives/kraken.js';
 import BarcoPirataBestia from '../attack/beastexclusives/barquitopirata.js';
 import OraculoDeLasMareas from '../attack/beastexclusives/oraculo.js';
+import Torbellino from '../attack/beastexclusives/whirlwind.js';
+import LeonDeFuego from '../attack/beastexclusives/leondefuego.js';
+import HorrorAbisal from '../attack/beastexclusives/horrorabisal.js';
+import EsponjaDeMar from '../attack/beastexclusives/esponjademar.js';
 
 
 export default class EntityManager
@@ -346,7 +350,7 @@ static tags = Object.freeze({
     }
 
     #loadHorrorAbisal(){
-        return this.#createBeast(75, 15, 0, 5000, Element.types.WATER, "horrorabisal");
+        return this.#createBeast(75, 15, 0, 5000, Element.types.WATER, "horrorabisal", undefined, undefined, undefined, undefined, HorrorAbisal);
     }
 
     #loadSirena(){
@@ -358,7 +362,7 @@ static tags = Object.freeze({
     }
 
     #loadEsponjaDeMar(){
-        return this.#createBeast(60, 0, 5, null, Element.types.WATER, "esponja");
+        return this.#createBeast(60, 0, 5, null, Element.types.WATER, "esponja", undefined, undefined, undefined, undefined, EsponjaDeMar);
     }
 
     #loadLavaSlime(){
@@ -378,7 +382,7 @@ static tags = Object.freeze({
     }
 
     #loadLeonDeFuego(){
-        return this.#createBeast(110, 20, 0, 7500, Element.types.FIRE, "leondefuego");
+        return this.#createBeast(110, 20, 0, 7500, Element.types.FIRE, "leondefuego", undefined, undefined, undefined, undefined, LeonDeFuego);
     }
 
     #loadTaurox(){
@@ -422,7 +426,7 @@ static tags = Object.freeze({
     }
 
     #loadTorbellino(){
-        return this.#createBeast(65, 10, 5, 7000, Element.types.AIR, "torbellino");
+        return this.#createBeast(65, 10, 5, 7000, Element.types.AIR, "torbellino", undefined, undefined, undefined, undefined, Torbellino);
     }
 
     #loadGolem(){

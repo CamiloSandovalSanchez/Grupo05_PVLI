@@ -139,6 +139,18 @@ export default class Beast
 
         this._updateHealthBar();
     }
+
+    // Devuelve la vida de la bestia
+    getBeastHP(){
+        return this._lifeObject.getCurrentHealth();
+    }
+
+    // Devuelve la posición de la bestia enemiga con más vida (para taurox y fenrit)
+    getHighestHPEnemyBeastPos(){
+        if (this._rivalPentagon !== null)
+            return this._rivalPentagon.getHighestHPBeast();
+        else console.error("Se trató de sacar la bestia con mayor vida de un pentágono que no existe");
+    }
     
     // Método que usara Hecaronquiros para el calculo de sus stats
     hasNeighborStats()
@@ -154,6 +166,11 @@ export default class Beast
     // Método para poder cambiar el ataque de la bestia directamente desde el pentágono
     addDefense(value){
         this._lifeObject.changeDefense(value);
+    }
+
+    // método que devuelve el elemento de la bestia al pentágono
+    getBeastattackElem(){
+        return this._attackObject.getAttackElement();
     }
 
     // Método que se heredará para meter distintas funcionalidades de bestia
@@ -319,4 +336,5 @@ export default class Beast
         }
         this.beastAnimCooldowns[animIndex] += duration;
     }
+
 }

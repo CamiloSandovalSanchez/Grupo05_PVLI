@@ -4,8 +4,6 @@ import Beast from "../../combat/beast.js";
 export default class HorrorAbisal extends Beast
 {
     #habilityActive = false;
-    #defenseAdded = false;
-    #defenseSubtracted = true;
 
     constructor(lifeObject, attackObject, sprite, healthBar, buildupBar) {
         super(lifeObject, attackObject, sprite, healthBar, buildupBar);
@@ -16,7 +14,7 @@ export default class HorrorAbisal extends Beast
     }
 
     rotationEvent(){
-        if (this._position >= 1 && this._position <= 3 && !this.#defenseAdded){
+        if (this._position >= 1 && this._position <= 3 && this.#habilityActive){
                 for (let i = 0; i < 3; i++){
                     if (i+1 !== this._position) this._pentagon.addBeastDefense(-5, i+1); // Todas las bestias reciben el nerf de defensa menos la que lo provoca
                     this._rivalPentagon.addBeastDefense(-5, i+1);
