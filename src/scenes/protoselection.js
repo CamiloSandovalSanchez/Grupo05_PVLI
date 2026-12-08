@@ -1,4 +1,3 @@
-import DraggableBeastCard from "../selection/draggablesprites/draggablebeastcard.js";
 import Pentagon from "../combat/pentagon.js";
 import SpriteContainer from "../render/spritecontainer.js";
 import RotateButton from "../render/filldisplay/rotatebutton.js";
@@ -7,34 +6,23 @@ import Element from "../utility/element.js";
 import EntityManager from "../managers/entitymanager.js";
 import TeamLeader from "../combat/teamleader.js";
 import HasHealth from "../health/hashealth.js";
-import AttackHandler from "../attack/attackhandler.js";
 import AttackInfo from "../utility/attackinfo.js";
-import Inventory from "../selection/dropzones/inventory.js";
 import HealthBar from "../render/filldisplay/healthbar.js";
 import DeafultAttack from "../attack/defaultattackhandler.js";
 import GameManager from "../managers/gamemanager.js";
+import InventoryData from "../selection/logicinventory/inventorydata.js";
+import Inventory from "../selection/dropzones/inventory.js";
 
 export default class ProtoSelection extends Phaser.Scene{
 
     constructor()
     {
-        super({key: 'mainmenu'});
+        super({key: 'proto'});
 
     }
 
     preload()
     {
-		this.load.image('puff', './assets/criaturas/smokepuff_jtr.png');
-        this.load.image('healthbarBG', './assets/health_bar/health_background.png');
-        this.load.image('healthbarFILL', './assets/health_bar/health_fill.png');
-		this.load.image('start', 'assets/start.png');
-        this.load.image('buildupbarBG', './assets/buildup_bar/buildup_background.png');
-        this.load.image('buildupbarFILL', './assets/buildup_bar/buildup_fill.png');
-
-        this.load.image('rotatebuttonBG', './assets/rotate_button/rotatebutton_background.png');
-        this.load.image('rotatebuttonFILL', './assets/rotate_button/rotatebutton_fill.png');
-        this.load.image('rotatebuttonFG_CW', './assets/rotate_button/rotatebutton_clockwise_foreground.png');
-        this.load.image('rotatebuttonFG_CCW', './assets/rotate_button/rotatebutton_counterclockwise_foreground.png');
 
         this.load.spritesheet('elementIcons', './assets/elements_spritesheet100x100.png', {frameWidth: 100, frameHeight: 100});
 	}
@@ -43,17 +31,23 @@ export default class ProtoSelection extends Phaser.Scene{
     {
         new GameManager(this)
         new EntityManager(this);
-        this.dragqueen = new DraggableBeastCard(this, 100, 100, 'puff', 0, Element.types.AIR, EntityManager.tags.SmokePuff);
-        this.dragqueen.setDepth(1);
 
-        this.dragqueenElectric = new DraggableBeastCard(this, 100, 200, 'puff', 0, Element.types.ELECTRIC, "smokepuff");
-        this.dragqueenElectric.setDepth(1);
+        
+        this.bgRect1 = this.add.rectangle( 0, 0, 800, 600, 0x560064, 1).setOrigin(0,0);
 
-        this.dragqueen2Water = new DraggableBeastCard(this, 200, 100, 'puff', 0, Element.types.WATER, "smokepuff");
-        this.dragqueen2Water.setDepth(1);
+        this.invent = new InventoryData(this);
+        this.inventoryAct = new Inventory(this, 100, 0, 'start', 0, 'elementIcons', 5, 50);
+        this.inventoryAct.addBeast("Apolo", "bleh");
+        this.inventoryAct.addBeast("Atlas", "bleh");
+        this.inventoryAct.addBeast("AquaBlob", "bleh");
+        this.inventoryAct.addBeast("Golem", "bleh");
+        this.inventoryAct.addBeast("LavaSlime", "bleh");
+        this.inventoryAct.addBeast("LightningSpirit", "bleh");
+        this.inventoryAct.showcaseBeasts(0.12,0.4,0.64);
 
-        this.dragqueen3Water = new DraggableBeastCard(this, 200, 200, 'puff', 0, Element.types.WATER, "smokepuff");
-        this.dragqueen3Water.setDepth(1);
+
+        this.inventRectup = this.add.rectangle( 0, 0, 800, 320, 0x560064, 1).setOrigin(0,0);
+        this.inventRectup = this.add.rectangle( 0, 580, 800, 570, 0x560064, 1).setOrigin(0,0);
 
         this.leader1 = new TeamLeader(
                     true,
@@ -68,8 +62,9 @@ export default class ProtoSelection extends Phaser.Scene{
                         new RotateButton(this, 100, 200, 1, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40})
         );
 
-        this.selector = new PentagonSelector(this, 500, 100, 'start', 0, this.pentagon, 2);
-        this.inventory = new Inventory(this, 600, 300, 'start', 0, 'elementIcons', 5, 50)
+        this.selector = new PentagonSelector(this, 600, 400, 'c3FIRE', 0, this.pentagon, 2);
+        this.selector.setScale(0.4);
+        //this.inventory = new Inventory(this, 600, 300, 'start', 0, 'elementIcons', 5, 50)
     }
 
     update(t, dt)

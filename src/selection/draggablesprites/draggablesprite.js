@@ -10,11 +10,20 @@ export default class DraggableSprite extends Phaser.GameObjects.Sprite
     #currentDropZone = null; // Variable que indica la última dropZone sobre la que hemos entrado. Null si no estamos sobre ninguna.
     #overzonesCounter = 0; // Contador sobre las zonas que estamos encima. Evita errores en caso de que nos pongamos encima de varias DropZone.
 
-    constructor(scene, x, y, texture, frame)
+    constructor(scene, x, y, scale, texture, frame)
     {
         super(scene, x, y, texture, frame);
         scene.add.existing(this);
-        this.setDisplaySize(200,200);
+        this.setScale(scale);
+        let sceneW = this.scene.sys.game.config.width;
+        let sceneH = this.scene.sys.game.config.height;
+        this.x = x*sceneW;
+        this.y = y*sceneH;
+
+        // Crear el sprite
+        this.constDispSize = [200*scale, 200*scale*this.height/this.width];
+        this.setDisplaySize(this.constDispSize[0],this.constDispSize[1]);
+        this.setAlpha(0.01);
 
         this.setInteractive({useHandCursor: true});
         scene.input.setDraggable(this);
@@ -22,24 +31,27 @@ export default class DraggableSprite extends Phaser.GameObjects.Sprite
         // Al cogerse
         this.on('dragstart', (pointer, dragX, dragY) =>
         {
-            let worldPoint = this.getWorldTransformMatrix().transformPoint(0, 0);
-            let myX = worldPoint.x;
-            let myY = worldPoint.y;
+            //let worldPoint = this.getWorldTransformMatrix().transformPoint(0, 0);
+            //let myX = worldPoint.x;
+            //let myY = worldPoint.y;
+            let myX = this.x;
+            let myY = this.y;
 
 
-            this.#ghostImage = this.scene.add.image(myX, myY, this.texture.key, this.frame.name);
+            this.#ghostImage = this.scene.add.image(this.x, this.y, this.texture.key, this.frame.name).setOrigin(this.x,this.y);
             this.#ghostImage.setAlpha(0.3);
-            this.#ghostImage.setDisplaySize(this.displayWidth, this.displayHeight);
+            this.#ghostImage.setScale(scale);
+            this.#ghostImage.setDisplaySize(this.constDispSize[0],this.constDispSize[1]);
 
-            this.#xDisplacementWhenGrabbed = pointer.x - myX;
-            this.#yDisplacementWhenGrabbed = pointer.y - myY;
-            this.setPosition(pointer.x, pointer.y);
+            //this.#xDisplacementWhenGrabbed = pointer.x - myX;
+            //this.#yDisplacementWhenGrabbed = pointer.y - myY;
+            //this.setPosition(pointer.x, pointer.y);
         }      );
 
         // Al moverse
         this.on('drag', (pointer, dragX, dragY) => 
         {
-            this.setPosition(dragX + this.#xDisplacementWhenGrabbed, dragY + this.#yDisplacementWhenGrabbed);
+            this.setPosition(dragX /*+ this.#xDisplacementWhenGrabbed*/, dragY /*+ this.#yDisplacementWhenGrabbed*/);
         }      );
 
         // Al entrar sobre una dropZone
@@ -90,6 +102,8 @@ export default class DraggableSprite extends Phaser.GameObjects.Sprite
         }                  );
     }
 
+    goBackAfterDrop(){this.setPosition(this.#ghostImage.x, this.#ghostImage.y);}
+
     // Método abstracto para leer información del sprite arrastrado al soltarlo.
     // Las clases hijas lo rellenarán.
     // [!] Una de las cosas que hay que enviar será el propio objeto, con la ID de {object: }
@@ -100,7 +114,7 @@ export default class DraggableSprite extends Phaser.GameObjects.Sprite
 
     // Evento que se lanza cuando el DraggableSprite se suelta sobre una nueva DropZone.
     // Recibe un callback con parámetro de entrada event.detail (un objeto clase DraggableSprite).
-    onNewDropZoneLand(callback)
+    onDropZoneLand(callback)
     {
         console.log(this.#currentDropZone);
         console.log(this.#lastDropZone);

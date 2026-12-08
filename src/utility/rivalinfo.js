@@ -40,7 +40,16 @@ export default class RivalInfo
             
         this.leader = this.EntityManager.spawnLeader(EntityManager.tags[this.names[0]]);
 
-        console.log(this.leader);
+        //console.log(this.leader);
+    }
+    buildBeastForPos(n){
+        this.EntityManager = new EntityManager(this.sceneForBuild);
+        
+        this.beastList[n] = this.EntityManager.spawnBeast(
+            new Element(Element.types[EntityManager.tags[this.names[n+1]][1]]), 
+            EntityManager.tags[this.names[n+1]]);
+
+        //console.log(this.leader);
     }
     
     getTier(){
@@ -57,6 +66,9 @@ export default class RivalInfo
     }
     getBeast(n){
         return this.beastList[n];
+    }
+    setBeast(bst, n){
+        this.names[n+1] = bst;
     }
     changeSceneForBuild(scene){
         this.sceneForBuild = scene;

@@ -42,6 +42,7 @@ export default class bootScene extends Phaser.Scene{
         this.load.image('c3FIRE', './assets/cartas/carta3_fuego_back.png');
         this.load.image('c3AIR', './assets/cartas/carta3_aire_back.png');
         this.load.image('c3ELECTRIC', './assets/cartas/carta3_electric_back.png');
+        this.load.image('cdragbound', './assets/cartas/carta_dragbounds.png');
         //cartas criaturas
         this.load.image('cApolo', './assets/cartas/carta_apolo.png');
         this.load.image('cAtlas', './assets/cartas/carta_atlas.png');
@@ -76,15 +77,12 @@ export default class bootScene extends Phaser.Scene{
 
     create()
     {
-        this.scene.start('mainmenu');
+        this.scene.start('proto');
 
     }
 
     update(t, dt)
-    {/*
-        this.startButton.update(dt);
-        this.mapButton.update(dt);
-        this.creditButton.update(dt);*/
+    {
     }
     
     createAnims(){ //Esto mejor en una escena de boot, donde vaya a ejecutarse una única vez.

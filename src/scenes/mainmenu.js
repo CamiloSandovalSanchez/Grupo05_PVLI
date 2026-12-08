@@ -39,9 +39,6 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
         this.logoImage= this.add.sprite(400,125,'logo');
         this.logoImage.setScale(0.5);
 
-        //const startButton = this.add.image(200,250,'start').setOrigin(0,0);
-        //logoImage.setScale(0.75);
-
 
         this.startButton = new menuButton("START", this, 0.5, 0.6, 0.4, 0xff00ff, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.startButton.setFuncionality('combatScene');
@@ -51,19 +48,8 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
 
         this.creditButton = new menuButton("CREDITOS", this, 0.5, 0.9, 0.4, 0xaa00bb, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.creditButton.setFuncionality('creditScene');
+    
         
-        //this.card = new BeastCard(this, 0.5, 0.5, 1, "cApolo", null, "Apolo", 3);
-        //this.card = new BeastCard(this, 0.7, 0.5, 1, "cAtlas", null, "Atlas", 3);
-
-        this.invent = new InventoryData(this);
-        this.invent.addBeast("Apolo", "bleh");
-        this.invent.addBeast("Atlas", "bleh2");
-        this.invent.addBeast("AquaBlob", "bleh3");
-        this.invent.addBeast("LavaSlime", "bleh");
-        //this.invent.addBeast("SmokePuff", "bleh2");
-        //this.invent.addBeast("LightningSpirit", "bleh3");
-        //this.invent.addBeast("Golem", "bleh3");
-        this.inventoryAct = this.invent.showcaseBeasts(0.5,0.3);
 
         this.inventoryAct.y += 50;
         this.inventoryAct.x -= 150;

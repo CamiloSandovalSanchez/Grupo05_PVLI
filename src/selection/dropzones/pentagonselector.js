@@ -2,6 +2,8 @@ import DropZone from "./dropzone.js";
 import DraggableBeastCard from "../draggablesprites/draggablebeastcard.js";
 import Pentagon from "../../combat/pentagon.js";
 import EntityManager from "../../managers/entitymanager.js";
+import InventoryData from "../logicinventory/inventorydata.js";
+import BeastCard from "../logicinventory/cards/beastcard.js";
 
 export default class PentagonSelector extends DropZone 
 {
@@ -23,14 +25,30 @@ export default class PentagonSelector extends DropZone
         else throw new TypeError("Se ha introducido en la constructora de PentagonSelector el parámetro \"pentagon\" sin ser instancia de Pentagon");
 
         this.setTargetPosition(targetPosition);
+
+        this.activeCard = null;
+        this.cardX = x/800;
+        this.cardY = y/600;
     }
 
     whenDropped(infoObject)
     {
         if (infoObject.object instanceof DraggableBeastCard) // carta de bestia
         {
-            if (EntityManager.instance) this.#pentagon.setBeast(EntityManager.instance.spawnBeast(infoObject.element, infoObject.beastID), this.#targetPosition - 1);
-            else console.error("No hay instancia de BeastManager!");
+            this.#pentagon.setBeast(null, this.#targetPosition - 1);
+
+            console.log(infoObject);
+            if(this.activeCard != null)this.activeCard.destroy();
+            this.activeCard = new BeastCard(this.scene, this.cardX/2, this.cardY/2, 1, ("c" + infoObject.beastName), 0, infoObject.beastName, infoObject.tier);
+            this.activeCard.setDraggeable(false);
+            
+            super.changeBG(infoObject.backName);
+
+            var invent = new InventoryData(this.scene);
+            invent.setBeastPlayer(infoObject.beastName, this.#targetPosition - 1);
+            this.#pentagon.setBeast(invent.getBeastPlayer(this.#targetPosition - 1), this.#targetPosition - 1);
+
+            infoObject.object.goBackAfterDrop();
         }
         // else if (infoObject.object instanceof DraggableEquipmentCard) // carta de equipamiento
     }

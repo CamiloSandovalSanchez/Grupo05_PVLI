@@ -13,6 +13,7 @@ export default class DropZone extends Phaser.GameObjects.Container
 
         // Creación de las texturas del objeto y añadirlas al container.
         this.#dropzoneSprite = this.scene.add.image(0, 0, dropzoneTexture, dropzoneFrame);
+        this.#dropzoneSprite.setAlpha(0.5);
         this.add(this.#dropzoneSprite);
 
         // Creación de la drop zone.
@@ -53,5 +54,13 @@ export default class DropZone extends Phaser.GameObjects.Container
     {
         this.#dropzone.setPosition(x, y);
         this.#dropzoneSprite.setPosition(x, y);
+    }
+
+    changeBG(textName)
+    {   
+        this.#dropzoneSprite.destroy();
+        this.#dropzoneSprite = this.scene.add.image(0, 0, textName, null);
+        this.#dropzoneSprite.setAlpha(0.5);
+        this.add(this.#dropzoneSprite);
     }
 }

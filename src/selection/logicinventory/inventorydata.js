@@ -1,4 +1,7 @@
 import BeastCard from "./cards/beastcard.js";
+import Element from "../../utility/element.js";
+import EntityManager from "../../managers/entitymanager.js";
+import RivalInfo from "../../utility/rivalinfo.js";
 
 export default class InventoryData
 {
@@ -57,39 +60,55 @@ export default class InventoryData
         console.log(this.#scene);
         InventoryData.instance = this;
 
+        this.playerPentagonInfo = new RivalInfo(scene, null, "Janitor", null, null, null, null, null)
 
-        this.beastInventory = new Map();
+        this.beastInventory = [new Map(), new Map(), new Map(), new Map(), new Map(), new Map(), new Map()];
         this.toolsInventory = new Map();
     }
 
-    addBeast(bstName, nivelMejora)
+    setBeastPlayer(bstName, pentagonPos)
     {
-        this.beastInventory.set(bstName, [nivelMejora, InventoryData.tags[bstName]]);
-        console.log(this.beastInventory.get(bstName));
+        this.playerPentagonInfo.setBeast(bstName, pentagonPos);
+        this.playerPentagonInfo.buildBeastForPos(pentagonPos);
+    }
+    getBeastPlayer(pentagonPos)
+    {
+        return this.playerPentagonInfo.getBeast(pentagonPos);
+    }
+    addBeastInventory(bstName, nivelMejora)
+    {
+        let index = Element.types[EntityManager.tags[bstName][1]];
+        this.beastInventory[index].set(bstName, [nivelMejora, InventoryData.tags[bstName]]);
+        console.log(this.beastInventory/*[index].get(bstName)*/);
 
     }
-    showcaseBeasts(xOrigin, yOrigin)
+    showcaseBeasts(xOrigin, yOrigin, scale = 1)
     {
         var xOfst = 0;
         var yOfst = 0;
         var InventContainer = InventoryData.instance.#scene.add.container( xOrigin, yOrigin);
-        this.beastInventory.forEach(function(value,key) {
-            
-            InventContainer.add(new BeastCard(
-                InventoryData.instance.#scene, 
-                xOrigin+0.18*(xOfst%3), 
-                yOrigin+0.3*yOfst, 
-                0.8, 
-                ("c" + key), 
-                0, 
-                key, 
-                InventoryData.tags[key][5]
-            ));
-            console.log(xOfst%3 + " " + yOfst);
+        for (let i = 0; i < 7; ++i)
+            {
+                this.beastInventory[i].forEach(function(value,key) {
 
-            if (xOfst%3 == 2) ++yOfst;
-            ++xOfst;
-        });
+                    InventContainer.add(new BeastCard(
+                        InventoryData.instance.#scene, 
+                        xOrigin+0.1*(xOfst%3)*1.25*scale, 
+                        yOrigin+0.18*yOfst*1.25*scale, 
+                        scale, 
+                        ("c" + key), 
+                        0, 
+                        key, 
+                        InventoryData.tags[key][5]
+                    ));
+                    console.log(xOfst%3 + " " + yOfst);
+                
+                    if (xOfst%3 == 2) ++yOfst;
+                    ++xOfst;
+                });
+                xOfst = 0;
+                ++yOfst;
+            }
 
         return InventContainer;
     }

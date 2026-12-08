@@ -2,7 +2,7 @@ import DropZone from "./dropzone.js";
 import Element from "../../utility/element.js";
 import SpriteContainer from "../../render/spritecontainer.js";
 import DraggableSprite from "../draggablesprites/draggablesprite.js";
-import DraggableBeastCard from "../draggablesprites/draggablebeastcard.js";
+import InventoryData from "../logicinventory/inventorydata.js";
 
 export default class Inventory extends DropZone
 {
@@ -10,7 +10,8 @@ export default class Inventory extends DropZone
     #viewableHeight; // Altura del inventario que se podrá ver.
     #spaceBetweenObjects; // Distancia horizontal entre un objeto y otro en las filas
 
-    #rows = new Array(7);
+    #inventoryObj;
+    #inventoryData;
 
     // Constructora de la clase: elementsSpriteSheet contiene los 7 iconos de los elementos en el orden que aparecen en Element.js
     constructor(scene, x, y, inventoryBackgroundTexture, inventoryBackgroundFrame, elementsSpriteSheet, viewableHeight, spaceBetweenObjects)
@@ -33,7 +34,7 @@ export default class Inventory extends DropZone
         // 6 -> death
         // Se presume elementsSpriteSheet ordenada de esta forma.
         elementsSpriteSheet = scene.textures.get(elementsSpriteSheet);
-        let frame = elementsSpriteSheet.get(0);
+        /*let frame = elementsSpriteSheet.get(0);
         for(let i = 0; i < this.#rows.length; i++)
         {
             this.#rows[i] = new SpriteContainer(scene, 
@@ -42,9 +43,46 @@ export default class Inventory extends DropZone
                                                 elementsSpriteSheet,
                                                 i);
             this.add(this.#rows[i]);
-        }
+        }*/
+
+        
+        this.#inventoryData = new InventoryData(scene);
+        this.#inventoryObj
     }
-    
+    addBeast(bstName, nivelMejora)
+    {
+        this.#inventoryData.addBeastInventory(bstName, nivelMejora);
+
+    }
+    showcaseBeasts(xOrigin, yOrigin, scale = 1)
+    {
+        this.bg1Width = 800*0.1*6*1.25*scale;
+        this.bg1Height = 600*0.18*6*1.25*scale;
+        this.bgRect1 = this.scene.add.rectangle(
+            (xOrigin-0.08)*800, 
+            yOrigin*600, 
+            this.bg1Width, 
+            this.bg1Height, 
+            0x240032, 
+            1
+        ).setOrigin(0,0);
+
+        
+        this.#inventoryObj = this.#inventoryData.showcaseBeasts(xOrigin,yOrigin,scale);
+        this.initialY = this.#inventoryObj.y;
+
+        
+        this.bgRect1.setInteractive({useHandCursor: true});
+        this.bgRect1.on('wheel', (puntero) => {
+
+            var nuevaY = this.#inventoryObj.y + puntero.deltaY*(-0.5);
+
+            if((nuevaY < this.initialY) && (nuevaY > this.initialY - this.bg1Height))
+            {
+                this.#inventoryObj.y += puntero.deltaY*(-0.5);
+            }
+        });
+    }
     whenDropped(infoObject)
     {
         this.addObject(Element.CheckForElement(infoObject.element).getType(), infoObject.object)
@@ -57,8 +95,8 @@ export default class Inventory extends DropZone
             object.onDropZoneLand(this.deleteObject); // hace que se ejecute el registro de onDropZoneLand al final de las llamadas de eventos.
             // Es necesario ya que whenDropped se ejecuta en el evento "drop" de phaser, escuchado por dropzone.js, que va antes que el "dragend", escuchado por draggablesprite.js, haciendo que se añada y borre de inmediato.
             // La solución es esta, consiguiendose registrar sin que se ejecute deleteObject hasta que caiga en una nueva zona.
-            object.setPosition(this.#rows[element].list[this.#rows[element].length - 1].x + this.#spaceBetweenObjects + object.displayWidth/2, 0);
-            this.#rows[element].add(object);
+            //object.setPosition(this.#rows[element].list[this.#rows[element].length - 1].x + this.#spaceBetweenObjects + object.displayWidth/2, 0);
+            //this.#rows[element].add(object);
         }
     }
 
