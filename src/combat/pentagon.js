@@ -174,6 +174,14 @@ export default class Pentagon extends EventTarget
         }
     }
 
+    addBeastDefense(value, pos) {
+        if (pos < 1 || pos > 5) return;
+        const beast = this.#beasts[pos - 1];
+        if (beast !== null && !beast.isDead()) {
+            beast.add(value);
+        }
+    }
+
     // Actualiza el pentágono.
     update(dt)
     {
