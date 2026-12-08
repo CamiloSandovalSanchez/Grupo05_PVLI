@@ -37,11 +37,6 @@ export default class HasHealth extends EventTarget
         {
             throw new TypeError("Se ha intentado crear un objeto HasHealth con el parámetro \"element\" sin ser un elemento");
         }
-
-        // Suscripción al evento de cambio de defensa.
-        this.addEventListener("changeDef", (event) => {this.changeDefense(event)});
-
-
     }
 
     getCurrentHealth()
@@ -59,11 +54,12 @@ export default class HasHealth extends EventTarget
         return this.#defense;
     }
 
-    setDefense(value)
+    addDefense(value)
     {
         const difference = value - this.#defense;
         this.changeDefense(difference);
     }
+    
     setInitialHealth(value)
     {
         if (typeof value !== "number" || !Number.isFinite(value) || value < 1) {

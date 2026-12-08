@@ -1,7 +1,7 @@
 import SceneManager from "./scenemanager.js";
 import Pentagon from "../combat/pentagon.js";
 
-export default class GameManager{
+export default class GameManager extends EventTarget{
 
    // Variables de la clase:
     static instance;
@@ -28,6 +28,16 @@ export default class GameManager{
         this.#battleOn = false;
         if (!player) this.#victory();
         else this.#defeat();
+    }
+
+    freezeBattle(){
+        this.#battleOn = false;
+    }
+
+    startBattle(){
+        this.#battleOn = true;
+        this.dispatchEvent(new Event("BattleStarted"));
+        
     }
 
     update(dt){

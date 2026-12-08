@@ -120,9 +120,7 @@ export default class Pentagon extends EventTarget
             this.#counterClockwiseRotationButton.setVisible(false);
         }
 
-        // Suscripción al evento de cambio de cooldown.
-        this.addEventListener("rotateEnemy", (event) => {this.forceRotate(event)});
-
+        
     }
 
     // Método para acceder al valor de x del sprite del pentágono.
@@ -154,20 +152,6 @@ export default class Pentagon extends EventTarget
         else return false;
     }
 
-    /*
-    // Activa el modo rotación del jugador
-    activateRotation(){
-        this.#isRotating = true;
-    }
-
-    // Desactiva el modo rotación del jugador
-    deactivateRotation(){
-        this.isRotating = false;
-        // Se resetea el tiempo aquí para no deshabilitar la habilidad de rotar del jugador en medio de su fase de rotación
-        this.#tPassedSinceRotation = 0; 
-    }
-        */
-
     // Método para rotar el pentágono a la fuerza. No falla.
     forceRotate(direction)
     {
@@ -179,7 +163,15 @@ export default class Pentagon extends EventTarget
         this.#tPassedSinceRotation = 0;
         
         // Se lanza evento de rotación de pentágono.
-        this.#sprite.scene.events.emit('rotation');
+        this.dispatchEvent(new Event("RotationEvent"));
+    }
+
+    addBeastAttack(value, pos) {
+        if (pos < 1 || pos > 5) return;
+        const beast = this.#beasts[pos - 1];
+        if (beast !== null && !beast.isDead()) {
+            beast.addAttack(value);
+        }
     }
 
     // Actualiza el pentágono.
@@ -300,8 +292,9 @@ export default class Pentagon extends EventTarget
     }
 
     // Método que cambia el cooldown de rotación del pentágono
-    changeRotationCooldown(){
-
+    changeRotationCooldown(value){
+        // if(this.getIsPlayer() === isPlayer)
+        this.#rotationCooldown += value;
     }
 
 

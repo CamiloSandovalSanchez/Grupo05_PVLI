@@ -1,7 +1,7 @@
 import Beast from '../combat/beast.js'
 import HasHealth from "../health/hashealth.js";
 import Element from '../utility/element.js';
-import DeafultAttack from '../attack/defaultattackhandler.js';
+import DefaultAttack from '../attack/defaultattackhandler.js';
 import MultiAttack from '../attack/multiattackhandler.js';
 import AttackInfo from '../utility/attackinfo.js';
 import SpriteContainer from '../render/spritecontainer.js';
@@ -10,6 +10,10 @@ import BuildupBar from '../render/filldisplay/buildupbar.js';
 import TeamLeader from '../combat/teamleader.js';
 import GlobalAttack from '../attack/globalattackhandler.js';
 import Bloodbath from '../attack/beastexclusives/bloodbath.js';
+import Hada from '../attack/beastexclusives/hada.js';
+import Kraken from '../attack/beastexclusives/kraken.js';
+import BarcoPirataBestia from '../attack/beastexclusives/barquitopirata.js';
+import OraculoDeLasMareas from '../attack/beastexclusives/oraculo.js';
 
 
 export default class EntityManager
@@ -283,7 +287,7 @@ static tags = Object.freeze({
         return new TeamLeader(
             true,
             new HasHealth(100, 0, elementLeader),
-            new DeafultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementLeader), 5000),
+            new DefaultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementLeader), 5000),
             new SpriteContainer(this.#scene, -0.2, 0, 0.8, 'janitorSheet', 0),
             new HealthBar(this.#scene, -15, 100, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100)
         );
@@ -294,7 +298,7 @@ static tags = Object.freeze({
         return new TeamLeader(
             false,
             new HasHealth(100, 0, elementLeader),
-            new DeafultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementLeader), 5000),
+            new DefaultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementLeader), 5000),
             new SpriteContainer(this.#scene, 0.2, 0, 0.8, 'janitor', 0),
             new HealthBar(this.#scene, 15, 100, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100)
         );
@@ -303,7 +307,7 @@ static tags = Object.freeze({
     /* ------------------------------------------- */
     /* ----- Métodos de creación de bestias ------ */
     /* ------------------------------------------- */
-    #createBeast(health, attack, defense, cooldown, elementType, texture, scale = 0.7, AttackClass = DeafultAttack, attackType = AttackInfo.attackTypes.NORMAL, canHurtLeader = true)
+    #createBeast(health, attack, defense, cooldown, elementType, texture, scale = 0.7, AttackClass = DefaultAttack, attackType = AttackInfo.attackTypes.NORMAL, canHurtLeader = true, BeastClass = Beast)
     {
         const element = new Element(elementType);
         const cannotAttack = cooldown === null;
@@ -317,7 +321,7 @@ static tags = Object.freeze({
             texture = "puff";
         }
 
-        return new Beast(
+        return new BeastClass(
             new HasHealth(health, defense, element),
             new AttackClass(new AttackInfo(attack, attackType, element, canHurtLeader), cooldown),
             new SpriteContainer(this.#scene, 0, 0, scale, texture, 0),
@@ -330,15 +334,15 @@ static tags = Object.freeze({
     }
 
     #loadKraken(){
-        return this.#createBeast(105, 20, 0, 9000, Element.types.WATER, "kraken");
+        return this.#createBeast(105, 20, 0, 9000, Element.types.WATER, "kraken", undefined, Kraken, undefined, false);
     }
 
     #loadBarcoPirata(){
-        return this.#createBeast(55, 25, 0, 5000, Element.types.WATER, "barco", 0.75);
+        return this.#createBeast(55, 25, 0, 5000, Element.types.WATER, "barco", 0.75, undefined, undefined, undefined, BarcoPirataBestia);
     }
 
     #loadOraculoDeLasMareas(){
-        return this.#createBeast(75, 5, 0, 5000, Element.types.WATER, "oraculo");
+        return this.#createBeast(75, 5, 0, 5000, Element.types.WATER, "oraculo", undefined, undefined, undefined, undefined, OraculoDeLasMareas);
     }
 
     #loadHorrorAbisal(){
@@ -378,11 +382,11 @@ static tags = Object.freeze({
     }
 
     #loadTaurox(){
-        return this.#createBeast(100, 30, 0, 12000, Element.types.FIRE, "taurox", 0.7, DeafultAttack, AttackInfo.attackTypes.PIERCING);
+        return this.#createBeast(100, 30, 0, 12000, Element.types.FIRE, "taurox", 0.7, DefaultAttack, AttackInfo.attackTypes.PIERCING);
     }
 
     #loadIfrit(){
-        return this.#createBeast(80, 0, 0, 4000, Element.types.FIRE, "ifrit", 0.7, DeafultAttack, AttackInfo.attackTypes.PIERCING);
+        return this.#createBeast(80, 0, 0, 4000, Element.types.FIRE, "ifrit", 0.7, DefaultAttack, AttackInfo.attackTypes.PIERCING);
     }
 
     #loadApolo(){
@@ -406,7 +410,7 @@ static tags = Object.freeze({
     }
 
     #loadHada(){
-        return this.#createBeast(50, 5, 10, 5000, Element.types.AIR, "hada", 0.7, GlobalAttack);
+        return this.#createBeast(50, 5, 10, 5000, Element.types.AIR, "hada", 0.7, Hada);
     }
 
     #loadArcangel(){

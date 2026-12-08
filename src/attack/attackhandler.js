@@ -94,6 +94,11 @@ export default class AttackHandler extends EventTarget
         this.#attackBuildup = 0;
     }
 
+    // Forma parte de la cadena para aumentar el ataque de una bestia desde el pentagon
+    addAttack(value){
+        this._attackInfo.addAttack(value);
+    }
+
     // Método para lanzar el evento con el AttackInfo de la bestia.
     doAttack(attack)
     {
