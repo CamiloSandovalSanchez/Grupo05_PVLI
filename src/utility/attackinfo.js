@@ -31,6 +31,8 @@ export default class AttackInfo
     #attackEnemy; // booleano que determina si se debe atacar al pentágono oponente o al tuyo propio
     #statBlock; // Booleano que determina si la bestia puede recibir cambios de estadísticas o no
 
+    #ogAttack; // float que servirá para guardar el ataque original de la bestia, teniendo una manera de revertirlo en caso de que la stat cambie
+
     // Constructora de la clase.
     constructor(damage, type, element, canHurtLeader = true, addBuildupSlow = -1, attackEnemy = true, statBlock = false)
     {
@@ -39,7 +41,7 @@ export default class AttackInfo
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"type\" sin ser un AttackInfo.attackTypes.");
 
         if (type === AttackInfo.attackTypes.DEATH_TOUCH) this.#damage = Infinity; // se forzará el daño infinito si el ataque es DeathTouch.
-        else if (typeof damage === "number" && damage >= 0) this.#damage = damage;
+        else if (typeof damage === "number" && damage >= 0) {this.#damage = damage; this.#ogAttack = damage;}
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"damage\" incorrecto.");
 
         try 
@@ -162,6 +164,10 @@ export default class AttackInfo
     setcanStatBlock(bool){
         if(typeof bool === "boolean") this.#statBlock = bool;
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"bool (de statBlock)\" incorrecto.");
+    }
+
+    revertAttackStat(){
+        this.#damage = this.#ogAttack;
     }
 
 }

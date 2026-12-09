@@ -180,7 +180,7 @@ export default class Beast
 
     // Método a sobreescribir para gestionar el evento de movimiento de pentágono
     rotationEvent(){
-
+        this._attackObject.attackOnRotationEvent();
     }
 
     // Método para actualizar la bestia

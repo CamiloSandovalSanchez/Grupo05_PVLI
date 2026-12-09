@@ -121,6 +121,11 @@ export default class AttackHandler extends EventTarget
         else console.error("Se ha llamado a doHeal con una posición inválida. Se ignorará la curación");
     }
 
+    // Método a heredar para hacer ataques que ocurran con el evento de rotación de pentágono
+    attackOnRotationEvent(){
+
+    }
+
     // Método para atacar (Crea el AttackInfo y se lo envia a doAttack).
     // Esencialmente abstracto; ha de ser rellenado por una clase hija.
     // Importante establecer this._attackInfo.setAttackTarget()
@@ -138,4 +143,6 @@ export default class AttackHandler extends EventTarget
         console.error("_canAttack no implementado");
         return false;
     }
+
+
 }

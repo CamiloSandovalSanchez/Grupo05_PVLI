@@ -18,6 +18,10 @@ import Torbellino from '../attack/beastexclusives/whirlwind.js';
 import LeonDeFuego from '../attack/beastexclusives/leondefuego.js';
 import HorrorAbisal from '../attack/beastexclusives/horrorabisal.js';
 import EsponjaDeMar from '../attack/beastexclusives/esponjademar.js';
+import ElHorno from '../attack/beastexclusives/elhorno.js';
+import Taurox from '../attack/beastexclusives/taurox.js';
+import Sirena from '../attack/beastexclusives/sirena.js';
+import Leviathan from '../attack/beastexclusives/leviathan.js';
 
 
 export default class EntityManager
@@ -354,11 +358,11 @@ static tags = Object.freeze({
     }
 
     #loadSirena(){
-        return this.#createBeast(45, 10, 5, 5000, Element.types.WATER, "sirena");
+        return this.#createBeast(45, 10, 5, 5000, Element.types.WATER, "sirena", undefined, undefined, undefined, undefined, Sirena);
     }
 
     #loadLeviathan(){
-        return this.#createBeast(125, 20, 0, 15000, Element.types.WATER, "leviathan");
+        return this.#createBeast(125, 20, 0, 15000, Element.types.WATER, "leviathan", undefined, Leviathan);
     }
 
     #loadEsponjaDeMar(){
@@ -374,7 +378,7 @@ static tags = Object.freeze({
     }
 
     #loadElHorno(){
-        return this.#createBeast(100, 5, 10, 20000, Element.types.FIRE, "elhorno");
+        return this.#createBeast(100, 5, 10, 20000, Element.types.FIRE, "elhorno", undefined, ElHorno);
     }
 
     #loadAveFenix(){
@@ -386,7 +390,7 @@ static tags = Object.freeze({
     }
 
     #loadTaurox(){
-        return this.#createBeast(100, 30, 0, 12000, Element.types.FIRE, "taurox", 0.7, DefaultAttack, AttackInfo.attackTypes.PIERCING);
+        return this.#createBeast(100, 30, 0, 12000, Element.types.FIRE, "taurox", 0.7, DefaultAttack, AttackInfo.attackTypes.PIERCING, undefined, Taurox);
     }
 
     #loadIfrit(){
