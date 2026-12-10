@@ -45,70 +45,68 @@ static tags = Object.freeze({
     LavaSlime: [9, "FIRE"],
     Cerbero: [10, "FIRE"],
     ElHorno: [11, "FIRE"],
-    AveFenix: [12, "FIRE"],
-    LeonDeFuego: [13, "FIRE"],
-    Taurox: [14, "FIRE"],
-    Ifrit: [15, "FIRE"],
-    Apolo: [16, "FIRE"],
+    LeonDeFuego: [12, "FIRE"],
+    Taurox: [13, "FIRE"],
+    Ifrit: [14, "FIRE"],
+    Apolo: [15, "FIRE"],
 
-    SmokePuff: [17, "AIR"],
-    Grifo: [18, "AIR"],
-    Djinn: [19, "AIR"],
-    Pegaso: [20, "AIR"],
-    Hada: [21, "AIR"],
-    Arcangel: [22, "AIR"],
-    Querubin: [23, "AIR"],
-    Torbellino: [24, "AIR"],
+    SmokePuff: [16, "AIR"],
+    Grifo: [17, "AIR"],
+    Djinn: [18, "AIR"],
+    Pegaso: [19, "AIR"],
+    Hada: [20, "AIR"],
+    Arcangel: [21, "AIR"],
+    Querubin: [22, "AIR"],
+    Torbellino: [23, "AIR"],
 
-    Golem: [25, "EARTH"],
-    OvejaDePiedra: [26, "EARTH"],
-    Hydra: [27, "EARTH"],
-    Medusa: [28, "EARTH"],
-    GargolaDePiedra: [29, "EARTH"],
-    Hecatonquiros: [30, "EARTH"],
-    Atlas: [31, "EARTH"],
-    Tifon: [32, "EARTH"],
+    Golem: [24, "EARTH"],
+    OvejaDePiedra: [25, "EARTH"],
+    Hydra: [26, "EARTH"],
+    Medusa: [27, "EARTH"],
+    GargolaDePiedra: [28, "EARTH"],
+    Hecatonquiros: [29, "EARTH"],
+    Atlas: [30, "EARTH"],
+    Tifon: [31, "EARTH"],
 
-    LightningSpirit: [33, "ELECTRIC"],
-    Chispas: [34, "ELECTRIC"],
-    AceleradorDeParticulas: [35, "ELECTRIC"],
-    ElefanteElectrico: [36, "ELECTRIC"],
-    Seth: [37, "ELECTRIC"],
-    MaestroDeLasBaratijas: [38, "ELECTRIC"],
-    RelojeroMaestro: [39, "ELECTRIC"],
-    Fenrir: [40, "ELECTRIC"],
+    LightningSpirit: [32, "ELECTRIC"],
+    Chispas: [33, "ELECTRIC"],
+    AceleradorDeParticulas: [34, "ELECTRIC"],
+    ElefanteElectrico: [35, "ELECTRIC"],
+    Seth: [36, "ELECTRIC"],
+    MaestroDeLasBaratijas: [37, "ELECTRIC"],
+    RelojeroMaestro: [38, "ELECTRIC"],
+    Fenrir: [39, "ELECTRIC"],
 
-    BestiaEnredadera: [41, "LIFE"],
-    ArbolSabio: [42, "LIFE"],
-    Gaia: [43, "LIFE"],
-    Leshen: [44, "LIFE"],
-    Ninfa: [45, "LIFE"],
+    BestiaEnredadera: [40, "LIFE"],
+    ArbolSabio: [41, "LIFE"],
+    Gaia: [42, "LIFE"],
+    Leshen: [43, "LIFE"],
+    Ninfa: [44, "LIFE"],
 
-    Aracne: [46, "DEATH"],
-    Hades: [47, "DEATH"],
-    Baihu: [48, "DEATH"],
-    Wendigo: [49, "DEATH"],
-    Bloodbath: [50, "DEATH"],
+    Aracne: [45, "DEATH"],
+    Hades: [46, "DEATH"],
+    Baihu: [47, "DEATH"],
+    Bloodbath: [48, "DEATH"],
 
-    Janitor: 51,
+    Janitor: 49,
 
-    T1Enemy1: 52,
-    T1Enemy2: 53,
-    T1Enemy3: 54,
-    T1Enemy4: 55,
-    T1Enemy5: 56,
-    T1Enemy6: 57,
+    T1Enemy1: 50,
+    T1Enemy2: 51,
+    T1Enemy3: 52,
+    T1Enemy4: 53,
+    T1Enemy5: 54,
+    T1Enemy6: 55,
 
-    T2Enemy1: 58,
-    T2Enemy2: 59,
-    T2Enemy3: 60,
-    T2Enemy4: 61,
+    T2Enemy1: 56,
+    T2Enemy2: 57,
+    T2Enemy3: 58,
+    T2Enemy4: 59,
 
-    T3Enemy1: 62,
-    T3Enemy2: 63,
-    T3Enemy3: 64,
-    T3Enemy4: 65,
-    T3Enemy5: 66
+    T3Enemy1: 60,
+    T3Enemy2: 61,
+    T3Enemy3: 62,
+    T3Enemy4: 63,
+    T3Enemy5: 64
 });
     
     // Las exceciones ya son controladas a la hora de tratar de crear una bestia asi que no son necesarias en este manager
@@ -202,8 +200,7 @@ static tags = Object.freeze({
     {
         case EntityManager.tags.LavaSlime[0]: return this.#loadLavaSlime();
         case EntityManager.tags.Cerbero[0]: return this.#loadCerbero();
-        case EntityManager.tags.ElHorno[0]: return this.#loadElHorno();
-        case EntityManager.tags.AveFenix[0]: return this.#loadAveFenix();
+        case EntityManager.tags.ElHorno[0]: return this.#loadElHorno();;
         case EntityManager.tags.LeonDeFuego[0]: return this.#loadLeonDeFuego();
         case EntityManager.tags.Taurox[0]: return this.#loadTaurox();
         case EntityManager.tags.Ifrit[0]: return this.#loadIfrit();
@@ -382,10 +379,6 @@ static tags = Object.freeze({
         return this.#createBeast(100, 5, 10, 20000, Element.types.FIRE, "elhorno", undefined, ElHorno);
     }
 
-    #loadAveFenix(){
-        return this.#createBeast(40, 10, 0, 5000, Element.types.FIRE, "avefenix");
-    }
-
     #loadLeonDeFuego(){
         return this.#createBeast(110, 20, 0, 7500, Element.types.FIRE, "leondefuego", undefined, undefined, undefined, undefined, LeonDeFuego);
     }
@@ -407,7 +400,7 @@ static tags = Object.freeze({
     }
 
     #loadGrifo(){
-        return this.#createBeast(90, 10, 0, 10000, Element.types.AIR, "grifo");
+        return this.#createBeast(90, 10, 0, 10000, Element.types.AIR, "grifo", undefined, AttackInfo.attackTypes.DIRECT);
     }
 
     #loadDjinn(){

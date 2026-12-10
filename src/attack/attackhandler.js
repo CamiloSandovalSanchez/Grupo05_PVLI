@@ -121,6 +121,10 @@ export default class AttackHandler extends EventTarget
         else console.error("Se ha llamado a doHeal con una posición inválida. Se ignorará la curación");
     }
 
+    revertAttackStat(){
+        this._attackInfo.revertAttackStat();
+    }
+
     // Método a heredar para hacer ataques que ocurran con el evento de rotación de pentágono
     attackOnRotationEvent(){
 
