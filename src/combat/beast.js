@@ -59,7 +59,9 @@ export default class Beast
         this.beastAnimCooldowns = [0, 0, 0]; //(idle, attack, hurt)
 
         // Suscripción al evento de inicio de batalla
-        const onBattleStarted = () => { if (!this.isDead()) this.beginBattle(); };
+        const onBattleStarted = () => {
+            if (this._pentagon !== null && this._rivalPentagon !== null && !this.isDead()) this.beginBattle();
+        };
         const removeListeners = () => {
             GameManager.instance.removeEventListener("BattleStarted", onBattleStarted);
             this._pentagon?.removeEventListener("RotationEvent", this.#onRotation);

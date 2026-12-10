@@ -57,7 +57,7 @@ import RivalInfo from '../utility/rivalinfo.js';
         */
 
 
-        this.rival = new RivalInfo(this, 1, "Janitor", "Apolo", "BarcoPirata", "LavaSlime", "Atlas", "Sirena");
+        this.rival = new RivalInfo(this, 1, "Janitor", "Sirena", "Sirena", "Sirena", "Sirena", "Sirena");
         this.rival.buildRivalConfig();
 
         this.pentagon1 = new Pentagon(this.rival.getBeast(0), this.rival.getBeast(1), this.rival.getBeast(2), this.rival.getBeast(3), this.rival.getBeast(4), this.rival.getLeader(),

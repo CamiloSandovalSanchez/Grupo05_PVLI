@@ -277,7 +277,6 @@ static tags = Object.freeze({
         case EntityManager.tags.Aracne[0]: return this.#loadAracne();
         case EntityManager.tags.Hades[0]: return this.#loadHades();
         case EntityManager.tags.Baihu[0]: return this.#loadBaihu();
-        case EntityManager.tags.Wendigo[0]: return this.#loadWendigo();
         case EntityManager.tags.Bloodbath[0]: return this.#loadBloodbath();
         default: throw new Error("No se ha encontrado la bestia de muerte.");
     }
@@ -523,10 +522,6 @@ static tags = Object.freeze({
 
     #loadBaihu(){
         return this.#createBeast(30, 30, 0, 6000, Element.types.DEATH, "baihu");
-    }
-
-    #loadWendigo(){
-        throw new Error("Wendigo necesita copiar la bestia rival antes de crearse.");
     }
 
     #loadBloodbath(){

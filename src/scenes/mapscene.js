@@ -41,6 +41,7 @@ export default class mapScene extends Phaser.Scene{
 
         // Si todavia no hay datos de aura, creamos los valores de una partida nueva
         if (!aura) {
+            this.invent.resetMejoras();
             aura = {
                 // Empieza en nivel 1
                 nivel: 1,
@@ -363,11 +364,11 @@ export default class mapScene extends Phaser.Scene{
         const aura = this.registry.get('aura');
         // Probabilidades de aparición de bestias o herramientas dependiendo del nivel (Podemos cambiarlo)
         const probabilidadesPorNivel = {
-            1: { tier1: 80, tier2: 19, tier3: 1 },
-            2: { tier1: 60, tier2: 35, tier3: 5 },
-            3: { tier1: 30, tier2: 60, tier3: 10 },
-            4: { tier1: 10, tier2: 60, tier3: 30 },
-            5: { tier1: 5, tier2: 30, tier3: 65 }
+            1: { tier1: 75, tier2: 24, tier3: 1 },
+            2: { tier1: 60, tier2: 38, tier3: 2 },
+            3: { tier1: 40, tier2: 45, tier3: 15 },
+            4: { tier1: 25, tier2: 50, tier3: 25 },
+            5: { tier1: 15, tier2: 45, tier3: 40 }
         };
 
         return probabilidadesPorNivel[aura.nivel];
@@ -442,7 +443,93 @@ export default class mapScene extends Phaser.Scene{
         this.abrirMenuRecompensa('Elige una herramienta', opciones);
     }
 
-    // #hastalapolladelastildes
+    abrirBancoMejoras(pagina = 0, nombreBestia = null, mensaje = '') {
+        if (this.menuRecompensa !== null) return;
+        const aura = this.registry.get('aura');
+        const bancoId = this.casillaActual.id;
+        const cx = this.scale.width / 2;
+        const cy = this.scale.height / 2;
+        const menu = this.menuRecompensa = this.add.group();
+        const cerrar = () => {
+            if (this.menuRecompensa !== menu) return false;
+            this.menuRecompensa = null;
+            menu.destroy(true);
+            return true;
+        };
+        const mostrar = (paginaNueva, bestiaNueva = null, aviso = '') => {
+            if (cerrar()) this.abrirBancoMejoras(paginaNueva, bestiaNueva, aviso);
+        };
+        const texto = (x, y, contenido, size = 20, color = '#ffffff') => {
+            const label = this.add.text(x, y, contenido, {
+                fontFamily: 'Arial', fontSize: `${size}px`, color,
+                align: 'center', wordWrap: {width: 660}
+            }).setOrigin(0.5).setScrollFactor(0).setDepth(103);
+            menu.add(label);
+        };
+        const boton = (x, y, etiqueta, accion, disponible = true, ancho = 200) => {
+            const fondo = this.add.rectangle(x, y, ancho, 66, disponible ? 0x880099 : 0x51445c)
+                .setScrollFactor(0).setDepth(102);
+            menu.add(fondo);
+            texto(x, y, etiqueta, 19, disponible ? '#ffffff' : '#bbb4bf');
+            if (disponible) {
+                fondo.setInteractive({useHandCursor: true});
+                fondo.on('pointerdown', () => {
+                    if (this.menuRecompensa === menu) accion();
+                });
+            }
+        };
+        const sombra = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0x000000, 0.7)
+            .setOrigin(0, 0).setScrollFactor(0).setDepth(100).setInteractive();
+        const panel = this.add.rectangle(cx, cy, 740, 520, 0x320045).setScrollFactor(0).setDepth(101);
+        menu.addMultiple([sombra, panel]);
+        texto(cx, cy - 215, 'Banco de mejoras', 28);
+        texto(cx, cy - 175, `Almas disponibles: ${aura.almas}`);
+        boton(cx + 240, cy + 215, 'Salir', cerrar, true, 160);
+
+        if (this.invent.bancoUsado(bancoId)) {
+            texto(cx, cy - 20, mensaje || 'Ya has comprado una mejora en este banco.', 22);
+            texto(cx, cy + 45, 'La mejora se aplicará en tus siguientes combates.');
+            return;
+        }
+        if (nombreBestia !== null) {
+            const mejora = this.invent.getMejoraBestia(nombreBestia);
+            texto(cx, cy - 120, nombreBestia, 24);
+            texto(cx, cy - 80, `Mejoras acumuladas: +${mejora.vida} Vida · +${mejora.ataque} Ataque · +${mejora.defensa} Defensa`, 17);
+            Object.entries(InventoryData.mejoras).forEach(([tipo, opcion], index) => {
+                const coste = this.invent.getCosteMejora(nombreBestia, tipo);
+                boton(cx + (index - 1) * 220, cy, `${opcion.texto}\n${coste} ${coste === 1 ? 'alma' : 'almas'}`, () => {
+                    const resultado = this.invent.comprarMejora(nombreBestia, tipo, aura, bancoId);
+                    if (resultado.ok) {
+                        this.registry.set('aura', aura);
+                        this.actualizarInterfazAura();
+                    }
+                    mostrar(pagina, nombreBestia, resultado.mensaje);
+                }, aura.almas >= coste);
+            });
+            texto(cx, cy + 100, mensaje || 'Una compra por banco. Cada compra encarece en 1 alma las próximas mejoras de esta bestia.', 18);
+            boton(cx - 240, cy + 215, 'Volver', () => mostrar(pagina), true, 160);
+            return;
+        }
+
+        const bestias = this.invent.getBestiasParaMejorar();
+        if (bestias.length === 0) {
+            texto(cx, cy, 'Todavía no tienes bestias en el inventario.');
+            return;
+        }
+        const paginas = Math.ceil(bestias.length / 6);
+        pagina = Math.max(0, Math.min(pagina, paginas - 1));
+        texto(cx, cy - 125, 'Elige la bestia que quieres mejorar');
+        bestias.slice(pagina * 6, pagina * 6 + 6).forEach((nombre, index) => {
+            boton(cx + (index % 3 - 1) * 220, cy - 50 + Math.floor(index / 3) * 90,
+                nombre, () => mostrar(pagina, nombre));
+        });
+        texto(cx, cy + 120, `Página ${pagina + 1} de ${paginas}`, 18);
+        if (paginas > 1) {
+            boton(cx - 240, cy + 215, 'Anterior', () => mostrar(pagina - 1), pagina > 0, 160);
+            boton(cx, cy + 215, 'Siguiente', () => mostrar(pagina + 1), pagina + 1 < paginas, 160);
+        }
+    }
+
     // Menú común para herramientas, mejoras y bestias
     // alElegir es una funcion opcional que se ejecuta después de elegir
     abrirMenuRecompensa(titulo, opciones, alElegir) {
@@ -558,24 +645,10 @@ export default class mapScene extends Phaser.Scene{
 
     // Crea las tres opciones de bestias
     // Con null se sortea el tier de cada una. Si recibe 3, todas seran de Tier 3
-    // Otra vez, nos faltan las bestias reales
     sortearBestias(tierFijo = null) {
-        // Catalogo provisional hasta que las bestias reales tengan tiers
-        // Hay tres bestias provisionales de cada tier, suficientes aunque los tres sorteos den el mismo tier
-        const disponibles = [
-            { id: 'bestiaT11', nombre: 'AquaBlob', tier: 1 },
-            { id: 'bestiaT12', nombre: 'SmokePuff', tier: 1 },
-            { id: 'bestiaT13', nombre: 'LavaSlime', tier: 1 },
-            { id: 'bestiaT14', nombre: 'Golem', tier: 1 },
-            { id: 'bestiaT15', nombre: 'LightningSpirit', tier: 1 },
-            { id: 'bestiaT16', nombre: 'LavaSlime', tier: 1 },
-            { id: 'bestiaT2A', nombre: 'Atlas', tier: 2 },
-            { id: 'bestiaT2B', nombre: 'Bestia T2 B', tier: 2 },
-            { id: 'bestiaT2C', nombre: 'BarcoPirata', tier: 2 },
-            { id: 'bestiaT3A', nombre: 'Seth', tier: 3 },
-            { id: 'bestiaT3B', nombre: 'BloodBath', tier: 3 },
-            { id: 'bestiaT3C', nombre: 'Apolo', tier: 3 }
-        ];
+        // Solo incluye las criaturas disponibles actualmente como recompensa.
+        const disponibles = InventoryData.INVERSEtags.map(nombre => ({nombre, tier: InventoryData.tiers[nombre]}));
+        const poseidas = new Set(this.invent.getBestiasParaMejorar());
         // Empieza una lista vacia donde guardaremos las tres opciones que se mostraran
         const opciones = [];
 
@@ -588,24 +661,13 @@ export default class mapScene extends Phaser.Scene{
                 tier = this.sortearTierRecompensa();
             }
 
-            // Conserva solo las bestias del tier que acaba de salir.
+            // Respeta el tier sorteado y prioriza criaturas que todavía no tienes.
             const candidatas = disponibles.filter(bestia => bestia.tier === tier);
-            // Elige una posicion aleatoria dentro de las candidatas
-
-            let i = 0;
-            let indice = 0;
-            let enc = false;
-            while(i<10 && !enc){
-                indice = Math.floor(Math.random() * InventoryData.INVERSEtags.length);
-                console.log(indice)
-                let dispActual = InventoryData.tags[InventoryData.INVERSEtags[indice]][6];
-                enc = !dispActual;
-                i++;
-            }
-            // Recoge una bestia de entre las candidatas.
-            const bestia = {nombre: InventoryData.INVERSEtags[indice], tier: InventoryData.tags[InventoryData.INVERSEtags[indice]][5]};
-            // La retira de esta lista temporal para que no aparezca dos veces en la misma eleccion
-            //disponibles.splice(disponibles.indexOf(bestia), 1);
+            const nuevas = candidatas.filter(bestia => !poseidas.has(bestia.nombre));
+            const grupo = nuevas.length > 0 ? nuevas : candidatas;
+            const bestia = grupo[Math.floor(Math.random() * grupo.length)];
+            // Evita repetir una criatura dentro de las tres opciones.
+            disponibles.splice(disponibles.indexOf(bestia), 1);
             opciones.push(bestia);
         }
 
@@ -751,12 +813,9 @@ export default class mapScene extends Phaser.Scene{
                 // Las herramientas abren su menú dentro del mapa
                 if (encuentro.tipo === 'Herramienta') {
                     this.abrirMenuHerramientas();
-                // Las mejoras abren un menu con un unico boton de prueba
+                // Abre el banco para comprar una mejora de una bestia.
                 } else if (encuentro.tipo === 'Mejora') {
-                    // Por ahora pulsar Mejora cierra el menú. Falta aplicar una mejora real
-                    this.abrirMenuRecompensa('Estación de mejora', [
-                        { id: 'mejora', nombre: 'Mejora' }
-                    ]);
+                    this.abrirBancoMejoras();
                 } else {
                     // Los combates y el jefe abren la escena provisional y reciben estos datos
                     this.scene.start(encuentro.escena, {

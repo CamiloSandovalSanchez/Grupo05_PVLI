@@ -59,6 +59,7 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
 
         this.InventoryData.getPlayerInfo().changeSceneForBuild(this);//Cambia la escena donde se crean los containers a esta;
         this.InventoryData.getPlayerInfo().buildRivalConfig();//Crea los containers
+        this.InventoryData.aplicarMejorasEquipo();
     
         this.pentagon1 = new Pentagon(
             this.InventoryData.getPlayerInfo().getBeast(0), 

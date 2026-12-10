@@ -119,10 +119,17 @@ export default class ProtoSelection extends Phaser.Scene{
                 this.rivalBeastPos[i].getSprite().setFlipX(true);
             }
         //BOTON PARA IR AL COMBATE
+        this.avisoEquipo = this.add.text(400, 20, '', {fontSize: '18px', color: '#ffdd88'}).setOrigin(0.5);
         this.buttonCombate = new MenuButton("COMBAT", this, 0.90, 0.95, 0.27, 0x920092, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.buttonCombate.setFuncionality(null, 
             function(datosButton = datos)
             {
+                const equipo = this.scene.invent.getPlayerInfo();
+                if ([1, 2, 3, 4, 5].some(pos => !equipo.getBeastName(pos))) {
+                    this.scene.avisoEquipo.setText('Completa las 5 posiciones antes de combatir.');
+                    return;
+                }
+                this.scene.avisoEquipo.setText('');
                 console.log(datosButton);
                 this.scene.scene.start(
                     'genCombat', 
