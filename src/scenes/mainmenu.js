@@ -96,6 +96,7 @@ import menuButton from '../render/menubutton.js';
     }
     
     createAnims(){ //Esto mejor en una escena de boot, donde vaya a ejecutarse una única vez.
+        if (this.anims.exists("janitor_idle")) return;
  
         this.anims.create({
             key: "janitor_idle",

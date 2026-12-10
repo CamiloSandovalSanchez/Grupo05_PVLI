@@ -1,4 +1,4 @@
-import AttackHandler from "./attackhandler.js";
+import AttackHandler from "../attackhandler.js";
 
 // Clase con el ataque por defecto del juego.
 export default class ElHorno extends AttackHandler

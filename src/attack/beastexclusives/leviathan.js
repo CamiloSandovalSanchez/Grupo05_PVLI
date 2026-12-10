@@ -1,6 +1,6 @@
 
-import AttackHandler from "./attackhandler.js";
-import AttackInfo from "../utility/attackinfo.js";
+import AttackHandler from "../attackhandler.js";
+import AttackInfo from "../../utility/attackinfo.js";
 
 // Clase con el ataque por defecto del juego.
 export default class Leviathan extends AttackHandler

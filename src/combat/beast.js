@@ -25,6 +25,7 @@ export default class Beast
     #buildupBar; // Barra de buildup de la bestia
 
     #hasNeighborStats = false;
+    #onRotation = () => this.rotationEvent();
 
     constructor(lifeObject, attackObject, sprite, healthBar, buildupBar)
     {
@@ -58,17 +59,26 @@ export default class Beast
         this.beastAnimCooldowns = [0, 0, 0]; //(idle, attack, hurt)
 
         // Suscripción al evento de inicio de batalla
-        GameManager.instance.addEventListener("BattleStarted", () =>  {this.beginBattle()});
+        const onBattleStarted = () => { if (!this.isDead()) this.beginBattle(); };
+        const removeListeners = () => {
+            GameManager.instance.removeEventListener("BattleStarted", onBattleStarted);
+            this._pentagon?.removeEventListener("RotationEvent", this.#onRotation);
+            sprite.scene?.events.off('shutdown', removeListeners);
+        };
+        GameManager.instance.addEventListener("BattleStarted", onBattleStarted, {once: true});
+        sprite.scene.events.once('shutdown', removeListeners);
+        sprite.once('destroy', removeListeners);
 
-        // Suscripción al evento de rotación de pentágono
-        this._pentagon.addEventListener("RotationEvent", () =>  {this.rotationEvent()});
     }
 
     setPentagon(pentagon)
     {
         if (pentagon instanceof Pentagon) 
         {
+            if (this._pentagon === pentagon) return;
+            this._pentagon?.removeEventListener("RotationEvent", this.#onRotation);
             this._pentagon = pentagon;
+            this._pentagon.addEventListener("RotationEvent", this.#onRotation);
         }
         else throw new TypeError("Se ha intentado asignar a una Beast el parámetro \"pentagon\" sin ser una instancia de Pentagon");
     }

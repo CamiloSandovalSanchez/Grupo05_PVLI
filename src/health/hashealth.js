@@ -54,6 +54,15 @@ export default class HasHealth extends EventTarget
         return this.#defense;
     }
 
+    setDefense(value)
+    {
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+            throw new TypeError("La defensa debe ser un número válido mayor o igual a 0");
+        }
+
+        this.#defense = value;
+    }
+
     setInitialHealth(value)
     {
         if (typeof value !== "number" || !Number.isFinite(value) || value < 1) {
@@ -109,7 +118,7 @@ export default class HasHealth extends EventTarget
 
     // Método de cambio de la stat de defensa de la bestia
     changeDefense(value){
-        if (typeof value === "number" && (this.#defense + value) >= 0) this.#defense += value;
+        if (typeof value === "number" && Number.isFinite(value)) this.#defense = Math.max(0, this.#defense + value);
         else throw new TypeError("El argumento introducido en el cambio de defensa no es compatible");
     }
 

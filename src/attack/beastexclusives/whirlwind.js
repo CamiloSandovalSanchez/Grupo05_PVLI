@@ -14,7 +14,7 @@ export default class Torbellino extends Beast
     }
 
     onAttack(event){
-        super(event);
+        super.onAttack(event);
         if (this.#habilityActive)
             this._rivalPentagon.forceRotate(true);
     }

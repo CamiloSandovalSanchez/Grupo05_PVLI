@@ -1,4 +1,4 @@
-import Beast from "../../combat/beast";
+import Beast from "../../combat/beast.js";
 
 // Clase con el ataque por defecto del juego.
 export default class BarcoPirataBestia extends Beast {

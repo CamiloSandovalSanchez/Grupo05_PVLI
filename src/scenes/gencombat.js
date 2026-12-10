@@ -105,6 +105,9 @@ import RivalInfo from '../utility/rivalinfo.js';
             }
         }
     
+        this.GameManager.startBattle();
+        this.events.once('shutdown', () => this.GameManager.freezeBattle());
+
         // this.backButton = new MenuButton("Back to map", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         
         // this.backButton.setFuncionality(

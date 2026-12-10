@@ -22,6 +22,7 @@ import ElHorno from '../attack/beastexclusives/elhorno.js';
 import Taurox from '../attack/beastexclusives/taurox.js';
 import Sirena from '../attack/beastexclusives/sirena.js';
 import Leviathan from '../attack/beastexclusives/leviathan.js';
+import ApoloDiosDelSol from '../attack/beastexclusives/apolodiosdelsol.js';
 
 
 export default class EntityManager
@@ -305,10 +306,10 @@ static tags = Object.freeze({
         let elementLeader = new Element(Element.types.NEUTRAL);
         return new TeamLeader(
             false,
-            new HasHealth(100, 0, elementLeader),
+            new HasHealth(50, 0, elementLeader),
             new DefaultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementLeader), 5000),
             new SpriteContainer(this.#scene, 0.2, 0, 0.8, 'janitor', 0),
-            new HealthBar(this.#scene, 15, 100, 'healthbarBG', 0, 'healthbarFILL', 0, 100, 100)
+            new HealthBar(this.#scene, 15, 100, 'healthbarBG', 0, 'healthbarFILL', 0, 50, 50)
         );
     }
 
@@ -398,7 +399,7 @@ static tags = Object.freeze({
     }
 
     #loadApolo(){
-        return this.#createBeast(130, 40, 0, 12000, Element.types.FIRE, "apolo");
+        return this.#createBeast(130, 40, 0, 12000, Element.types.FIRE, "apolo", undefined, undefined, undefined, undefined, ApoloDiosDelSol);
     }
 
     #loadSmokePuff(){

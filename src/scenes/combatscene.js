@@ -88,6 +88,9 @@ import RivalInfo from '../utility/rivalinfo.js';
         this.pentagon1.setRivalPentagon(this.pentagon2);
         this.pentagon2.setRivalPentagon(this.pentagon1);
 
+        this.GameManager.startBattle();
+        this.events.once('shutdown', () => this.GameManager.freezeBattle());
+
         this.backButton = new menuButton("Back to menu", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         
         this.backButton.setFuncionality('mainmenu');

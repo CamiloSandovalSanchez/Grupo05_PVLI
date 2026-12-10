@@ -8,8 +8,10 @@ export default class Taurox extends Beast
     }
 
     update(dt){
-        super (dt);
-        this._attackObject.setAttackTarget(this.getHighestHPEnemyBeastPos());
+        if (this.isDead()) return;
+        super.update(dt);
+        const target = this.getHighestHPEnemyBeastPos();
+        if (target != null) this._attackObject.setAttackTarget(target);
     }
 
 }

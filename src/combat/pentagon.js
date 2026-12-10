@@ -24,7 +24,7 @@ export default class Pentagon extends EventTarget
     // (1, 2, 3 en el frente, de arriba a abajo, y 4, 5 en las traseras, de abajo a arriba)
     // En todo momento se usaran los indices indicados por este esquema; no se usará la convención de 0 a 4.
     #tPassedSinceRotation = 0; // variable float para almacenar cuanto tiempo ha pasado desde la última rotación. en ms
-    // #isRotating = false; // Variable que determina si el jugador está en medio de rotoar su pentágono o no
+    #isRotating = false; // Evita giros recursivos entre habilidades de Oráculos.
     #rotationCooldown; // variable float que indica el cooldown entre rotaciones. en s
     #leader = null; // referencia al objeto lider del pentágono
     #rivalPentagon = null; // referencia al pentágono rival. No incluido en la constructora; usar el método SetRivalPentagon().
@@ -156,6 +156,9 @@ export default class Pentagon extends EventTarget
     // Método para rotar el pentágono a la fuerza. No falla.
     forceRotate(direction)
     {
+        if (this.#isRotating) return;
+        this.#isRotating = true;
+        try {
         if (direction) this.#beasts.unshift(this.#beasts.pop());  // si beasts = [A, B, C, D, E], lo cambia a [E, A, B, C, D]
         else this.#beasts.push(this.#beasts.shift());  // si beasts = [A, B, C, D, E], lo cambia a [B, C, D, E, A]
 
@@ -165,6 +168,9 @@ export default class Pentagon extends EventTarget
         
         // Se lanza evento de rotación de pentágono.
         this.dispatchEvent(new Event("RotationEvent"));
+        } finally {
+            this.#isRotating = false;
+        }
     }
 
     addBeastAttack(value, pos) {
@@ -179,7 +185,7 @@ export default class Pentagon extends EventTarget
         if (pos < 1 || pos > 5) return;
         const beast = this.#beasts[pos - 1];
         if (beast !== null && !beast.isDead()) {
-            beast.add(value);
+            beast.addDefense(value);
         }
     }
 
@@ -326,16 +332,21 @@ export default class Pentagon extends EventTarget
     // MÉTODOS DE FUNCIONAMIENTO DE BESTIAS
 
     getHighestHPBeast(){
-        let pos = 1;
+        let pos = null;
+        let highestHP = -Infinity;
         for (let i = 0; i < 5; i++){
-            if (this.#beasts[i] !== null && !this.#beasts[i].isDead() && (this.#beasts[i].getBeastHP() > this.#beasts[pos-1].getBeastHP())) pos = i + 1;
+            const beast = this.#beasts[i];
+            if (beast !== null && !beast.isDead() && beast.getBeastHP() > highestHP) {
+                pos = i + 1;
+                highestHP = beast.getBeastHP();
+            }
         }
         return pos;
     }
 
     reduceNonWaterAttackStat(value){
         for (let i = 0; i < 5; i++){
-            if (this.#beasts[i] !== null && !this.#beasts[i].isDead() && (this.#beasts[i].getBeastattackElem() !== Element.types.WATER)) this.#beasts[i].addAttack(value);
+            if (this.#beasts[i] !== null && !this.#beasts[i].isDead() && (this.#beasts[i].getBeastattackElem().getType() !== Element.types.WATER)) this.#beasts[i].addAttack(value);
         }
     }
 }

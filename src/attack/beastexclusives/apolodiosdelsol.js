@@ -3,25 +3,25 @@ import Beast from "../../combat/beast.js";
 // Clase con el ataque por defecto del juego.
 export default class ApoloDiosDelSol extends Beast
 {
+    #buffTargets = [];
     constructor(lifeObject, attackObject, sprite, healthBar, buildupBar) {
         super(lifeObject, attackObject, sprite, healthBar, buildupBar);
     }
 
     beginBattle(){
-        let pos = this._position;
-        let buffpos1 = this._position - 1;
-        if (buffpos1 < 1) buffpos1 = 5;
-        let buffpos2 = this._position + 1;
-        if (buffpos2 > 5) buffpos2 = 1;
-        
-        this._pentagon.addBeastAttack(10, buffpos1);
-        this._pentagon.addBeastAttack(10, buffpos2);
+        if (this.#buffTargets.length > 0) return;
+        const beasts = this._pentagon.getBeasts();
+        for (const index of [(this._position + 3) % 5, this._position % 5]) {
+            const beast = beasts[index];
+            if (beast === null || beast.isDead()) continue;
+            beast.addAttack(10);
+            this.#buffTargets.push(beast);
+        }
     }
     
     onDeath(event) {
-        for (let i = 0; i < 5; i++){
-            this._pentagon.addBeastAttack(-5, i+1);
-        }
+        for (const beast of this.#buffTargets) beast.addAttack(-10);
+        this.#buffTargets = [];
         super.onDeath(event);
     }
 

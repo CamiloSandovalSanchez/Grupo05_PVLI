@@ -181,6 +181,8 @@ import PosibleRivals from "../utility/posiblerivals.js";
                 } else if (id === 'jefe') {
                     encuentro.tipo = 'Jefe';
                     encuentro.nombre = 'Jefe final';
+                    encuentro.tier = 3;
+                    encuentro.rivalInfo = this.ListaRivales.JefeFinal;
                 } else {
                     // El resto de puntos de encuentro son batallas
                     encuentro.tipo = 'Combate';
@@ -226,6 +228,12 @@ import PosibleRivals from "../utility/posiblerivals.js";
         for (const casilla of casillas) {
             // Une cada casilla con los datos de su encuentro guardado.
             casilla.encuentro = encuentrosDelMapa[casilla.id];
+
+            // Completa también el jefe de los mapas que ya estaban en curso.
+            if (casilla.id === 'jefe' && !casilla.encuentro.rivalInfo) {
+                casilla.encuentro.tier = 3;
+                casilla.encuentro.rivalInfo = this.ListaRivales.JefeFinal;
+            }
 
             // Actualiza las estaciones guardadas con el antiguo tipo Vida.
             if (casilla.id.startsWith('mej')) {

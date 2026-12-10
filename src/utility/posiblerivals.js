@@ -9,6 +9,10 @@ export default class PosibleRivals
     
 
 constructor(scene){
+        // Jefe provisional: tier, líder y bestias en las posiciones 1, 2, 3, 4 y 5.
+        // Cambia estos nombres para preparar el equipo del último combate.
+        this.JefeFinal = new RivalInfo(scene, 3, "T3Enemy1", "Apolo", "Atlas", "Apolo", "Seth", "Arcangel");
+
         this.Tier1Rivals = [
             [new RivalInfo(scene, 1, "T1Enemy1", "LavaSlime", "LightningSpirit", "LavaSlime", "SmokePuff", "AquaBlob"), true],
             [new RivalInfo(scene, 1, "T1Enemy2", "LavaSlime", "LavaSlime", "LavaSlime", "AquaBlob", "Golem"), true],
