@@ -10,40 +10,56 @@ export default class InventoryData
     #scene;
 
     // Se guardan los tags de las bestias aquí
-    static tags = Object.freeze({
+    static tags = {
 
-        //BESTIA: [HP,ATQ,DEF,COOLDOWN,EQUIP,TIER]
+        //BESTIA: [HP,ATQ,DEF,COOLDOWN,EQUIP,TIER,POSES]
         //ELECTRICO: 0
-        LightningSpirit: [50,10,0,3,true,1],
+        LightningSpirit: [50,10,0,3,true,1,true],
         
         //AGUA: 1
-        AquaBlob: [75,10,0,5,true,1],
-        Sirena: [45,10,5,5,true,1],
-        BarcoPirata: [55,25,0,5,true,1],
+        AquaBlob: [75,10,0,5,true,1,true],
+        Sirena: [45,10,5,5,true,1,false],
+        BarcoPirata: [55,25,0,5,true,1,false],
         
         //AIRE: 2,
-        SmokePuff:[50,10,5,5,true,1],
-        Hada: [50,5,10,5,true,1],
-        Torbellino: [65,10,5,7,true,1],
+        SmokePuff: [50,10,5,5,true,1,true],
+        Hada: [50,5,10,5,true,1,false],
+        Torbellino: [65,10,5,7,true,1,false],
         
         
         //FUEGO: 3,
-        LavaSlime: [50,20,0,5,true,1],
-        Apolo: [130,40,0,12,false,3],
-        Cerbero: [75,10,0,4,true,1], 
+        LavaSlime: [50,20,0,5,true,1,true],
+        Apolo: [130,40,0,12,false,3,false],
+        Cerbero: [75,10,0,4,true,1,false], 
 
         
         //TIERRA: 4,
-        Golem: [70,15,5,8,true,1],
-        Atlas: [230,0,0,0,false,2],
-        Hecatonquiros: [50,0,0,6.5,false,1],
-        Medusa: [40,0,0,5,true,1],
+        Golem: [70,15,5,8,true,1,true],
+        Atlas: [230,0,0,0,false,2,false],
+        Hecatonquiros: [50,0,0,6.5,false,1,false],
+        Medusa: [40,0,0,5,true,1,false],
         
         //VIDA: 5,
 
         //MUERTE: 6,
-        Bloodbath: [80,1,0,3.5,false,1]
-    });
+        Bloodbath: [80,1,0,3.5,false,1,false]
+    };
+    static INVERSEtags = Object.freeze([
+
+        "LightningSpirit",
+        //AGUA: 1
+        "AquaBlob", "Sirena", "BarcoPirata",
+        //AIRE: 2,
+        "SmokePuff", "Hada", "Torbellino",
+        //FUEGO: 3,
+        "LavaSlime", "Apolo", "Cerbero", 
+        //TIERRA: 4,
+        "Golem", "Atlas", "Hecatonquiros", "Medusa",
+        //VIDA: 5,
+
+        //MUERTE: 6,
+        "Bloodbath"
+    ]);
     
     // Las exceciones ya son controladas a la hora de tratar de crear una bestia asi que no son necesarias en este manager
     constructor(scene)
@@ -57,7 +73,7 @@ export default class InventoryData
         if (scene instanceof Phaser.Scene) this.#scene = scene;
         else console.error("Constructora de InventorData llamada con parámetro scene inválido. Funcionará mal");
 
-        console.log(this.#scene);
+        //console.log(this.#scene);
         InventoryData.instance = this;
 
         this.playerPentagonInfo = new RivalInfo(scene, null, "Janitor", null, null, null, null, null)
@@ -69,7 +85,11 @@ export default class InventoryData
     setBeastPlayer(bstName, pentagonPos)
     {
         this.playerPentagonInfo.setBeast(bstName, pentagonPos);
-        this.playerPentagonInfo.buildBeastForPos(pentagonPos);
+        return this.playerPentagonInfo.buildBeastForPos(pentagonPos);
+    }
+    getPlayerInfo()
+    {
+        return this.playerPentagonInfo;
     }
     getBeastPlayer(pentagonPos)
     {
@@ -77,9 +97,25 @@ export default class InventoryData
     }
     addBeastInventory(bstName, nivelMejora)
     {
+        console.log(bstName)
         let index = Element.types[EntityManager.tags[bstName][1]];
         this.beastInventory[index].set(bstName, [nivelMejora, InventoryData.tags[bstName]]);
-        console.log(this.beastInventory/*[index].get(bstName)*/);
+        console.log(index)
+        InventoryData.tags[bstName][6] = true;
+        
+    }
+    resetInventory()
+    {
+        for (let i = 0; i < 7; ++i)
+        {
+            this.beastInventory[i].clear();
+        }
+        this.playerPentagonInfo = new RivalInfo(scene, null, "Janitor", null, null, null, null, null)
+        this.addBeastInventory("SmokePuff", "bleh");
+        this.addBeastInventory("LightningSpirit", "bleh");
+        this.addBeastInventory("AquaBlob", "bleh");
+        this.addBeastInventory("Golem", "bleh");
+        this.addBeastInventory("LavaSlime", "bleh");
 
     }
     showcaseBeasts(xOrigin, yOrigin, scale = 1)
@@ -101,13 +137,14 @@ export default class InventoryData
                         key, 
                         InventoryData.tags[key][5]
                     ));
-                    console.log(xOfst%3 + " " + yOfst);
                 
                     if (xOfst%3 == 2) ++yOfst;
                     ++xOfst;
                 });
                 xOfst = 0;
                 ++yOfst;
+
+                console.log(this.beastInventory[i]);
             }
 
         return InventContainer;

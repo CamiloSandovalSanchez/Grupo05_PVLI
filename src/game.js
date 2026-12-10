@@ -24,7 +24,7 @@ let config = {
     pixelArt: false,
     backgroundColor: '#FFFFFF',
     physics: { default: "arcade" },
-    scene: [bootScene, ProtoSelection, mainmenu, mapScene, combatScene, creditScene, encounterScene, genCombat], // El juego contiene una escena de la clase Village, que extiende de Phaser.Scene
+    scene: [bootScene, mainmenu, mapScene, combatScene, creditScene, encounterScene, genCombat, ProtoSelection], // El juego contiene una escena de la clase Village, que extiende de Phaser.Scene
 };
 
 new Phaser.Game(config);

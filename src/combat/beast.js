@@ -50,7 +50,7 @@ export default class Beast
         // Suscripción al evento "heal" del attackObject.
         attackObject.addEventListener("heal", (event) => this.recieveHeal(event.detail));
         
-        this.#sprite.setDepth(2);
+        //this.#sprite.setDepth(2);
 
         this.beastAnimCooldowns = [0, 0, 0]; //(idle, attack, hurt)
 
@@ -98,6 +98,7 @@ export default class Beast
                 {
                     this.#sprite.flipX(false);
                     this.#sprite.x = this.#pentagon.getSpriteX() + 100*Math.cos(angle);
+                    console.log(this.#sprite.x)
                 }
                 else
                 {
@@ -105,12 +106,25 @@ export default class Beast
                     this.#sprite.x = this.#pentagon.getSpriteX() - 100*Math.cos(angle);
                 }
                 this.#sprite.y = this.#pentagon.getSpriteY() + 100*Math.sin(angle);
+                    console.log(this.#sprite.y)
+                    console.log(this.#sprite.alpha)
+                    console.log(this.#sprite.scale)
+                    console.log(this.#sprite.depth)
+                    console.log(this.#sprite.getSprite().x);
+                    console.log(this.#sprite.getSprite().y);
+                    console.log(this.#sprite.getSprite().alpha);
+                    console.log(this.#sprite.getSprite());
                 // TODO: Llamar al evento OnChangePosition;
             }
             else console.error("Se ha intentado cambiar la posición de una bestia introduciendo el parámetro isInPlayerPentagon no booleano")
             
         }
         else console.error("Se ha intentado cambiar la posición de una bestia a una inválida.");
+
+        //this.#sprite.x = 400;
+        //this.#sprite.y = 300;
+        this.#sprite.setVisible(true);
+        this.#sprite.setAlpha(1);
     }
 
     // Método para actualizar la bestia
@@ -241,5 +255,23 @@ export default class Beast
             this.beastAnimCooldowns[i] = 0;
         }
         this.beastAnimCooldowns[animIndex] += duration;
+    }
+
+    getSprite()
+    {
+        return this.#sprite.getSprite().texture.key;
+    }
+    getSpriteObj()
+    {
+        return this.#sprite.getSprite();
+    }
+
+    destroy()
+    {
+        this.#sprite.destroy();
+        this.#attackObject = null;
+        this.#healthBar = null;
+        this.#lifeObject = null;
+        this.#buildupBar = null;
     }
 }

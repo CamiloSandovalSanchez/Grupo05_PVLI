@@ -10,6 +10,7 @@ import Element from '../utility/element.js';
 import EntityManager from '../managers/entitymanager.js';
 import GameManager from '../managers/gamemanager.js';
 import RivalInfo from '../utility/rivalinfo.js';
+import InventoryData from '../selection/logicinventory/inventorydata.js'; 
 // import MenuButton from '../render/menubutton.js';
 
 
@@ -37,13 +38,7 @@ import RivalInfo from '../utility/rivalinfo.js';
         
         this.EntityManager = new EntityManager(this);
         this.GameManager = new GameManager(this);
-        let elementAir = new Element(Element.types.AIR);
-        let elementWater = new Element(Element.types.WATER);
-        let elementFire = new Element(Element.types.FIRE);
-        let elementEarth = new Element(Element.types.EARTH);
-        let elementElectric = new Element(Element.types.ELECTRIC);
-        let elementLife = new Element(Element.types.LIFE);
-        let elementDeath = new Element(Element.types.DEATH);
+        this.InventoryData = new InventoryData(this);
 
         this.setSceneRival(datos.encuentro.rivalInfo);//INICIALIZA LA VARIABLE DE RIVALINFO
         
@@ -61,51 +56,24 @@ import RivalInfo from '../utility/rivalinfo.js';
             new RotateButton(this, -0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CCW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, false, {textLeftMargin: 40, textRightMargin: 40}),
             new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40})
         );
-            
+
+        this.InventoryData.getPlayerInfo().changeSceneForBuild(this);//Cambia la escena donde se crean los containers a esta;
+        this.InventoryData.getPlayerInfo().buildRivalConfig();//Crea los containers
     
-        this.puff6 = this.EntityManager.spawnBeast(elementEarth, EntityManager.tags.Golem);
-        
-        this.puff7 = this.EntityManager.spawnBeast(elementAir, EntityManager.tags.SmokePuff);
-    
-        this.puff8 = this.EntityManager.spawnBeast(elementWater, EntityManager.tags.AquaBlob);
-    
-        this.puff9 = this.EntityManager.spawnBeast(elementAir, EntityManager.tags.SmokePuff);
-    
-        this.puff10 = this.EntityManager.spawnBeast(elementAir, EntityManager.tags.SmokePuff);
-        
-        this.leader2 = this.EntityManager.spawnLeader(EntityManager.tags.Janitor);
-    
-        this.pentagon1 = new Pentagon(this.puff6, this.puff7, this.puff8, this.puff9, this.puff10, this.leader2,
-            new SpriteContainer(this, 0.28, 0.65, 1, 'pent', 0),
+        this.pentagon1 = new Pentagon(
+            this.InventoryData.getPlayerInfo().getBeast(0), 
+            this.InventoryData.getPlayerInfo().getBeast(1), 
+            this.InventoryData.getPlayerInfo().getBeast(2), 
+            this.InventoryData.getPlayerInfo().getBeast(3), 
+            this.InventoryData.getPlayerInfo().getBeast(4), 
+            this.InventoryData.getPlayerInfo().getLeader(),
+            new SpriteContainer(this, 0.28, 0.65, 1, 'pent', 0), 
             new RotateButton(this, -0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CCW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, false, {textLeftMargin: 40, textRightMargin: 40}),
-            new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40}),
+            new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40})
         );
     
         this.pentagon1.setRivalPentagon(this.pentagon2);
         this.pentagon2.setRivalPentagon(this.pentagon1);
-    
-        // this.backButton = new MenuButton("Back to map", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
-        
-        // this.backButton.setFuncionality(
-        //     'mapScene',
-        //     function f2()
-        //     {
-        //         if (datos.encuentro.tipo === 'Combate') {
-        //             // Usa la casilla que envio el mapa. Si falta, recupera la ultima posicion guardada.
-        //             const casillaId = datos.casillaId || this.registry.get('progresoMapa');
-        //             // Vuelve al mapa y le envia el aviso de combate terminado.
-        //             this.scene.scene.start('mapScene', {
-        //                 // Este aviso permite que el mapa conceda XP y muestre la eleccion de bestias.
-        //                 // { casillaId } es una forma corta de guardar la variable con su mismo nombre.
-        //                 combateCompletado: { casillaId }
-        //             });
-        //         // En el caso del jefe vuelve al mapa sin enviar la recompensa normal de combate.
-        //         } else {
-        //             // Abre de nuevo el mapa.
-        //             this.scene.scene.start('mapScene');
-        //         }
-            
-        // });
         
     }
 
@@ -113,7 +81,6 @@ import RivalInfo from '../utility/rivalinfo.js';
     {
         this.pentagon1.update(dt);
         this.pentagon2.update(dt);
-        // this.backButton.update(dt);
     }
 
     setSceneRival(rivalinfo){

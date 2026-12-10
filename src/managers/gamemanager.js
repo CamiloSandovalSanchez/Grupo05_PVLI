@@ -1,5 +1,6 @@
 import SceneManager from "./scenemanager.js";
 import Pentagon from "../combat/pentagon.js";
+import InventoryData from "../selection/logicinventory/inventorydata.js";
 
 export default class GameManager{
 
@@ -21,6 +22,7 @@ export default class GameManager{
         else console.error("Constructora de BeastManager llamada con parámetro scene inválido. Funcionará mal");
         
         GameManager.instance = this;
+        this.invent = new InventoryData(Scene)
     }
 
     endBattle(player){
@@ -69,6 +71,7 @@ export default class GameManager{
 #defeat(){
     const scene = this.#scene;
     const { width, height } = scene.scale;
+    this.invent.resetInventory();
 
     scene.add.rectangle(width / 2, height / 2, width, height, 0x000000, 0.7).setDepth(1000).setInteractive();
 

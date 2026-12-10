@@ -473,7 +473,7 @@ export default class mapScene extends Phaser.Scene{
  
             const boton = this.add.rectangle(x, y, 200, 100, 0x880099).setScrollFactor(0).setDepth(102);
             boton.setInteractive({ useHandCursor: true });
-
+//bleh
             let etiqueta = opcion.nombre;
             // Anade el tier solo si existe. El boton de mejora no tiene tier
             if (opcion.tier !== undefined) {
@@ -552,22 +552,25 @@ export default class mapScene extends Phaser.Scene{
     sortearBestias(tierFijo = null) {
         // Catalogo provisional hasta que las bestias reales tengan tiers
         // Hay tres bestias provisionales de cada tier, suficientes aunque los tres sorteos den el mismo tier
-        /*const disponibles = [
-            { id: 'bestiaT1A', nombre: 'Bestia T1 A', tier: 1 },
-            { id: 'bestiaT1B', nombre: 'Bestia T1 B', tier: 1 },
-            { id: 'bestiaT1C', nombre: 'Bestia T1 C', tier: 1 },
-            { id: 'bestiaT2A', nombre: 'Bestia T2 A', tier: 2 },
+        const disponibles = [
+            { id: 'bestiaT11', nombre: 'AquaBlob', tier: 1 },
+            { id: 'bestiaT12', nombre: 'SmokePuff', tier: 1 },
+            { id: 'bestiaT13', nombre: 'LavaSlime', tier: 1 },
+            { id: 'bestiaT14', nombre: 'Golem', tier: 1 },
+            { id: 'bestiaT15', nombre: 'LightningSpirit', tier: 1 },
+            { id: 'bestiaT16', nombre: 'LavaSlime', tier: 1 },
+            { id: 'bestiaT2A', nombre: 'Atlas', tier: 2 },
             { id: 'bestiaT2B', nombre: 'Bestia T2 B', tier: 2 },
-            { id: 'bestiaT2C', nombre: 'Bestia T2 C', tier: 2 },
-            { id: 'bestiaT3A', nombre: 'Bestia T3 A', tier: 3 },
-            { id: 'bestiaT3B', nombre: 'Bestia T3 B', tier: 3 },
-            { id: 'bestiaT3C', nombre: 'Bestia T3 C', tier: 3 }
-        ];*/
+            { id: 'bestiaT2C', nombre: 'BarcoPirata', tier: 2 },
+            { id: 'bestiaT3A', nombre: 'Seth', tier: 3 },
+            { id: 'bestiaT3B', nombre: 'BloodBath', tier: 3 },
+            { id: 'bestiaT3C', nombre: 'Apolo', tier: 3 }
+        ];
         // Empieza una lista vacia donde guardaremos las tres opciones que se mostraran
         const opciones = [];
 
         // Repite el sorteo tres veces, una por cada opcion del menu
-        /*for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 3; i++) {
             // Empieza con el tier fijo, si quien llamo al metodo indico uno
             let tier = tierFijo;
             // Si no hay tier fijo, lo sortea usando el nivel de aura
@@ -578,13 +581,23 @@ export default class mapScene extends Phaser.Scene{
             // Conserva solo las bestias del tier que acaba de salir.
             const candidatas = disponibles.filter(bestia => bestia.tier === tier);
             // Elige una posicion aleatoria dentro de las candidatas
-            const indice = Math.floor(Math.random() * candidatas.length);
+
+            let i = 0;
+            let indice = 0;
+            let enc = false;
+            while(i<10 && !enc){
+                indice = Math.floor(Math.random() * InventoryData.INVERSEtags.length);
+                console.log(indice)
+                let dispActual = InventoryData.tags[InventoryData.INVERSEtags[indice]][6];
+                enc = !dispActual;
+                i++;
+            }
             // Recoge una bestia de entre las candidatas.
-            const bestia = candidatas[indice];
+            const bestia = {nombre: InventoryData.INVERSEtags[indice], tier: InventoryData.tags[InventoryData.INVERSEtags[indice]][5]};
             // La retira de esta lista temporal para que no aparezca dos veces en la misma eleccion
-            disponibles.splice(disponibles.indexOf(bestia), 1);
+            //disponibles.splice(disponibles.indexOf(bestia), 1);
             opciones.push(bestia);
-        }*/
+        }
 
         // Devuelve las tres bestias que se mostraran
         return opciones;
@@ -624,7 +637,7 @@ export default class mapScene extends Phaser.Scene{
             // Usa las opciones que quedaron guardadas para el combate
             opciones = recompensa.opciones;
         }
-
+        
         this.abrirMenuRecompensa(titulo, opciones, bestia => {
             // Recupera la lista de bestias ganadas durante la partida, o crea una lista vacia
             const bestias = this.registry.get('bestiasRecompensadas') || [];
@@ -632,6 +645,8 @@ export default class mapScene extends Phaser.Scene{
             // Falta conectarlos con el inventario real de combate
             bestias.push(bestia);
             this.registry.set('bestiasRecompensadas', bestias);
+            console.log(bestias[0])
+            this.invent.addBeastInventory(bestias[0].nombre);
 
             // Esta rama gestiona la bestia extra por alcanzar el nivel 5
             if (esPremioNivel) {

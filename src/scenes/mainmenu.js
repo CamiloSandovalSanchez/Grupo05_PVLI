@@ -51,8 +51,8 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
     
         
 
-        this.inventoryAct.y += 50;
-        this.inventoryAct.x -= 150;
+        //this.inventoryAct.y += 50;
+        //this.inventoryAct.x -= 150;
 
         this.menuTweens();
     }

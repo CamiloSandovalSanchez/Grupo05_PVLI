@@ -57,7 +57,7 @@ export default class Inventory extends DropZone
     showcaseBeasts(xOrigin, yOrigin, scale = 1)
     {
         this.bg1Width = 800*0.1*6*1.25*scale;
-        this.bg1Height = 600*0.18*6*1.25*scale;
+        this.bg1Height = 600*0.18*10*1.25*scale;
         this.bgRect1 = this.scene.add.rectangle(
             (xOrigin-0.08)*800, 
             yOrigin*600, 

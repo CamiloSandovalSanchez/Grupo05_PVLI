@@ -48,17 +48,19 @@ export default class encounterScene extends Phaser.Scene {
         this.buttonMapa = new MenuButton("Volver al mapa", this, 0.25, 0.8, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.buttonMapa.setFuncionality('mapScene');
         //BOTON PARA IR AL COMBATE
-        this.buttonCombate = new MenuButton("COMBAT", this, 0.75, 0.8, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        this.buttonCombate = new MenuButton("SELECCION", this, 0.75, 0.8, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.buttonCombate.setFuncionality(null, 
             function(datosButton = datos)
             {
                 console.log(datosButton);
                 this.scene.scene.start(
-                    'genCombat', 
+                    'proto', 
                     datosButton,
                 );
             }
         );
+
+        this.events.emit('jsamvekim', )
     }
 
     update(t, dt)

@@ -73,6 +73,11 @@ export default class MenuButton extends Phaser.GameObjects.Container
         this.#buttonCallback = callback;
     }
 
+    setText(txt)
+    {
+        this.#buttonText.text = txt;
+    }
+
     update(dt){
 
         //Cambio de escala y color

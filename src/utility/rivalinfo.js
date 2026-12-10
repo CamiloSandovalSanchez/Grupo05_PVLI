@@ -11,7 +11,7 @@ export default class RivalInfo
         
         this.#tier = tier;
         this.sceneForBuild = scene;
-        this.beastList = [];
+        this.beastList = [null, null, null, null, null];
         this.names = [leader, bst1, bst2, bst3, bst4, bst5];
             
     }
@@ -45,9 +45,10 @@ export default class RivalInfo
     buildBeastForPos(n){
         this.EntityManager = new EntityManager(this.sceneForBuild);
         
-        this.beastList[n] = this.EntityManager.spawnBeast(
+        return this.beastList[n] = this.EntityManager.spawnBeast(
             new Element(Element.types[EntityManager.tags[this.names[n+1]][1]]), 
-            EntityManager.tags[this.names[n+1]]);
+            EntityManager.tags[this.names[n+1]]
+        );
 
         //console.log(this.leader);
     }

@@ -164,4 +164,16 @@ export default class TeamLeader
         }
         this.leaderAnimCooldowns[animIndex] += duration;
     }
+    getSpriteObj()
+    {
+        return this.#sprite;
+    }
+    
+    destroy()
+    {
+        this.#sprite.destroy();
+        this.#attackObject = null;
+        this.#healthBar = null;
+        this.#lifeObject = null;
+    }
 }

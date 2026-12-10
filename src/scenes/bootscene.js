@@ -1,3 +1,4 @@
+import InventoryData from "../selection/logicinventory/inventorydata.js";
 
 
 export default class bootScene extends Phaser.Scene{
@@ -57,6 +58,7 @@ export default class bootScene extends Phaser.Scene{
         this.load.image('janitor', './assets/janitor.png');
         this.load.image('fondo', './assets/fondo_jantherot.png');
         this.load.image('fondoPasillo', './assets/pasillo_jantherot.png');
+        this.load.image('fondoInvent', './assets/fondoinvent.png');
         this.load.image('pent', './assets/pentagon.png');
         this.load.image('healthbarBG', './assets/health_bar/health_background.png');
         this.load.image('healthbarFILL', './assets/health_bar/health_fill.png');
@@ -77,7 +79,13 @@ export default class bootScene extends Phaser.Scene{
 
     create()
     {
-        this.scene.start('proto');
+        this.invent = new InventoryData(this);
+        this.invent.addBeastInventory("SmokePuff", "bleh");
+        this.invent.addBeastInventory("LightningSpirit", "bleh");
+        this.invent.addBeastInventory("AquaBlob", "bleh");
+        this.invent.addBeastInventory("Golem", "bleh");
+        this.invent.addBeastInventory("LavaSlime", "bleh");
+        this.scene.start('mainmenu');
 
     }
 

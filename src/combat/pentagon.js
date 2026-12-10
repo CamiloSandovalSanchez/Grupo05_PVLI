@@ -63,6 +63,7 @@ export default class Pentagon extends EventTarget
     // Método para establecer a una bestia en el pentágono.
     setBeast(beast, index)
     {
+        console.log(beast, index)
         if (beast instanceof Beast)
         {
             this.#beasts[index] = beast;
@@ -116,6 +117,8 @@ export default class Pentagon extends EventTarget
 
         // Suscripción al evento de cambio de cooldown.
         this.addEventListener("rotateEnemy", (event) => {this.forceRotate(event)});
+
+        this.onlyShowcase = false;
 
     }
 
@@ -174,15 +177,18 @@ export default class Pentagon extends EventTarget
     // Actualiza el pentágono.
     update(dt)
     {
-        // Solo sí la batalla está activa se ejecutará el update del pentágono
-        if (GameManager.instance.getBattleOn()){
-            this.#tPassedSinceRotation += dt;
-
-            for(let i = 0; i < this.#beasts.length; ++i) if (this.#beasts[i] !== null) this.#beasts[i].update(dt);
-
-            // Actualización lógica y visual de los botones.
-            this.#clockwiseRotationButton.updateButton(this.#tPassedSinceRotation/1000, this.#rotationCooldown);
-            this.#counterClockwiseRotationButton.updateButton(this.#tPassedSinceRotation/1000, this.#rotationCooldown);
+        if (!this.onlyShowcase)
+        {
+            // Solo sí la batalla está activa se ejecutará el update del pentágono
+            if (GameManager.instance.getBattleOn()){
+                this.#tPassedSinceRotation += dt;
+            
+                for(let i = 0; i < this.#beasts.length; ++i) if (this.#beasts[i] !== null) this.#beasts[i].update(dt);
+            
+                // Actualización lógica y visual de los botones.
+                this.#clockwiseRotationButton.updateButton(this.#tPassedSinceRotation/1000, this.#rotationCooldown);
+                this.#counterClockwiseRotationButton.updateButton(this.#tPassedSinceRotation/1000, this.#rotationCooldown);
+            }
         }
     }
 
@@ -264,5 +270,28 @@ export default class Pentagon extends EventTarget
         if (empty) {
             GameManager.instance.endBattle(this.isPlayerPentagon());
         };
+    }
+
+    changePentMode(onlyShowcase = true)
+    {
+        this.onlyShowcase = onlyShowcase;
+        this.#clockwiseRotationButton.setVisible(!onlyShowcase);
+        this.#counterClockwiseRotationButton.setVisible(!onlyShowcase);
+        //this.#leader.setDepth(-10);
+    }
+    
+    destroy()
+    {   
+        for (let i = 0; i < 5; ++i)
+        {
+            if (this.#beasts[i] != null)
+                {
+                    this.#beasts[i].destroy();
+                }
+        }
+        this.#leader.destroy();
+        this.#clockwiseRotationButton.destroy();
+        this.#counterClockwiseRotationButton.destroy();
+        this.#sprite.destroy();
     }
 }
