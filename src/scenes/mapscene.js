@@ -1,8 +1,10 @@
 import RivalInfo from "../utility/rivalinfo.js";
 import PosibleRivals from "../utility/posiblerivals.js";
+import InventoryData from "../selection/logicinventory/inventorydata.js";
+import DropZone from "../selection/dropzones/dropzone.js";
 
- // Esta clase contiene la pantalla del mapa y sus menus de recompensas
- export default class mapScene extends Phaser.Scene{
+// Esta clase contiene la pantalla del mapa y sus menus de recompensas
+export default class mapScene extends Phaser.Scene{
         
     //#ListaRivales
 
@@ -16,6 +18,9 @@ import PosibleRivals from "../utility/posiblerivals.js";
         //Nos aseguramos de que solo se cree una vez esta información de rivales,
         //sería muy poco eficiente generarla cada vez que se crea a la escena
         this.ListaRivales = new PosibleRivals(this);
+        
+        //Tener accesible la informacion del inventario
+        this.invent = new InventoryData(this);
 
     }
 
@@ -170,42 +175,34 @@ import PosibleRivals from "../utility/posiblerivals.js";
                 // Prepara los datos del encuentro. Los combates abriran esta escena provisional
                 const encuentro = { escena: 'encuentroProvisional' };
             
-                // startsWith comprueba si el ID empieza por el texto indicado
                 if (id.startsWith('herr')) {
                     encuentro.tipo = 'Herramienta';
-                // Los IDs que empiezan por mej abren la estacion de mejora
                 } else if (id.startsWith('mej')) {
                     encuentro.tipo = 'Mejora';
                     encuentro.nombre = 'Mejora';
-                // El jefe final tiene su encuentro fijo
                 } else if (id === 'jefe') {
                     encuentro.tipo = 'Jefe';
                     encuentro.nombre = 'Jefe final';
+                    encuentro.tier = 3;
+                    encuentro.rivalInfo = this.ListaRivales.JefeFinal;
                 } else {
-                    // El resto de puntos de encuentro son batallas
                     encuentro.tipo = 'Combate';
                     encuentro.tier = 1;
                 
-                    // El prefijo del ID decide el tier de la batalla
                     if (id.startsWith('2bat')) encuentro.tier = 2;
                     if (id.startsWith('3bat')) encuentro.tier = 3;
                 
                     // Obtiene la lista de rivales del tier de esta casilla
-                    // QUEDA HACER LOS COMBATES DE VERDAD
                     const rivalesNTier = this.ListaRivales.getNTierArray(encuentro.tier);
 
-                   
                     // Sortea una posicion de la lista (Mejorable)
                     let disponible = false;
                     let subIndex = 0;
-                    //while(!disponible){
-                        let indice = Math.floor(Math.random() * (rivalesNTier.length - 1));
-                        disponible = rivalesNTier[indice][1];
-                    //    rivalesNTier[indice][1] = false;
-                        subIndex = indice;
-                        //console.log("dentro");
-                        //console.log("indice:" + indice);
-                    //}
+                    
+                    let indice = Math.floor(Math.random() * (rivalesNTier.length - 1));
+                    disponible = rivalesNTier[indice][1];
+                    subIndex = indice; 
+
 
                     // Guarda el enemigo de esa posicion
                     encuentro.nombre = this.ListaRivales.getLeaderName(encuentro.tier, subIndex);
@@ -226,6 +223,12 @@ import PosibleRivals from "../utility/posiblerivals.js";
         for (const casilla of casillas) {
             // Une cada casilla con los datos de su encuentro guardado.
             casilla.encuentro = encuentrosDelMapa[casilla.id];
+
+            // Completa también el jefe de los mapas que ya estaban en curso.
+            if (casilla.id === 'jefe' && !casilla.encuentro.rivalInfo) {
+                casilla.encuentro.tier = 3;
+                casilla.encuentro.rivalInfo = this.ListaRivales.JefeFinal;
+            }
 
             // Actualiza las estaciones guardadas con el antiguo tipo Vida.
             if (casilla.id.startsWith('mej')) {
@@ -330,6 +333,7 @@ import PosibleRivals from "../utility/posiblerivals.js";
         this.actualizarInterfazAura();
         // Si acabamos de volver de una batalla, concede su XP y prepara la eleccion de bestia.
         this.procesarRegresoCombate(datos);
+        
     }
 
     // Actualiza los datos que ve el jugador en el panel del mapa
@@ -474,24 +478,18 @@ import PosibleRivals from "../utility/posiblerivals.js";
         // Crea un boton por cada opcion
         for (let i = 0; i < opciones.length; i++) {
             const opcion = opciones[i];
-            // Reparte los botones a 220 pixeles de distancia y centra el conjunto en pantalla.
             const x = ancho / 2 + (i - (opciones.length - 1) / 2) * 220;
             const y = alto / 2 + 20;
-
-            // Rectángulo pulsable de esta opción
+ 
             const boton = this.add.rectangle(x, y, 200, 100, 0x880099).setScrollFactor(0).setDepth(102);
-            // Permite pulsarlo y cambia el cursor a una mano.
             boton.setInteractive({ useHandCursor: true });
-
-            // Empieza mostrando el nombre de la opcion.
+//bleh
             let etiqueta = opcion.nombre;
             // Anade el tier solo si existe. El boton de mejora no tiene tier
             if (opcion.tier !== undefined) {
-                // El texto \n hace un salto de linea antes de escribir el tier
                 etiqueta += '\nTier ' + opcion.tier;
             }
 
-            // Dibuja el nombre encima del rectangulo
             const texto = this.add.text(x, y, etiqueta, {
                 fontFamily: 'Arial',
                 fontSize: '20px',
@@ -500,20 +498,14 @@ import PosibleRivals from "../utility/posiblerivals.js";
                 align: 'center'
             }).setOrigin(0.5).setScrollFactor(0).setDepth(103);
 
-            // Incluye el boton y su texto en el grupo del menu
             this.menuRecompensa.addMultiple([boton, texto]);
 
-            // Esta funcion se ejecuta al pulsar el boton. Cada boton recuerda su casilla u opcion
             boton.on('pointerdown', () => {
-                // Si el menu ya se ha cerrado, ignora el clic
                 if (this.menuRecompensa === null) return;
 
-                // Borra el grupo y todos sus elementos visuales
                 this.menuRecompensa.destroy(true);
-                // Libera el bloqueo del mapa porque el menu ya esta cerrado
                 this.menuRecompensa = null;
 
-                // Si quien abrio el menu paso una funcion, ejecutala con la opcion elegida
                 if (alElegir) {
                     alElegir(opcion);
                 }
@@ -531,7 +523,6 @@ import PosibleRivals from "../utility/posiblerivals.js";
         const encuentro = this.casillaActual.encuentro;
 
         // Solo concede XP y almas si volvemos de este combate y aun no tiene recompensa
-        // && significa que deben cumplirse todas las condiciones
         if (resultado && resultado.casillaId === this.casillaActual.id &&
             encuentro && encuentro.tipo === 'Combate' &&
             !recompensas[this.casillaActual.id]) {
@@ -543,17 +534,16 @@ import PosibleRivals from "../utility/posiblerivals.js";
 
             // Comprueba que existe una cantidad de XP para ese tier
             if (experiencia !== undefined) {
-                // Suma primero la XP para sortear con el nivel nuevo
                 this.ganarExperiencia(experiencia);
-                // Cada batalla entrega tantas almas como su tier: 1, 2 o 3
+
                 const aura = this.registry.get('aura');
                 aura.almas += encuentro.tier;
                 this.registry.set('aura', aura);
-                // Actualiza las almas en pantalla, también si ya estamos en nivel 5
+                
                 this.actualizarInterfazAura();
-                // Guarda las opciones elegidas para no repetir la XP ni las almas de esta casilla
+                
                 recompensas[this.casillaActual.id] = {
-                    // El sorteo usa el nivel que tienes despues de sumar la experiencia
+                    
                     opciones: this.sortearBestias(),
                     // Todavia queda pendiente que el jugador elija una bestia
                     recogida: false
@@ -573,15 +563,18 @@ import PosibleRivals from "../utility/posiblerivals.js";
         // Catalogo provisional hasta que las bestias reales tengan tiers
         // Hay tres bestias provisionales de cada tier, suficientes aunque los tres sorteos den el mismo tier
         const disponibles = [
-            { id: 'bestiaT1A', nombre: 'Bestia T1 A', tier: 1 },
-            { id: 'bestiaT1B', nombre: 'Bestia T1 B', tier: 1 },
-            { id: 'bestiaT1C', nombre: 'Bestia T1 C', tier: 1 },
-            { id: 'bestiaT2A', nombre: 'Bestia T2 A', tier: 2 },
+            { id: 'bestiaT11', nombre: 'AquaBlob', tier: 1 },
+            { id: 'bestiaT12', nombre: 'SmokePuff', tier: 1 },
+            { id: 'bestiaT13', nombre: 'LavaSlime', tier: 1 },
+            { id: 'bestiaT14', nombre: 'Golem', tier: 1 },
+            { id: 'bestiaT15', nombre: 'LightningSpirit', tier: 1 },
+            { id: 'bestiaT16', nombre: 'LavaSlime', tier: 1 },
+            { id: 'bestiaT2A', nombre: 'Atlas', tier: 2 },
             { id: 'bestiaT2B', nombre: 'Bestia T2 B', tier: 2 },
-            { id: 'bestiaT2C', nombre: 'Bestia T2 C', tier: 2 },
-            { id: 'bestiaT3A', nombre: 'Bestia T3 A', tier: 3 },
-            { id: 'bestiaT3B', nombre: 'Bestia T3 B', tier: 3 },
-            { id: 'bestiaT3C', nombre: 'Bestia T3 C', tier: 3 }
+            { id: 'bestiaT2C', nombre: 'BarcoPirata', tier: 2 },
+            { id: 'bestiaT3A', nombre: 'Seth', tier: 3 },
+            { id: 'bestiaT3B', nombre: 'BloodBath', tier: 3 },
+            { id: 'bestiaT3C', nombre: 'Apolo', tier: 3 }
         ];
         // Empieza una lista vacia donde guardaremos las tres opciones que se mostraran
         const opciones = [];
@@ -598,11 +591,21 @@ import PosibleRivals from "../utility/posiblerivals.js";
             // Conserva solo las bestias del tier que acaba de salir.
             const candidatas = disponibles.filter(bestia => bestia.tier === tier);
             // Elige una posicion aleatoria dentro de las candidatas
-            const indice = Math.floor(Math.random() * candidatas.length);
+
+            let i = 0;
+            let indice = 0;
+            let enc = false;
+            while(i<10 && !enc){
+                indice = Math.floor(Math.random() * InventoryData.INVERSEtags.length);
+                console.log(indice)
+                let dispActual = InventoryData.tags[InventoryData.INVERSEtags[indice]][6];
+                enc = !dispActual;
+                i++;
+            }
             // Recoge una bestia de entre las candidatas.
-            const bestia = candidatas[indice];
+            const bestia = {nombre: InventoryData.INVERSEtags[indice], tier: InventoryData.tags[InventoryData.INVERSEtags[indice]][5]};
             // La retira de esta lista temporal para que no aparezca dos veces en la misma eleccion
-            disponibles.splice(disponibles.indexOf(bestia), 1);
+            //disponibles.splice(disponibles.indexOf(bestia), 1);
             opciones.push(bestia);
         }
 
@@ -644,14 +647,16 @@ import PosibleRivals from "../utility/posiblerivals.js";
             // Usa las opciones que quedaron guardadas para el combate
             opciones = recompensa.opciones;
         }
-
+        
         this.abrirMenuRecompensa(titulo, opciones, bestia => {
             // Recupera la lista de bestias ganadas durante la partida, o crea una lista vacia
-            const bestias = this.registry.get('bestiasRecompensadas') || [];
+            this.bestias = this.registry.get('bestiasRecompensadas') || [];
             // Guarda los datos de la bestia elegida.
             // Falta conectarlos con el inventario real de combate
-            bestias.push(bestia);
-            this.registry.set('bestiasRecompensadas', bestias);
+            this.bestias = [bestia];
+            this.registry.set('bestiasRecompensadas', this.bestias);
+            console.log(this.bestias[0])
+            this.invent.addBeastInventory(this.bestias[0].nombre);
 
             // Esta rama gestiona la bestia extra por alcanzar el nivel 5
             if (esPremioNivel) {
@@ -659,7 +664,6 @@ import PosibleRivals from "../utility/posiblerivals.js";
                 aura.seleccionTier3Pendiente = false;
                 // Borra las opciones temporales del premio ya recogido
                 delete aura.opcionesTier3Pendientes;
-                // Guarda el estado del aura para que otras escenas puedan recuperarlo
                 this.registry.set('aura', aura);
             } else {
                 // Marca como recogida la recompensa normal de esta batalla
@@ -676,8 +680,7 @@ import PosibleRivals from "../utility/posiblerivals.js";
         // Lee el objeto compartido con el progreso actual del jugador
         const aura = this.registry.get('aura');
 
-        // En el nivel maximo termina sin seguir acumulando experiencia
-        if (aura.nivel >= 5) return;
+        if (aura.nivel >= 5) return;// En el nivel maximo termina sin seguir acumulando experiencia
 
         aura.experiencia += cantidad;
 
@@ -689,11 +692,9 @@ import PosibleRivals from "../utility/posiblerivals.js";
         while (aura.nivel < 5 && aura.experiencia >= experienciaNecesaria) {
             // Resta el coste de esta subida
             aura.experiencia -= experienciaNecesaria;
-            // Aumenta el nivel en uno
             aura.nivel += 1;
 
-            // Al llegar al nivel 3 entrega cinco almas, una sola vez al pasar por este nivel
-            // Esto podemos cambiarñp, por balanceo puede que 5 no sea una cantidad adecuada
+            // Esto podemos cambiarlo, por balanceo puede que 5 no sea una cantidad adecuada
             if (aura.nivel === 3) {
                 aura.almas += 5;
             }
@@ -713,7 +714,6 @@ import PosibleRivals from "../utility/posiblerivals.js";
         }
 
         this.registry.set('aura', aura);
-        // Actualiza el texto y la barra con los valores guardados
         this.actualizarInterfazAura();
 
         // Al llegar al nivel 5 deja pendiente la seleccion extra de Tier 3
@@ -727,29 +727,22 @@ import PosibleRivals from "../utility/posiblerivals.js";
         }
     }
 
-    // Phaser ejecuta este metodo en cada fotograma.
-    // t es el tiempo del juego y dt el tiempo desde el fotograma anterior. Aqui no necesitamos usarlos.
+    
     update(t, dt) {
-        // Si el janitor no esta viajando, no hay que comprobar ninguna llegada
+        
         if (this.destino === null) return;
 
-        // dx es lo que falta en horizontal hasta el destino
         const dx = this.destino.x - this.janitor.x;
-        // dy es lo que falta en vertical hasta el destino
         const dy = this.destino.y - this.janitor.y;
 
-        // Math.hypot calcula la distancia recta usando dx y dy
         // Aceptar 3 pixeles de margen evita exigir que coincidan exactamente entre dos fotogramas
         // No se si hacerlo por físicas fue lo correcto, puede que innecesario 
         if (Math.hypot(dx, dy) <= 3) {
-            // Frena el cuerpo fisico y coloca al janitor exactamente en las coordenadas del destino
+
             this.janitor.body.reset(this.destino.x, this.destino.y);
-            // La casilla a la que ibamos pasa a ser la casilla actual
             this.casillaActual = this.destino;
-            // El trayecto ha terminado y se pueden volver a aceptar caminos
             this.destino = null;
 
-            // Guarda la posición antes de abrir el encuentro o el menu
             this.registry.set('progresoMapa', this.casillaActual.id);
 
             // Consulta el encuentro de la casilla en la que esta el jugador
@@ -774,6 +767,7 @@ import PosibleRivals from "../utility/posiblerivals.js";
                 }
             }
         }
-        
+
+       this.backbutton.update(dt);
     }
 }

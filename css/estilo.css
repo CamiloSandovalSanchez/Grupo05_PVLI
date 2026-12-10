@@ -66,6 +66,18 @@ body{
 .center{
     text-align: center;
 }
+.equipo {
+    color: lightcyan;
+    font-size: 22px;
+    margin-bottom: 32px;
+}
+.clase a {
+    color: lightcyan;
+    text-underline-offset: 4px;
+}
+.clase a:hover {
+    color: #fb86ff;
+}
 .loguito {
     width: 25px;
     height: 25px;

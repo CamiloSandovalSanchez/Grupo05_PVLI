@@ -4,21 +4,24 @@ import Element from "../../utility/element.js"
 export default class DraggableBeastCard extends DraggableSprite
 {
     // Variables de la clase:
-    #element;
-    #beastID;
+    #tier;
+    #beastName;
+    #backName;
 
-    constructor(scene, x, y, texture, frame, element, beastID)
+    constructor(scene, x, y, scale, texture, beastName, backName, tier)
     {
-        super(scene, x, y, texture, frame);
+        super(scene, x, y, scale, texture, null);
 
-        if (Element.CheckForElement(element) instanceof Element) this.#element = element;
-        else throw new TypeError("Se ha llamado a la constructora de DraggableBeastCard con el parámetro \"element\" incorrecto.");
+        //if (Element.CheckForElement(element) instanceof Element) this.#element = element;
+        //else throw new TypeError("Se ha llamado a la constructora de DraggableBeastCard con el parámetro \"element\" incorrecto.");
 
-        this.#beastID = beastID;
+        this.#beastName = beastName;
+        this.#backName = backName;
+        this.#tier = tier;
     }
 
     readInfo()
     {
-        return {object: this, element: this.#element, beastID: this.#beastID}
+        return {object: this, beastName: this.#beastName, backName: this.#backName, tier: this.#tier}
     }
 }

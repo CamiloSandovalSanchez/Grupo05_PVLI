@@ -1,0 +1,24 @@
+import AttackHandler from "../attackhandler.js";
+
+// Clase con el ataque por defecto del juego.
+export default class Hada extends AttackHandler
+{
+    constructor(attack, attackCooldown)
+    {
+        super(attack, attackCooldown);
+    }
+    // Sobreescribe el ataque para crear el de por defecto: se atacan las posiciones (1 <-> 1, 2 <-> 2 y 3 <-> 3)
+    _attack()
+    {
+        for (let i = 0; i < 5; i++){
+                this._attackInfo.setAttackTarget(i+1);
+                this.doAttack(this._attackInfo);
+            }
+    }
+
+    // Solo puede atacar desde las posiciones 1, 2 y 3.
+    _canAttack()
+    {
+        return true;
+    }
+}

@@ -49,10 +49,36 @@ export default class HasHealth extends EventTarget
         return this.#maxLifePoints;
     }
 
+    getDefense()
+    {
+        return this.#defense;
+    }
+
+    setDefense(value)
+    {
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+            throw new TypeError("La defensa debe ser un número válido mayor o igual a 0");
+        }
+
+        this.#defense = value;
+    }
+
+    setInitialHealth(value)
+    {
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 1) {
+            throw new TypeError("La vida inicial debe ser un número válido mayor o igual a 1");
+        }
+
+        this.#maxLifePoints = value;
+        this.#currentLifePoints = value;
+    }
+
     // Método encargado de realizar el daño al objeto con vida según el tipo de ataque.
     // Asume que attack es un AttackInfo (delega la tarea al objeto que actua como intermediario; Beast o TeamLeader son ejemplos)
     hit(attack)
     {
+        if (this.isDead()) return;
+        
         // Cálculo de la modificación elemental del daño
         let dealtDamage = attack.getDamage();
         if ((attack.getElement().isStrongAgainst(this.#element))) dealtDamage = Math.round(dealtDamage * AttackInfo.ELEMENT_STRENGHT_MULTIPLIER);
@@ -62,7 +88,7 @@ export default class HasHealth extends EventTarget
         switch(attack.getAttackType())
         {
             case (AttackInfo.attackTypes.NORMAL):
-                this.#currentLifePoints -= dealtDamage - this.#defense;
+                this.#currentLifePoints -= Math.max(0, dealtDamage - this.#defense);
                 break;
             case (AttackInfo.attackTypes.PIERCING):
                 this.#currentLifePoints -= dealtDamage;
@@ -88,6 +114,12 @@ export default class HasHealth extends EventTarget
             else console.error("Se ha mandado al método heal() de un HasHealth una curación negativa. Se ignorará la curación");
         }
         else console.error("Se ha mandado al método heal() de un HasHealth un parámetro que no es un número. Se ignorará la curación.")
+    }
+
+    // Método de cambio de la stat de defensa de la bestia
+    changeDefense(value){
+        if (typeof value === "number" && Number.isFinite(value)) this.#defense = Math.max(0, this.#defense + value);
+        else throw new TypeError("El argumento introducido en el cambio de defensa no es compatible");
     }
 
     // Método de muerte del objeto con vida.

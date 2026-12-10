@@ -1,0 +1,27 @@
+import Beast from "../../combat/beast.js";
+
+// Clase con el ataque por defecto del juego.
+export default class OraculoDeLasMareas extends Beast
+{
+    #habilityActive = false;
+
+    constructor(lifeObject, attackObject, sprite, healthBar, buildupBar) {
+        super(lifeObject, attackObject, sprite, healthBar, buildupBar);
+    }
+
+    beginBattle(){
+        this.#habilityActive = true;
+    }
+
+    rotationEvent(){
+        if (this.#habilityActive)
+            this._rivalPentagon.forceRotate(true);
+    }
+
+    onDeath(event) {
+        this.#habilityActive = false;
+        super.onDeath(event);
+    }
+
+
+}

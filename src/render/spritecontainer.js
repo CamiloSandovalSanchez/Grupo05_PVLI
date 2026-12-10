@@ -17,14 +17,13 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
 
         // Crear el sprite
         this.#sprite = scene.add.sprite(0, 0, texture, frame);
-        this.#sprite.setDisplaySize(200*scale,200*scale);
+        this.constDispSize = [200*scale, 200*scale*this.#sprite.height/this.#sprite.width];
+        this.#sprite.setDisplaySize(this.constDispSize[0],this.constDispSize[1]);
 
         // Añadirlo a nuestro contenedor
         this.add(this.#sprite); 
-        //this.setVisible(false);
 
         this.textureForAnim = texture;
-        //console.log(this.#sprite.texture.key);
     }
 
     flipX(bool)
@@ -35,7 +34,6 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
     preUpdate(t, dt){
         if (this.textureForAnim == 'janitorSheet'){
             this.#sprite.play("janitor_idle", true);
-            //console.log(this.textureForAnim);
         }
     }
 
@@ -44,14 +42,12 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
     {
         this.#sprite.setTint(0xffff0000); // tinta el sprite de rojo
     }
-
     hurtAnimation(currentTime)
     {
         let calculated = currentTime-1000*Math.floor(currentTime/1000);
         if(calculated == 999) {
 
-            //console.log("soy hurt");
-            
+            this.#sprite.clearTint();
             let posObj = this.#sprite.x + 15*(this.#sprite.flipX ? 1 : -1);
 		    this.#currentAnim = this.scene.tweens.add({
 			    targets: this.#sprite,
@@ -70,8 +66,7 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
         let calculated = currentTime-1000*Math.floor(currentTime/1000);
         if(calculated == 999) {
             
-            //console.log("soy attack");
-
+            this.#sprite.clearTint();
             let posObj = this.#sprite.x + 25*(this.#sprite.flipX ? -1 : 1);
 		    this.#currentAnim = this.scene.tweens.add({
 			    targets: this.#sprite, 
@@ -89,12 +84,12 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
         let calculated = currentTime-1000*Math.floor(currentTime/1000);
         if(calculated == 999) {
 
-            //console.log("soy idle");
-
+            this.#sprite.clearTint();
 		    this.#currentAnim = this.scene.tweens.add({
 		    	targets: this.#sprite,
 		    	scale: '*=0.95',
 		    	y: 2,
+                x: 0,
 		    	duration: calculated*1,
 		    	ease: 'linear',
 		    	yoyo: true, 
@@ -103,9 +98,39 @@ export default class SpriteContainer extends Phaser.GameObjects.Container
             this.#currentAnim.play();
         }
     }
-    // Actualiza el texto.
+    flipCard(facingUp){
+        if (facingUp){
+            this.#sprite.setVisible(true);
+		    this.#currentAnim = this.scene.tweens.add({
+			    targets: this.#sprite,
+                delay: 400,
+				displayWidth: this.constDispSize[0],
+				duration: 400,
+				ease: 'Sine.easeInOut',
+				yoyo: false,
+				
+		    });
+        }
+        else{
+		    this.#currentAnim = this.scene.tweens.add({
+			    targets: this.#sprite,
+				displayWidth: 0,
+				visible: false,
+				duration: 400,
+				ease: 'Sine.easeInOut',
+				yoyo: false,
+				
+		    });
+        }
+
+    }
     shapeScale(x, y)
     {
         this.setDisplaySize(this.displayWidth*x, this.displayHeight*y);
+    }
+    
+    getSprite()
+    {
+        return this.#sprite;
     }
 }

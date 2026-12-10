@@ -1,7 +1,7 @@
 import HasHealth from "../health/hashealth.js";
 import AttackHandler from "../attack/attackhandler.js";
 import Pentagon from "./pentagon.js"
-import AttackInfo from "../attack/attackhandler.js";
+import AttackInfo from "../utility/attackinfo.js";
 import SpriteContainer from "../render/spritecontainer.js";
 import HealthBar from "../render/filldisplay/healthbar.js";
 import DeathInfo from "../utility/deathinfo.js";
@@ -163,5 +163,17 @@ export default class TeamLeader
             this.leaderAnimCooldowns[i] = 0;
         }
         this.leaderAnimCooldowns[animIndex] += duration;
+    }
+    getSpriteObj()
+    {
+        return this.#sprite;
+    }
+    
+    destroy()
+    {
+        this.#sprite.destroy();
+        this.#attackObject = null;
+        this.#healthBar = null;
+        this.#lifeObject = null;
     }
 }
