@@ -1,7 +1,7 @@
 import Beast from "../../combat/beast.js";
 
 // Clase con el ataque por defecto del juego.
-export default class EsponjaDeMar extends Beast
+export default class Djinn extends Beast
 {
     #habilityActive = false;
     #changeApplied = false;
@@ -19,7 +19,7 @@ export default class EsponjaDeMar extends Beast
     }
 
     update(dt){
-        super(dt);
+        super.update(dt);
         if(this._position === 1 && !this.#changeApplied){
             this.#changeApplied = true;
             this._attackObject.revertAttackStat();

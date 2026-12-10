@@ -23,6 +23,8 @@ import Taurox from '../attack/beastexclusives/taurox.js';
 import Sirena from '../attack/beastexclusives/sirena.js';
 import Leviathan from '../attack/beastexclusives/leviathan.js';
 import ApoloDiosDelSol from '../attack/beastexclusives/apolodiosdelsol.js';
+import Djinn from '../attack/beastexclusives/djinn.js';
+import HiddenAttack from '../attack/hiddenattackhandler.js';
 
 
 export default class EntityManager
@@ -403,11 +405,11 @@ static tags = Object.freeze({
     }
 
     #loadDjinn(){
-        return this.#createBeast(75, 0, 0, 6000, Element.types.AIR, "djinn");
+        return this.#createBeast(75, 0, 0, 6000, Element.types.AIR, "djinn", undefined, undefined, undefined, undefined, Djinn);
     }
 
     #loadPegaso(){
-        return this.#createBeast(50, 15, 0, 4500, Element.types.AIR, "pegaso");
+        return this.#createBeast(50, 15, 0, 4500, Element.types.AIR, "pegaso", undefined, HiddenAttack);
     }
 
     #loadHada(){
