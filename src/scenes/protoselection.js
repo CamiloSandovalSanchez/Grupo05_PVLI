@@ -104,18 +104,18 @@ export default class ProtoSelection extends Phaser.Scene{
                 this.beastPos[i].x += 56*Math.cos(angle);
                 this.beastPos[i].y += 56*Math.sin(angle);
             }
-        let pent2 = this.add.sprite((1 - this.selector.xObj)*800, this.selector.yObj*600, 'pent', 0);
-        pent2.setScale(0.3).setFlipX(true);
+        this.pent2 = this.add.sprite((1 - this.selector.xObj)*800, this.selector.yObj*600, 'pent', 0);
+        this.pent2.setScale(0.3).setFlipX(true);
         this.rivalBeastPos = [];
         for (var i = 0; i < 5; ++i)
             {
                 console.log(this.combatRival.getBeast(i))
                 let texture = this.combatRival.getBeast(i).getSprite();
 
-                let angle = Phaser.Math.DegToRad(-180 + 72*(i-1));
-                this.rivalBeastPos[i] = new SpriteContainer(this, 1 - this.selector.xObj, this.selector.yObj, 0.69, texture, null);
+                let angle = Phaser.Math.DegToRad(180 + 72*(i-1));
+                this.rivalBeastPos[i] = new SpriteContainer(this, this.pent2.x/800, this.selector.yObj, 0.69, texture, null);
                 this.rivalBeastPos[i].x += 90*Math.cos(angle);
-                this.rivalBeastPos[i].y += 90*Math.sin(angle);
+                this.rivalBeastPos[i].y -= 90*Math.sin(angle);
                 this.rivalBeastPos[i].getSprite().setFlipX(true);
             }
         //BOTON PARA IR AL COMBATE
@@ -148,12 +148,12 @@ export default class ProtoSelection extends Phaser.Scene{
         this.beastSprite[n].x += 90*Math.cos(angle);
         this.beastSprite[n].y += 90*Math.sin(angle);
     }
-    createBeastInfoPanel(HP, ATQ, DEF, COOLDOWN, EQUIPPABLE, TIER)
+    createBeastInfoPanel(NAME, HP, ATQ, DEF, COOLDOWN, EQUIPPABLE, TIER)
     {
         this.infoPanel = new MenuButton(
-            "BEAST STATS:\nTIER: "+TIER+"\nHP: "+HP+"\nATQ: "+ATQ+"\nDEF: "+DEF+"\nCOOLDOWN: "+COOLDOWN+"seg\nEQUIP: "+(EQUIPPABLE?"SI":"NO"), 
+            NAME + "\nBEAST STATS:\nTIER: "+TIER+"\nHP: "+HP+"\nATQ: "+ATQ+"\nDEF: "+DEF+"\nCOOLDOWN: "+COOLDOWN+"seg\nEQUIP: "+(EQUIPPABLE?"SI":"NO"), 
             this, 
-            0.9, 
+            0.885, 
             0.67, 
             0.16, 
             0xc9bc98,

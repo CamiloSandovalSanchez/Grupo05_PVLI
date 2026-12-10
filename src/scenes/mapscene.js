@@ -650,13 +650,13 @@ export default class mapScene extends Phaser.Scene{
         
         this.abrirMenuRecompensa(titulo, opciones, bestia => {
             // Recupera la lista de bestias ganadas durante la partida, o crea una lista vacia
-            const bestias = this.registry.get('bestiasRecompensadas') || [];
+            this.bestias = this.registry.get('bestiasRecompensadas') || [];
             // Guarda los datos de la bestia elegida.
             // Falta conectarlos con el inventario real de combate
-            bestias.push(bestia);
-            this.registry.set('bestiasRecompensadas', bestias);
-            console.log(bestias[0])
-            this.invent.addBeastInventory(bestias[0].nombre);
+            this.bestias = [bestia];
+            this.registry.set('bestiasRecompensadas', this.bestias);
+            console.log(this.bestias[0])
+            this.invent.addBeastInventory(this.bestias[0].nombre);
 
             // Esta rama gestiona la bestia extra por alcanzar el nivel 5
             if (esPremioNivel) {

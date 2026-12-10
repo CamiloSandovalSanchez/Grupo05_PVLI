@@ -57,6 +57,7 @@ export default class PentagonSelector extends DropZone
 
             this.scene.assingPlayerBeastPos(beast.getSprite(), this.#targetPosition - 1);
             this.scene.createBeastInfoPanel(
+                infoObject.beastName,
                 InventoryData.tags[infoObject.beastName][0],
                 InventoryData.tags[infoObject.beastName][1],
                 InventoryData.tags[infoObject.beastName][2],

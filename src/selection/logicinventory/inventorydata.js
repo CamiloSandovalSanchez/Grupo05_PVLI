@@ -110,7 +110,7 @@ export default class InventoryData
         {
             this.beastInventory[i].clear();
         }
-        this.playerPentagonInfo = new RivalInfo(scene, null, "Janitor", null, null, null, null, null)
+        this.playerPentagonInfo = new RivalInfo(this.scene, null, "Janitor", null, null, null, null, null)
         this.addBeastInventory("SmokePuff", "bleh");
         this.addBeastInventory("LightningSpirit", "bleh");
         this.addBeastInventory("AquaBlob", "bleh");
