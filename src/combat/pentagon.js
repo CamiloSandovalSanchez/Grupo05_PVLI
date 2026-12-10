@@ -5,6 +5,7 @@ import AttackInfo from "../utility/attackinfo.js"
 import SpriteContainer from "../render/spritecontainer.js"
 import RotateButton from "../render/filldisplay/rotatebutton.js"
 import GameManager from "../managers/gamemanager.js"
+import Element from "../utility/element.js"
 
 // Clase encargada de representar un pentágono del juego.
 // Se encarga de recibir y repartir todas las interacciones del juego.
@@ -23,7 +24,7 @@ export default class Pentagon extends EventTarget
     // (1, 2, 3 en el frente, de arriba a abajo, y 4, 5 en las traseras, de abajo a arriba)
     // En todo momento se usaran los indices indicados por este esquema; no se usará la convención de 0 a 4.
     #tPassedSinceRotation = 0; // variable float para almacenar cuanto tiempo ha pasado desde la última rotación. en ms
-    // #isRotating = false; // Variable que determina si el jugador está en medio de rotoar su pentágono o no
+    #isRotating = false; // Evita giros recursivos entre habilidades de Oráculos.
     #rotationCooldown; // variable float que indica el cooldown entre rotaciones. en s
     #leader = null; // referencia al objeto lider del pentágono
     #rivalPentagon = null; // referencia al pentágono rival. No incluido en la constructora; usar el método SetRivalPentagon().
@@ -113,10 +114,13 @@ export default class Pentagon extends EventTarget
         this.#sprite.add(this.#counterClockwiseRotationButton);
 
         this.#sprite.setDepth(0);
-        if (!this.isPlayerPentagon()) this.#sprite.flipX(true);
+        this.#sprite.setDepth(0);
 
-        // Suscripción al evento de cambio de cooldown.
-        this.addEventListener("rotateEnemy", (event) => {this.forceRotate(event)});
+        if (!this.isPlayerPentagon()) {
+            this.#sprite.flipX(true);
+            this.#clockwiseRotationButton.setVisible(false);
+            this.#counterClockwiseRotationButton.setVisible(false);
+        }
 
         this.onlyShowcase = false;
 
@@ -134,6 +138,11 @@ export default class Pentagon extends EventTarget
         return this.#sprite.y;
     }
 
+    getBeasts()
+    {
+        return this.#beasts.slice();
+    }
+
     // Método para intentar rotar el pentágono. Puede fallar, devolviendo un booleano que indica su éxito.
     tryToRotate(direction)
     {
@@ -146,23 +155,12 @@ export default class Pentagon extends EventTarget
         else return false;
     }
 
-    /*
-    // Activa el modo rotación del jugador
-    activateRotation(){
-        this.#isRotating = true;
-    }
-
-    // Desactiva el modo rotación del jugador
-    deactivateRotation(){
-        this.isRotating = false;
-        // Se resetea el tiempo aquí para no deshabilitar la habilidad de rotar del jugador en medio de su fase de rotación
-        this.#tPassedSinceRotation = 0; 
-    }
-        */
-
     // Método para rotar el pentágono a la fuerza. No falla.
     forceRotate(direction)
     {
+        if (this.#isRotating) return;
+        this.#isRotating = true;
+        try {
         if (direction) this.#beasts.unshift(this.#beasts.pop());  // si beasts = [A, B, C, D, E], lo cambia a [E, A, B, C, D]
         else this.#beasts.push(this.#beasts.shift());  // si beasts = [A, B, C, D, E], lo cambia a [B, C, D, E, A]
 
@@ -171,24 +169,55 @@ export default class Pentagon extends EventTarget
         this.#tPassedSinceRotation = 0;
         
         // Se lanza evento de rotación de pentágono.
-        this.#sprite.scene.events.emit('rotation');
+        this.dispatchEvent(new Event("RotationEvent"));
+        } finally {
+            this.#isRotating = false;
+        }
+    }
+
+    addBeastAttack(value, pos) {
+        if (pos < 1 || pos > 5) return;
+        const beast = this.#beasts[pos - 1];
+        if (beast !== null && !beast.isDead()) {
+            beast.addAttack(value);
+        }
+    }
+
+    addBeastDefense(value, pos) {
+        if (pos < 1 || pos > 5) return;
+        const beast = this.#beasts[pos - 1];
+        if (beast !== null && !beast.isDead()) {
+            beast.addDefense(value);
+        }
     }
 
     // Actualiza el pentágono.
     update(dt)
     {
-        if (!this.onlyShowcase)
-        {
-            // Solo sí la batalla está activa se ejecutará el update del pentágono
-            if (GameManager.instance.getBattleOn()){
-                this.#tPassedSinceRotation += dt;
-            
-                for(let i = 0; i < this.#beasts.length; ++i) if (this.#beasts[i] !== null) this.#beasts[i].update(dt);
-            
-                // Actualización lógica y visual de los botones.
-                this.#clockwiseRotationButton.updateButton(this.#tPassedSinceRotation/1000, this.#rotationCooldown);
-                this.#counterClockwiseRotationButton.updateButton(this.#tPassedSinceRotation/1000, this.#rotationCooldown);
+        if (!GameManager.instance.getBattleOn()) return;
+
+        this.#tPassedSinceRotation += dt;
+
+        for (let i = 0; i < this.#beasts.length; i++) {
+            if (this.#beasts[i] !== null) {
+                this.#beasts[i].update(dt);
             }
+        }
+
+        if (!GameManager.instance.getBattleOn()) return;
+
+        if (!this.isPlayerPentagon()) {
+            if (this.#tPassedSinceRotation >= this.#rotationCooldown * 1000) {
+                this.chooseRotation();
+            }
+        }
+
+        this.#clockwiseRotationButton.updateButton(this.#tPassedSinceRotation / 1000, this.#rotationCooldown);
+        this.#counterClockwiseRotationButton.updateButton(this.#tPassedSinceRotation / 1000, this.#rotationCooldown);
+
+        if (!this.isPlayerPentagon()) {
+            this.#clockwiseRotationButton.disableButton();
+            this.#counterClockwiseRotationButton.disableButton();
         }
     }
 
@@ -212,6 +241,35 @@ export default class Pentagon extends EventTarget
             }
         }
         else console.error("Se esta intentando atacar en un Pentagon con un objeto que no es un AttackInfo. Se ignorará el ataque");
+    }
+
+    chooseRotation()
+    {
+        const getScore = offset => {
+            let score = 0;
+
+            for (let position = 0; position < 3; position++) {
+                const index = (position - offset + 5) % 5;
+                const beast = this.#beasts[index];
+
+                if (beast === null || beast.isDead()) continue;
+
+                score += 5 + beast.getStats().attackPower;
+            }
+
+            return score;
+        };
+
+        const currentScore = getScore(0);
+        const clockwiseScore = getScore(1);
+        const counterClockwiseScore = getScore(-1);
+
+        if (clockwiseScore > currentScore && clockwiseScore >= counterClockwiseScore) {
+            this.tryToRotate(true);
+        }
+        else if (counterClockwiseScore > currentScore) {
+            this.tryToRotate(false);
+        }
     }
 
     // Método para curar a las bestias de este pentágono.
@@ -251,8 +309,9 @@ export default class Pentagon extends EventTarget
     }
 
     // Método que cambia el cooldown de rotación del pentágono
-    changeRotationCooldown(){
-
+    changeRotationCooldown(value){
+        // if(this.getIsPlayer() === isPlayer)
+        this.#rotationCooldown += value;
     }
 
 
@@ -272,14 +331,6 @@ export default class Pentagon extends EventTarget
         };
     }
 
-    changePentMode(onlyShowcase = true)
-    {
-        this.onlyShowcase = onlyShowcase;
-        this.#clockwiseRotationButton.setVisible(!onlyShowcase);
-        this.#counterClockwiseRotationButton.setVisible(!onlyShowcase);
-        //this.#leader.setDepth(-10);
-    }
-    
     destroy()
     {   
         for (let i = 0; i < 5; ++i)
@@ -293,5 +344,25 @@ export default class Pentagon extends EventTarget
         this.#clockwiseRotationButton.destroy();
         this.#counterClockwiseRotationButton.destroy();
         this.#sprite.destroy();
+    }
+    // MÉTODOS DE FUNCIONAMIENTO DE BESTIAS
+
+    getHighestHPBeast(){
+        let pos = null;
+        let highestHP = -Infinity;
+        for (let i = 0; i < 5; i++){
+            const beast = this.#beasts[i];
+            if (beast !== null && !beast.isDead() && beast.getBeastHP() > highestHP) {
+                pos = i + 1;
+                highestHP = beast.getBeastHP();
+            }
+        }
+        return pos;
+    }
+
+    reduceNonWaterAttackStat(value){
+        for (let i = 0; i < 5; i++){
+            if (this.#beasts[i] !== null && !this.#beasts[i].isDead() && (this.#beasts[i].getBeastattackElem().getType() !== Element.types.WATER)) this.#beasts[i].addAttack(value);
+        }
     }
 }

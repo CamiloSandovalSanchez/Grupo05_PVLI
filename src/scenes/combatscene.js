@@ -82,11 +82,14 @@ import RivalInfo from '../utility/rivalinfo.js';
         this.pentagon2 = new Pentagon(this.puff6, this.puff7, this.puff8, this.puff9, this.puff10, this.leader2,
             new SpriteContainer(this, 0.72, 0.65, 1, 'pent', 0),
             new RotateButton(this, -0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CCW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, false, {textLeftMargin: 40, textRightMargin: 40}),
-            new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40}),
+            new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40}), 10
         );
 
         this.pentagon1.setRivalPentagon(this.pentagon2);
         this.pentagon2.setRivalPentagon(this.pentagon1);
+
+        this.GameManager.startBattle();
+        this.events.once('shutdown', () => this.GameManager.freezeBattle());
 
         this.backButton = new menuButton("Back to menu", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         

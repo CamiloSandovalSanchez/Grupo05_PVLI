@@ -37,11 +37,6 @@ export default class HasHealth extends EventTarget
         {
             throw new TypeError("Se ha intentado crear un objeto HasHealth con el parámetro \"element\" sin ser un elemento");
         }
-
-        // Suscripción al evento de cambio de defensa.
-        this.addEventListener("changeDef", (event) => {this.changeDefense(event)});
-
-
     }
 
     getCurrentHealth()
@@ -52,6 +47,30 @@ export default class HasHealth extends EventTarget
     getMaxHealth()
     {
         return this.#maxLifePoints;
+    }
+
+    getDefense()
+    {
+        return this.#defense;
+    }
+
+    setDefense(value)
+    {
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+            throw new TypeError("La defensa debe ser un número válido mayor o igual a 0");
+        }
+
+        this.#defense = value;
+    }
+
+    setInitialHealth(value)
+    {
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 1) {
+            throw new TypeError("La vida inicial debe ser un número válido mayor o igual a 1");
+        }
+
+        this.#maxLifePoints = value;
+        this.#currentLifePoints = value;
     }
 
     // Método encargado de realizar el daño al objeto con vida según el tipo de ataque.
@@ -99,7 +118,7 @@ export default class HasHealth extends EventTarget
 
     // Método de cambio de la stat de defensa de la bestia
     changeDefense(value){
-        if (typeof value === "number" && (this.#defense + value) >= 0) this.#defense += value;
+        if (typeof value === "number" && Number.isFinite(value)) this.#defense = Math.max(0, this.#defense + value);
         else throw new TypeError("El argumento introducido en el cambio de defensa no es compatible");
     }
 

@@ -38,6 +38,30 @@ export default class AttackHandler extends EventTarget
         return this.#attackBuildup;
     }
 
+    getDamage()
+    {
+        return this._attackInfo.getDamage();
+    }
+
+    getAttackElement(){
+        return this._attackInfo.getElement();
+    }
+
+    getAttackPower()
+    {
+        if (this._attackInfo.getAttackType() === AttackInfo.attackTypes.UNABLE) {
+            return 0;
+        }
+
+        return this._attackInfo.getDamage() / (this.#attackCooldown / 1000);
+    }
+
+    setDamage(value)
+    {
+        const difference = value - this._attackInfo.getDamage();
+        this._attackInfo.addAttack(difference);
+    }
+
     // Método de cambio de la stat de buildup de esta bestia.
     changeBuildup(value){
         if (this._attackInfo.getStatBlock() === false){
@@ -74,6 +98,16 @@ export default class AttackHandler extends EventTarget
         this.#attackBuildup = 0;
     }
 
+    // Forma parte de la cadena para aumentar el ataque de una bestia desde el pentagon
+    addAttack(value){
+        this._attackInfo.addAttack(value);
+    }
+
+    // Método que permite cambiar el objetivo de ataque del attackInfo
+    setAttackTarget(target) {
+        this._attackInfo.setAttackTarget(target);
+    }
+
     // Método para lanzar el evento con el AttackInfo de la bestia.
     doAttack(attack)
     {
@@ -85,6 +119,11 @@ export default class AttackHandler extends EventTarget
     doHeal(heal){
         if (typeof heal === "number") this.dispatchEvent(new CustomEvent("heal", {detail: heal}));
         else console.error("Se ha llamado a doHeal con una posición inválida. Se ignorará la curación");
+    }
+
+    // Método a heredar para hacer ataques que ocurran con el evento de rotación de pentágono
+    attackOnRotationEvent(){
+
     }
 
     // Método para atacar (Crea el AttackInfo y se lo envia a doAttack).
@@ -104,4 +143,6 @@ export default class AttackHandler extends EventTarget
         console.error("_canAttack no implementado");
         return false;
     }
+
+
 }

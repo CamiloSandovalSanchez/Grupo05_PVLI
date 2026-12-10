@@ -1,51 +1,57 @@
-import Beast from "../combat/beast.js";
-import Pentagon from "../combat/pentagon.js";
-import EntityManager from "../managers/entitymanager.js";
-import Element from "./element.js";
+
 import RivalInfo from "./rivalinfo.js";
 
 export default class PosibleRivals
 {
     
 
-    constructor(scene){
-        //console.log("posibles rivales constructor");
-        
-        this.RivalsArray = [ 
-            //[rival, disponible]
-            this.Tier1Rivals = [RivalInfo, Boolean], 
-            this.Tier2Rivals = [RivalInfo, Boolean], 
-            this.Tier3Rivals = [RivalInfo, Boolean]
+constructor(scene){
+        // Jefe provisional: tier, líder y bestias en las posiciones 1, 2, 3, 4 y 5.
+        // Cambia estos nombres para preparar el equipo del último combate.
+        this.JefeFinal = new RivalInfo(scene, 3, "T3Enemy1", "Apolo", "Atlas", "Apolo", "Seth", "Arcangel");
+
+        this.Tier1Rivals = [
+            [new RivalInfo(scene, 1, "T1Enemy1", "LavaSlime", "LightningSpirit", "LavaSlime", "SmokePuff", "AquaBlob"), true],
+            [new RivalInfo(scene, 1, "T1Enemy2", "LavaSlime", "LavaSlime", "LavaSlime", "AquaBlob", "Golem"), true],
+            [new RivalInfo(scene, 1, "T1Enemy3", "LightningSpirit", "LightningSpirit", "LightningSpirit", "AquaBlob", "SmokePuff"), true],
+            [new RivalInfo(scene, 1, "T1Enemy4", "Golem", "LightningSpirit", "LavaSlime", "AquaBlob", "SmokePuff"), true],
+            [new RivalInfo(scene, 1, "T1Enemy5", "AquaBlob", "Sirena", "AquaBlob", "AquaBlob", "AquaBlob"), true],
+            [new RivalInfo(scene, 1, "T1Enemy6", "Golem", "AquaBlob", "SmokePuff", "AquaBlob", "SmokePuff"), true],
+            [new RivalInfo(scene, 1, "T1Enemy1", "AquaBlob", "AquaBlob", "AquaBlob", "AquaBlob", "AquaBlob"), true],
+            [new RivalInfo(scene, 1, "T1Enemy2", "SmokePuff", "SmokePuff", "SmokePuff", "AquaBlob", "AquaBlob"), true],
+            [new RivalInfo(scene, 1, "T1Enemy3", "Golem", "Golem", "SmokePuff", "AquaBlob", "SmokePuff"), true],
+            [new RivalInfo(scene, 1, "T1Enemy4", "SmokePuff", "AquaBlob", "SmokePuff", "AquaBlob", "SmokePuff"), true]
         ];
 
-        this.Tier1Rivals[0] = [new RivalInfo(scene, 1, "T1Enemy1", "Apolo", "BarcoPirata", "LavaSlime", "Atlas", "Sirena"), true];
-        this.Tier1Rivals[1] = [new RivalInfo(scene, 1, "T1Enemy1", "Cerbero", "Cerbero", "LavaSlime", "Medusa", "LavaSlime"), true];
-        this.Tier1Rivals[2] = [new RivalInfo(scene, 1, "T1Enemy2", "AquaBlob", "BarcoPirata", "Torbellino", "SmokePuff", "Sirena"), true];
-        this.Tier1Rivals[3] = [new RivalInfo(scene, 1, "T1Enemy3", "Apolo", "BarcoPirata", "LavaSlime", "Atlas", "Sirena"), true];
-        this.Tier1Rivals[4] = [new RivalInfo(scene, 1, "T1Enemy4", "Apolo", "BarcoPirata", "LavaSlime", "Atlas", "Sirena"), true];
-        this.Tier1Rivals[5] = [new RivalInfo(scene, 1, "T1Enemy5", "Apolo", "BarcoPirata", "LavaSlime", "Atlas", "Sirena"), true];
-        this.Tier1Rivals[6] = [new RivalInfo(scene, 1, "T1Enemy6", "Apolo", "BarcoPirata", "LavaSlime", "Atlas", "Sirena"), true];
+        this.Tier2Rivals = [
+            [new RivalInfo(scene, 2, "T2Enemy1", "Cerbero", "Ifrit", "Apolo", "LeonDeFuego", "Gaia"), true],
+            [new RivalInfo(scene, 2, "T2Enemy2", "OvejaDePiedra", "Tifon", "GargolaDePiedra", "Atlas", "Gaia"), true],
+            [new RivalInfo(scene, 2, "T2Enemy3", "Kraken", "Sirena", "HorrorAbisal", "BarcoPirata", "EsponjaDeMar"), true],
+            [new RivalInfo(scene, 2, "T2Enemy4", "Djinn", "Torbellino", "Pegaso", "Hada", "SmokePuff"), true],
+            [new RivalInfo(scene, 2, "T2Enemy1", "Baihu", "Cerbero", "Fenrir", "Atlas", "Ninfa"), true],
+            [new RivalInfo(scene, 2, "T2Enemy2", "ElHorno", "ArbolSabio", "Leshen", "Hada", "BestiaEnredadera"), true],
+            [new RivalInfo(scene, 2, "T2Enemy3", "Apolo", "Hecatonquiros", "AquaBlob", "MaestroDeLasBaratijas", "Gaia"), true],
+            [new RivalInfo(scene, 2, "T2Enemy4", "Taurox", "Medusa", "Chispas", "Gaia", "LightningSpirit"), true],
+            [new RivalInfo(scene, 2, "T2Enemy1", "Golem", "ElefanteElectrico", "Chispas", "RelojeroMaestro", "LightningSpirit"), true],
+            [new RivalInfo(scene, 2, "T2Enemy2", "Grifo", "Golem", "Grifo", "Querubin", "SmokePuff"), true]
+        ];
 
-        
-        this.Tier2Rivals[0] = [new RivalInfo(scene, 2, "T2Enemy1", "Atlas", "Atlas", "LightningSpirit", "Atlas", "Golem"), true];
-        this.Tier2Rivals[1] = [new RivalInfo(scene, 2, "T2Enemy2", "Atlas", "Atlas", "LightningSpirit", "Atlas", "Golem"), true];
-        this.Tier2Rivals[2] = [new RivalInfo(scene, 2, "T2Enemy3", "Atlas", "Atlas", "LightningSpirit", "Atlas", "Golem"), true];
-        this.Tier2Rivals[3] = [new RivalInfo(scene, 2, "T2Enemy4", "Atlas", "Atlas", "LightningSpirit", "Atlas", "Golem"), true];
-        this.Tier2Rivals[4] = [new RivalInfo(scene, 2, "T2Enemy3", "Atlas", "Atlas", "LightningSpirit", "Atlas", "Golem"), true];
-        this.Tier2Rivals[5] = [new RivalInfo(scene, 2, "T2Enemy2", "Atlas", "Atlas", "LightningSpirit", "Atlas", "Golem"), true];
-        this.Tier2Rivals[6] = [new RivalInfo(scene, 2, "T2Enemy1", "Atlas", "Atlas", "LightningSpirit", "Atlas", "Golem"), true];
-        
-        
-        this.Tier3Rivals[0] = [new RivalInfo(scene, 3, "T3Enemy1", "Apolo", "Apolo", "LavaSlime", "Apolo", "LavaSlime"), true];
-        this.Tier3Rivals[1] = [new RivalInfo(scene, 3, "T3Enemy2", "Apolo", "Apolo", "LavaSlime", "Apolo", "LavaSlime"), true];
-        this.Tier3Rivals[2] = [new RivalInfo(scene, 3, "T3Enemy3", "Apolo", "Apolo", "LavaSlime", "Apolo", "LavaSlime"), true];
-        this.Tier3Rivals[3] = [new RivalInfo(scene, 3, "T3Enemy4", "Apolo", "Apolo", "LavaSlime", "Apolo", "LavaSlime"), true];
-        this.Tier3Rivals[4] = [new RivalInfo(scene, 3, "T3Enemy5", "Apolo", "Apolo", "LavaSlime", "Apolo", "LavaSlime"), true];
-        this.Tier3Rivals[5] = [new RivalInfo(scene, 3, "T3Enemy4", "Apolo", "Apolo", "LavaSlime", "Apolo", "LavaSlime"), true];
-        this.Tier3Rivals[6] = [new RivalInfo(scene, 3, "T3Enemy3", "Apolo", "Apolo", "LavaSlime", "Apolo", "LavaSlime"), true];
+        this.Tier3Rivals = [
+            [new RivalInfo(scene, 3, "T3Enemy1", "Seth", "AceleradorDeParticulas", "ElefanteElectrico", "RelojeroMaestro", "Chispas"), true],
+           // [new RivalInfo(scene, 3, "T3Enemy2", "Aracne", "Wendigo", "Grifo", "Gaia", "Ninfa"), true],
+            [new RivalInfo(scene, 3, "T3Enemy2", "Aracne", "Seth", "Grifo", "Gaia", "Ninfa"), true],
+            [new RivalInfo(scene, 3, "T3Enemy3", "Torbellino", "Arcangel", "Pegaso", "Hada", "AveFenix"), true],
+            [new RivalInfo(scene, 3, "T3Enemy4", "Leshen", "Hades", "Hydra", "Bloodbath", "Ninfa"), true],
+            [new RivalInfo(scene, 3, "T3Enemy5", "Leviathan", "Kraken", "Sirena", "BarcoPirata", "OraculoDeLasMareas"), true]
+        ];
 
-            
+        this.RivalsArray = [
+            this.Tier1Rivals,
+            this.Tier2Rivals,
+            this.Tier3Rivals
+        ];
     }
+
     
     getNTierArray(nTier = 1){
         if(nTier <= 0) nTier = 1;

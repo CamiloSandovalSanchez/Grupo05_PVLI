@@ -183,6 +183,8 @@ export default class mapScene extends Phaser.Scene{
                 } else if (id === 'jefe') {
                     encuentro.tipo = 'Jefe';
                     encuentro.nombre = 'Jefe final';
+                    encuentro.tier = 3;
+                    encuentro.rivalInfo = this.ListaRivales.JefeFinal;
                 } else {
                     encuentro.tipo = 'Combate';
                     encuentro.tier = 1;
@@ -196,9 +198,11 @@ export default class mapScene extends Phaser.Scene{
                     // Sortea una posicion de la lista (Mejorable)
                     let disponible = false;
                     let subIndex = 0;
+                    
                     let indice = Math.floor(Math.random() * (rivalesNTier.length - 1));
                     disponible = rivalesNTier[indice][1];
                     subIndex = indice; 
+
 
                     // Guarda el enemigo de esa posicion
                     encuentro.nombre = this.ListaRivales.getLeaderName(encuentro.tier, subIndex);
@@ -219,6 +223,12 @@ export default class mapScene extends Phaser.Scene{
         for (const casilla of casillas) {
             // Une cada casilla con los datos de su encuentro guardado.
             casilla.encuentro = encuentrosDelMapa[casilla.id];
+
+            // Completa también el jefe de los mapas que ya estaban en curso.
+            if (casilla.id === 'jefe' && !casilla.encuentro.rivalInfo) {
+                casilla.encuentro.tier = 3;
+                casilla.encuentro.rivalInfo = this.ListaRivales.JefeFinal;
+            }
 
             // Actualiza las estaciones guardadas con el antiguo tipo Vida.
             if (casilla.id.startsWith('mej')) {

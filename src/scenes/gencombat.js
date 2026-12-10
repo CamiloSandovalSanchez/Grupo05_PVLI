@@ -54,7 +54,7 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
             this.combatRival.getLeader(),
             new SpriteContainer(this, 0.72, 0.65, 1, 'pent', 0), 
             new RotateButton(this, -0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CCW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, false, {textLeftMargin: 40, textRightMargin: 40}),
-            new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40})
+            new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40}), 10
         );
 
         this.InventoryData.getPlayerInfo().changeSceneForBuild(this);//Cambia la escena donde se crean los containers a esta;
@@ -68,12 +68,60 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
             this.InventoryData.getPlayerInfo().getBeast(4), 
             this.InventoryData.getPlayerInfo().getLeader(),
             new SpriteContainer(this, 0.28, 0.65, 1, 'pent', 0), 
+
             new RotateButton(this, -0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CCW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, false, {textLeftMargin: 40, textRightMargin: 40}),
             new RotateButton(this, 0.1, 0.25, 0.4, 'rotatebuttonBG', 0, 'rotatebuttonFILL', 0, 'rotatebuttonFG_CW', 0, 0, Pentagon.DEFAULT_ROTATIONCOOLDOWN, true, {textLeftMargin: 40, textRightMargin: 40})
         );
     
         this.pentagon1.setRivalPentagon(this.pentagon2);
         this.pentagon2.setRivalPentagon(this.pentagon1);
+        
+        const pentagons = [this.pentagon1, this.pentagon2];
+
+        for (const pentagon of pentagons) {
+            const beasts = pentagon.getBeasts();
+
+            const stats = beasts.map(beast => {
+                if (beast === null) return null;
+                return beast.getStats();
+            });
+
+            for (let i = 0; i < beasts.length; i++) {
+                if (beasts[i] === null) continue;
+
+                beasts[i].applyNeighborStats(
+                    stats[i],
+                    stats[(i + 4) % 5],
+                    stats[(i + 1) % 5]
+                );
+            }
+        }
+    
+        this.GameManager.startBattle();
+        this.events.once('shutdown', () => this.GameManager.freezeBattle());
+
+        // this.backButton = new MenuButton("Back to map", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        
+        // this.backButton.setFuncionality(
+        //     'mapScene',
+        //     function f2()
+        //     {
+        //         if (datos.encuentro.tipo === 'Combate') {
+        //             // Usa la casilla que envio el mapa. Si falta, recupera la ultima posicion guardada.
+        //             const casillaId = datos.casillaId || this.registry.get('progresoMapa');
+        //             // Vuelve al mapa y le envia el aviso de combate terminado.
+        //             this.scene.scene.start('mapScene', {
+        //                 // Este aviso permite que el mapa conceda XP y muestre la eleccion de bestias.
+        //                 // { casillaId } es una forma corta de guardar la variable con su mismo nombre.
+        //                 combateCompletado: { casillaId }
+        //             });
+        //         // En el caso del jefe vuelve al mapa sin enviar la recompensa normal de combate.
+        //         } else {
+        //             // Abre de nuevo el mapa.
+        //             this.scene.scene.start('mapScene');
+        //         }
+            
+        // });
         
     }
 

@@ -25,11 +25,13 @@ export default class AttackInfo
     #element; // referencia al objeto de tipo element que indica el tipo elemental del ataque.
 
     /* -- Atributos del ataque -- */
-    #damage; // float que indica la cantidad de daño que conlleva el ataque. Será >= 0. Podrá ser INF si se usa DEATH_TOUCH.
+    #damage; // Suma del ataque y sus modificadores; getDamage limita el daño efectivo a 0.
     #attackOrigin; // entero que indica la posición de la bestía atacante en su pentágono. Será >= 1 y <=5.
     #attackTarget; // entero que indica a atacar. Será >= 1 y <=5.
     #attackEnemy; // booleano que determina si se debe atacar al pentágono oponente o al tuyo propio
     #statBlock; // Booleano que determina si la bestia puede recibir cambios de estadísticas o no
+
+    #ogAttack; // float que servirá para guardar el ataque original de la bestia, teniendo una manera de revertirlo en caso de que la stat cambie
 
     // Constructora de la clase.
     constructor(damage, type, element, canHurtLeader = true, addBuildupSlow = -1, attackEnemy = true, statBlock = false)
@@ -39,7 +41,7 @@ export default class AttackInfo
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"type\" sin ser un AttackInfo.attackTypes.");
 
         if (type === AttackInfo.attackTypes.DEATH_TOUCH) this.#damage = Infinity; // se forzará el daño infinito si el ataque es DeathTouch.
-        else if (typeof damage === "number" && damage >= 0) this.#damage = damage;
+        else if (typeof damage === "number" && damage >= 0) {this.#damage = damage; this.#ogAttack = damage;}
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"damage\" incorrecto.");
 
         try 
@@ -72,7 +74,7 @@ export default class AttackInfo
     // Devuelve del daño del ataque
     getDamage()
     {
-        return this.#damage;
+        return Math.max(0, this.#damage);
     }
 
     // Devuelve el tipo del ataque.
@@ -127,7 +129,7 @@ export default class AttackInfo
     // Método para cambiar la estadística de ataque de esta bestia
     addAttack(value){
         if (this.#statBlock === false){
-            if (typeof value === "number" && (this.#damage + value) >= 0) this.#damage += value;
+            if (typeof value === "number" && Number.isFinite(value)) this.#damage += value;
             else throw new TypeError("El argumento introducido en el cambio de ataque no es compatible");
         }
     }
@@ -162,6 +164,10 @@ export default class AttackInfo
     setcanStatBlock(bool){
         if(typeof bool === "boolean") this.#statBlock = bool;
         else throw new TypeError("Se ha intentado construir un AttackInfo con el parámetro de entrada \"bool (de statBlock)\" incorrecto.");
+    }
+
+    revertAttackStat(){
+        this.#damage = this.#ogAttack;
     }
 
 }
