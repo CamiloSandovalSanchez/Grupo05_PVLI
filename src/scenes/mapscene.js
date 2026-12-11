@@ -41,7 +41,7 @@ export default class mapScene extends Phaser.Scene{
 
         // Si todavia no hay datos de aura, creamos los valores de una partida nueva
         if (!aura) {
-            this.invent.resetMejoras();
+            InventoryData.instance.resetMejoras();
             aura = {
                 // Empieza en nivel 1
                 nivel: 1,
