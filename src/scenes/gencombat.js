@@ -55,6 +55,7 @@ import DebugControl from '../managers/debugcontrol.js';
 
         this.InventoryData.getPlayerInfo().changeSceneForBuild(this);//Cambia la escena donde se crean los containers a esta;
         this.InventoryData.getPlayerInfo().buildRivalConfig();//Crea los containers
+        this.InventoryData.aplicarMejorasEquipo();
     
         this.pentagon1 = new Pentagon(
             this.InventoryData.getPlayerInfo().getBeast(0), 
@@ -126,7 +127,7 @@ import DebugControl from '../managers/debugcontrol.js';
         this.pentagon1.update(dt);
         this.pentagon2.update(dt);
         this.backButton.update(dt);
-        this.backButton.setVisible(this.DebugControl.debug())
+        this.backButton.setVisible(true)
     }
 
     setSceneRival(rivalinfo){

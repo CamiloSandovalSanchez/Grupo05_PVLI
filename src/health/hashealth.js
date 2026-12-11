@@ -13,6 +13,8 @@ export default class HasHealth extends EventTarget
     #defense; // defensa del objeto
     #element; // tipo elemental del objeto
 
+    #ogDefense;
+
     // Constructora de la clase
     constructor(healthPoints, defense, element)
     {
@@ -26,7 +28,7 @@ export default class HasHealth extends EventTarget
         }
         else throw new TypeError("Se ha intentado crear un objeto HasHealth con el parámetro \"healthPoints\" sin ser un número válido");
 
-        if (typeof defense === 'number' && defense >= 0) this.#defense = defense;
+        if (typeof defense === 'number' && defense >= 0) {this.#defense = defense; this.#ogDefense = defense;}
         else throw new TypeError("Se ha intentado crear un objeto HasHealth con el parámetro \"defense\" sin ser un número válido");
 
         try
@@ -131,6 +133,10 @@ export default class HasHealth extends EventTarget
 
         // Lanza el evento "death" con el deathInfo incompleto.
         this.dispatchEvent(new CustomEvent("death", {detail: deathInfo}))
+    }
+
+    revertDefense(){
+        this.#defense = this.#ogDefense;
     }
 
     // Método que devuelve un booleano indicando si el objeto ha muerto

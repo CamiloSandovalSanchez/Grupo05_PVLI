@@ -43,6 +43,7 @@ constructor(scene){
             [new RivalInfo(scene, 3, "Rata1", "Torbellino", "Arcangel", "Pegaso", "Hada", "AveFenix"), true],
             [new RivalInfo(scene, 3, "Rata2", "Leshen", "Hades", "Hydra", "Bloodbath", "Ninfa"), true],
             [new RivalInfo(scene, 3, "Rata1", "Leviathan", "Kraken", "Sirena", "BarcoPirata", "OraculoDeLasMareas"), true]
+
         ];
 
         this.RivalsArray = [

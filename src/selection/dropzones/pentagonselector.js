@@ -54,13 +54,16 @@ export default class PentagonSelector extends DropZone
 
             var invent = new InventoryData(this.sceneBst);
             var beast = invent.setBeastPlayer(infoObject.beastName, this.#targetPosition - 1);
+            beast.getSpriteObj().parentContainer.setVisible(false);
+            const stats = beast.getStats();
+            const mejora = invent.getMejoraBestia(infoObject.beastName);
 
             this.scene.assingPlayerBeastPos(beast.getSprite(), this.#targetPosition - 1);
             this.scene.createBeastInfoPanel(
                 infoObject.beastName,
-                InventoryData.tags[infoObject.beastName][0],
-                InventoryData.tags[infoObject.beastName][1],
-                InventoryData.tags[infoObject.beastName][2],
+                stats.health + mejora.vida,
+                stats.attack + mejora.ataque,
+                stats.defense + mejora.defensa,
                 InventoryData.tags[infoObject.beastName][3],
                 InventoryData.tags[infoObject.beastName][4],
                 InventoryData.tags[infoObject.beastName][5]

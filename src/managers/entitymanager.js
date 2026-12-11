@@ -23,6 +23,8 @@ import Taurox from '../attack/beastexclusives/taurox.js';
 import Sirena from '../attack/beastexclusives/sirena.js';
 import Leviathan from '../attack/beastexclusives/leviathan.js';
 import ApoloDiosDelSol from '../attack/beastexclusives/apolodiosdelsol.js';
+import Djinn from '../attack/beastexclusives/djinn.js';
+import HiddenAttack from '../attack/hiddenattackhandler.js';
 
 
 export default class EntityManager
@@ -45,55 +47,56 @@ static tags = Object.freeze({
     LavaSlime: [9, "FIRE"],
     Cerbero: [10, "FIRE"],
     ElHorno: [11, "FIRE"],
-    AveFenix: [12, "FIRE"],
-    LeonDeFuego: [13, "FIRE"],
-    Taurox: [14, "FIRE"],
-    Ifrit: [15, "FIRE"],
-    Apolo: [16, "FIRE"],
+    LeonDeFuego: [12, "FIRE"],
+    Taurox: [13, "FIRE"],
+    Ifrit: [14, "FIRE"],
+    Apolo: [15, "FIRE"],
+    AveFenix: [54, "FIRE"],
 
-    SmokePuff: [17, "AIR"],
-    Grifo: [18, "AIR"],
-    Djinn: [19, "AIR"],
-    Pegaso: [20, "AIR"],
-    Hada: [21, "AIR"],
-    Arcangel: [22, "AIR"],
-    Querubin: [23, "AIR"],
-    Torbellino: [24, "AIR"],
+    SmokePuff: [16, "AIR"],
+    Grifo: [17, "AIR"],
+    Djinn: [18, "AIR"],
+    Pegaso: [19, "AIR"],
+    Hada: [20, "AIR"],
+    Arcangel: [21, "AIR"],
+    Querubin: [22, "AIR"],
+    Torbellino: [23, "AIR"],
 
-    Golem: [25, "EARTH"],
-    OvejaDePiedra: [26, "EARTH"],
-    Hydra: [27, "EARTH"],
-    Medusa: [28, "EARTH"],
-    GargolaDePiedra: [29, "EARTH"],
-    Hecatonquiros: [30, "EARTH"],
-    Atlas: [31, "EARTH"],
-    Tifon: [32, "EARTH"],
+    Golem: [24, "EARTH"],
+    OvejaDePiedra: [25, "EARTH"],
+    Hydra: [26, "EARTH"],
+    Medusa: [27, "EARTH"],
+    GargolaDePiedra: [28, "EARTH"],
+    Hecatonquiros: [29, "EARTH"],
+    Atlas: [30, "EARTH"],
+    Tifon: [31, "EARTH"],
 
-    LightningSpirit: [33, "ELECTRIC"],
-    Chispas: [34, "ELECTRIC"],
-    AceleradorDeParticulas: [35, "ELECTRIC"],
-    ElefanteElectrico: [36, "ELECTRIC"],
-    Seth: [37, "ELECTRIC"],
-    MaestroDeLasBaratijas: [38, "ELECTRIC"],
-    RelojeroMaestro: [39, "ELECTRIC"],
-    Fenrir: [40, "ELECTRIC"],
+    LightningSpirit: [32, "ELECTRIC"],
+    Chispas: [33, "ELECTRIC"],
+    AceleradorDeParticulas: [34, "ELECTRIC"],
+    ElefanteElectrico: [35, "ELECTRIC"],
+    Seth: [36, "ELECTRIC"],
+    MaestroDeLasBaratijas: [37, "ELECTRIC"],
+    RelojeroMaestro: [38, "ELECTRIC"],
+    Fenrir: [39, "ELECTRIC"],
 
-    BestiaEnredadera: [41, "LIFE"],
-    ArbolSabio: [42, "LIFE"],
-    Gaia: [43, "LIFE"],
-    Leshen: [44, "LIFE"],
-    Ninfa: [45, "LIFE"],
+    BestiaEnredadera: [40, "LIFE"],
+    ArbolSabio: [41, "LIFE"],
+    Gaia: [42, "LIFE"],
+    Leshen: [43, "LIFE"],
+    Ninfa: [44, "LIFE"],
 
-    Aracne: [46, "DEATH"],
-    Hades: [47, "DEATH"],
-    Baihu: [48, "DEATH"],
-    Wendigo: [49, "DEATH"],
-    Bloodbath: [50, "DEATH"],
+    Aracne: [45, "DEATH"],
+    Hades: [46, "DEATH"],
+    Baihu: [47, "DEATH"],
+    Wendigo: [55, "DEATH"],
+    Bloodbath: [48, "DEATH"],
 
-    Janitor: 51,
+    Janitor: 49,
 
     Rata1: 52,
     Rata2: 53
+
 });
     
     // Las exceciones ya son controladas a la hora de tratar de crear una bestia asi que no son necesarias en este manager
@@ -170,8 +173,7 @@ static tags = Object.freeze({
     {
         case EntityManager.tags.LavaSlime[0]: return this.#loadLavaSlime();
         case EntityManager.tags.Cerbero[0]: return this.#loadCerbero();
-        case EntityManager.tags.ElHorno[0]: return this.#loadElHorno();
-        case EntityManager.tags.AveFenix[0]: return this.#loadAveFenix();
+        case EntityManager.tags.ElHorno[0]: return this.#loadElHorno();;
         case EntityManager.tags.LeonDeFuego[0]: return this.#loadLeonDeFuego();
         case EntityManager.tags.Taurox[0]: return this.#loadTaurox();
         case EntityManager.tags.Ifrit[0]: return this.#loadIfrit();
@@ -248,7 +250,6 @@ static tags = Object.freeze({
         case EntityManager.tags.Aracne[0]: return this.#loadAracne();
         case EntityManager.tags.Hades[0]: return this.#loadHades();
         case EntityManager.tags.Baihu[0]: return this.#loadBaihu();
-        case EntityManager.tags.Wendigo[0]: return this.#loadWendigo();
         case EntityManager.tags.Bloodbath[0]: return this.#loadBloodbath();
         default: throw new Error("No se ha encontrado la bestia de muerte.");
     }
@@ -360,10 +361,6 @@ static tags = Object.freeze({
         return this.#createBeast(100, 5, 10, 20000, Element.types.FIRE, "elhorno", undefined, ElHorno);
     }
 
-    #loadAveFenix(){
-        return this.#createBeast(40, 10, 0, 5000, Element.types.FIRE, "avefenix");
-    }
-
     #loadLeonDeFuego(){
         return this.#createBeast(110, 20, 0, 7500, Element.types.FIRE, "leondefuego", undefined, undefined, undefined, undefined, LeonDeFuego);
     }
@@ -385,15 +382,15 @@ static tags = Object.freeze({
     }
 
     #loadGrifo(){
-        return this.#createBeast(90, 10, 0, 10000, Element.types.AIR, "grifo");
+        return this.#createBeast(90, 10, 0, 10000, Element.types.AIR, "grifo", undefined, AttackInfo.attackTypes.DIRECT);
     }
 
     #loadDjinn(){
-        return this.#createBeast(75, 0, 0, 6000, Element.types.AIR, "djinn");
+        return this.#createBeast(75, 0, 0, 6000, Element.types.AIR, "djinn", undefined, undefined, undefined, undefined, Djinn);
     }
 
     #loadPegaso(){
-        return this.#createBeast(50, 15, 0, 4500, Element.types.AIR, "pegaso");
+        return this.#createBeast(50, 15, 0, 4500, Element.types.AIR, "pegaso", undefined, HiddenAttack);
     }
 
     #loadHada(){
@@ -508,10 +505,6 @@ static tags = Object.freeze({
 
     #loadBaihu(){
         return this.#createBeast(30, 30, 0, 6000, Element.types.DEATH, "baihu");
-    }
-
-    #loadWendigo(){
-        throw new Error("Wendigo necesita copiar la bestia rival antes de crearse.");
     }
 
     #loadBloodbath(){
