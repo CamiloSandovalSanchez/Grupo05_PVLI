@@ -185,6 +185,15 @@ export default class Beast
         this._lifeObject.changeDefense(value);
     }
 
+    // Métodos que permiten ponerle un valor fijo a la statsin tener que sumarla o restarla
+    setBAttack(value){
+        this._attackObject.setHAttack(value);
+    }
+
+    setBDefense(value){
+        this._lifeObject.setDefense(value);
+    }
+
     // método que devuelve el elemento de la bestia al pentágono
     getBeastattackElem(){
         return this._attackObject.getAttackElement();

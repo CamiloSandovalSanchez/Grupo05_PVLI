@@ -370,4 +370,12 @@ export default class Pentagon extends EventTarget
     changeRotationLock(bool){
         if (typeof bool === "boolean") this.#rotationBlocked = bool;
     }
+
+    invertStats(pos){
+        let aux1 = this.#beasts[i-1].getStats().attack;
+        let aux2 = this.#beasts[i-1].getStats().defense;
+
+        this.#beasts[i-1].setBAttack(aux2);
+        this.#beasts[i-1].setBDefense(aux1);
+    }
 }

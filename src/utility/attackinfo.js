@@ -134,6 +134,13 @@ export default class AttackInfo
         }
     }
 
+    setAttack(value){
+        if (this.#statBlock === false){
+            if (typeof value === "number" && Number.isFinite(value)) this.#damage = value;
+            else throw new TypeError("El argumento introducido en el cambio de ataque no es compatible");
+        }
+    }
+
     // Método para establecer el #attackTarget.
     setAttackTarget(attackTarget)
     {
