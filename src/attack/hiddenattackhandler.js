@@ -1,4 +1,7 @@
-export default class DeafultAttack extends AttackHandler
+import AttackHandler from "./attackhandler.js";
+import AttackInfo from "../utility/attackinfo.js";
+
+export default class HiddenAttack extends AttackHandler
 {
     constructor(attack, attackCooldown)
     {

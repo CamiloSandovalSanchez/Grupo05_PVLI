@@ -45,14 +45,14 @@ export default class encounterScene extends Phaser.Scene {
         this.add.text(40, 90, encuentro.nombre, { fontSize: '22px' });
 
         //BOTON DE VUELTA AL MAPA
-        this.buttonMapa = new MenuButton("Volver al mapa", this, 0.25, 0.8, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
-        this.buttonMapa.setFuncionality('mapScene');
+        //this.buttonMapa = new MenuButton("Volver al mapa", this, 0.25, 0.8, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        //this.buttonMapa.setFuncionality('mapScene');
         //BOTON PARA IR AL COMBATE
-        this.buttonCombate = new MenuButton("SELECCION", this, 0.75, 0.8, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        this.buttonCombate = new MenuButton("SELECCION", this, 0.5, 0.8, 0.36, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.buttonCombate.setFuncionality(null, 
             function(datosButton = datos)
             {
-                console.log(datosButton);
+                //console.log(datosButton);
                 this.scene.scene.start(
                     'proto', 
                     datosButton,
@@ -65,7 +65,7 @@ export default class encounterScene extends Phaser.Scene {
 
     update(t, dt)
     {
-        this.buttonMapa.update(dt);
+        //this.buttonMapa.update(dt);
         this.buttonCombate.update(dt);
     }
 }

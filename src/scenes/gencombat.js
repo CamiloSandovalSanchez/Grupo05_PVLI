@@ -1,17 +1,12 @@
 
 import Pentagon from '../combat/pentagon.js'
-import TeamLeader from '../combat/teamleader.js';
 import SpriteContainer from '../render/spritecontainer.js';
 import RotateButton from '../render/filldisplay/rotatebutton.js';
-import HasHealth from '../health/hashealth.js';
-import AttackHandler from '../attack/attackhandler.js';
-import AttackInfo from '../utility/attackinfo.js';
-import Element from '../utility/element.js';
 import EntityManager from '../managers/entitymanager.js';
 import GameManager from '../managers/gamemanager.js';
-import RivalInfo from '../utility/rivalinfo.js';
 import InventoryData from '../selection/logicinventory/inventorydata.js'; 
-// import MenuButton from '../render/menubutton.js';
+import MenuButton from '../render/menubutton.js';
+import DebugControl from '../managers/debugcontrol.js';
 
 
  export default class genCombat extends Phaser.Scene{
@@ -59,6 +54,7 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
 
         this.InventoryData.getPlayerInfo().changeSceneForBuild(this);//Cambia la escena donde se crean los containers a esta;
         this.InventoryData.getPlayerInfo().buildRivalConfig();//Crea los containers
+        this.InventoryData.aplicarMejorasEquipo();
     
         this.pentagon1 = new Pentagon(
             this.InventoryData.getPlayerInfo().getBeast(0), 
@@ -100,28 +96,28 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
         this.GameManager.startBattle();
         this.events.once('shutdown', () => this.GameManager.freezeBattle());
 
-        // this.backButton = new MenuButton("Back to map", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        this.backButton = new MenuButton("Back to map", this, 0.125, 0.05, 0.25, 0x880099, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         
-        // this.backButton.setFuncionality(
-        //     'mapScene',
-        //     function f2()
-        //     {
-        //         if (datos.encuentro.tipo === 'Combate') {
-        //             // Usa la casilla que envio el mapa. Si falta, recupera la ultima posicion guardada.
-        //             const casillaId = datos.casillaId || this.registry.get('progresoMapa');
-        //             // Vuelve al mapa y le envia el aviso de combate terminado.
-        //             this.scene.scene.start('mapScene', {
-        //                 // Este aviso permite que el mapa conceda XP y muestre la eleccion de bestias.
-        //                 // { casillaId } es una forma corta de guardar la variable con su mismo nombre.
-        //                 combateCompletado: { casillaId }
-        //             });
-        //         // En el caso del jefe vuelve al mapa sin enviar la recompensa normal de combate.
-        //         } else {
-        //             // Abre de nuevo el mapa.
-        //             this.scene.scene.start('mapScene');
-        //         }
-            
-        // });
+        this.backButton.setFuncionality(
+            'mapScene',
+            function ()
+            {
+                if (datos.encuentro.tipo === 'Combate') {
+                    // Usa la casilla que envio el mapa. Si falta, recupera la ultima posicion guardada.
+                    const casillaId = datos.casillaId || this.registry.get('progresoMapa');
+                    // Vuelve al mapa y le envia el aviso de combate terminado.
+                    this.scene.scene.start('mapScene', {
+                        // Este aviso permite que el mapa conceda XP y muestre la eleccion de bestias.
+                        // { casillaId } es una forma corta de guardar la variable con su mismo nombre.
+                        combateCompletado: { casillaId }
+                    });
+                // En el caso del jefe vuelve al mapa sin enviar la recompensa normal de combate.
+                } else {
+                    // Abre de nuevo el mapa.
+                    this.scene.scene.start('mapScene');
+                }
+            }
+        );
         
     }
 
@@ -129,6 +125,8 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
     {
         this.pentagon1.update(dt);
         this.pentagon2.update(dt);
+        this.backButton.update(dt);
+        this.backButton.setVisible(DebugControl.instance.debug())
     }
 
     setSceneRival(rivalinfo){

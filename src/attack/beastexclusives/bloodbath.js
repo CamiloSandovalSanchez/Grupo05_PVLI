@@ -24,7 +24,7 @@ export default class Bloodbath extends AttackHandler
             this._attackInfo.setAttackTarget(attackPosition);
             this.doAttack(this._attackInfo);
         }
-        else{
+        else if(attackPosition >= 4 && attackPosition <= 5){
 
             // Desactivamos que esta bestia pueda atacar al líder
             this._attackInfo.setcanHurtLeader(false);

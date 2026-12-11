@@ -103,6 +103,11 @@ export default class AttackHandler extends EventTarget
         this._attackInfo.addAttack(value);
     }
 
+    // Forma parte de la cadena para poder settear el ataque de la bestia al prefereido
+    setHAttack(value){
+        this._attackInfo.setAttack(value);
+    }
+
     // Método que permite cambiar el objetivo de ataque del attackInfo
     setAttackTarget(target) {
         this._attackInfo.setAttackTarget(target);
@@ -119,6 +124,10 @@ export default class AttackHandler extends EventTarget
     doHeal(heal){
         if (typeof heal === "number") this.dispatchEvent(new CustomEvent("heal", {detail: heal}));
         else console.error("Se ha llamado a doHeal con una posición inválida. Se ignorará la curación");
+    }
+
+    revertAttackStat(){
+        this._attackInfo.revertAttackStat();
     }
 
     // Método a heredar para hacer ataques que ocurran con el evento de rotación de pentágono

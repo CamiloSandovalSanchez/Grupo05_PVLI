@@ -25,6 +25,19 @@ export default class bootScene extends Phaser.Scene{
         this.load.image('apolo', './assets/criaturas/apolo_dios_de_sol_jtr.png');
         this.load.image('hecaton', './assets/criaturas/hecatonquiros_jtr.png');
         this.load.image('medusa', './assets/criaturas/medusa_jtr.png');
+        this.load.image('seth', './assets/criaturas/seth_jtr.png');
+        this.load.image('acelerador', './assets/criaturas/acelerador_jtr.png');
+        this.load.image('kraken', './assets/criaturas/kraken_jtr.png');
+        this.load.image('bloodbath', './assets/criaturas/bloodbath_jtr.png');
+        this.load.image('leondefuego', './assets/criaturas/leon_jtr.png');
+        this.load.image('baihu', './assets/criaturas/baihu_jtr.png');
+        this.load.image('oveja', './assets/criaturas/sheep_jtr.png');
+        this.load.image('taurox', './assets/criaturas/taurox_jtr.png');
+        this.load.image('arbolsabio', './assets/criaturas/arbol_jtr.png');
+        this.load.image('elefante', './assets/criaturas/elefante_jtr.png');
+        this.load.image('fenrir', './assets/criaturas/fenrir_jtr.png');
+        this.load.image('relojero', './assets/criaturas/maestro_jtr.png');
+        this.load.image('hydra', './assets/criaturas/hydra_jtr.png');
         
         //CARTAS
         //reverso cartas por tiers 
@@ -43,6 +56,12 @@ export default class bootScene extends Phaser.Scene{
         this.load.image('c3FIRE', './assets/cartas/carta3_fuego_back.png');
         this.load.image('c3AIR', './assets/cartas/carta3_aire_back.png');
         this.load.image('c3ELECTRIC', './assets/cartas/carta3_electric_back.png');
+        this.load.image('c1DEATH', './assets/cartas/carta_death_back.png');
+        this.load.image('c1LIFE', './assets/cartas/carta_vida_back.png');
+        this.load.image('c2DEATH', './assets/cartas/carta_death_back.png');
+        this.load.image('c2LIFE', './assets/cartas/carta_vida_back.png');
+        this.load.image('c3DEATH', './assets/cartas/carta_death_back.png');
+        this.load.image('c3LIFE', './assets/cartas/carta_vida_back.png');
         this.load.image('cdragbound', './assets/cartas/carta_dragbounds.png');
         //cartas criaturas
         this.load.image('cApolo', './assets/cartas/carta_apolo.png');
@@ -52,9 +71,32 @@ export default class bootScene extends Phaser.Scene{
         this.load.image('cSmokePuff', './assets/cartas/carta_smokepuff.png');
         this.load.image('cLightningSpirit', './assets/cartas/carta_lightspirit.png');
         this.load.image('cLavaSlime', './assets/cartas/carta_lavaslime.png');
+        this.load.image('cKraken', './assets/cartas/carta_kraken.png');
+        this.load.image('cBarcoPirata', './assets/cartas/carta_barco.png');
+        this.load.image('cSeth', './assets/cartas/carta_seth.png');
+        this.load.image('cMedusa', './assets/cartas/carta_medusa.png');
+        this.load.image('cSirena', './assets/cartas/carta_sirena.png');
+        this.load.image('cCerbero', './assets/cartas/carta_cerbero.png');
+        this.load.image('cTorbellino', './assets/cartas/carta_torbellino.png');
+        this.load.image('cHecatonquiros', './assets/cartas/carta_hecan.png');
+        this.load.image('cHada', './assets/cartas/carta_hada.png');
+        this.load.image('cAceleradorDeParticulas', './assets/cartas/carta_acelerador.png');
+        this.load.image('cBloodbath', './assets/cartas/carta_bloodbath.png');
+        this.load.image('cLeonDeFuego', './assets/cartas/carta_leon.png');
+        this.load.image('cFenrir', './assets/cartas/carta_fenrir.png');
+        this.load.image('cArbolSabio', './assets/cartas/carta_arbolsabio.png');
+        this.load.image('cElefanteElectrico', './assets/cartas/carta_elefante.png');
+        this.load.image('cOvejaDePiedra', './assets/cartas/carta_sheep.png');
+        this.load.image('cBaihu', './assets/cartas/carta_baihu.png');
+        this.load.image('cRelojeroMaestro', './assets/cartas/carta_relojero.png');
+        this.load.image('cTaurox', './assets/cartas/carta_taurox.png');
+        this.load.image('cHydra', './assets/cartas/carta_hydra.png');
 
 
         this.load.image('logo', './assets/logo_janitortherotator.png');
+        this.load.image('janitor', './assets/janitor.png');
+        this.load.image('rata', './assets/rata_comecables.png');
+        this.load.image('ratabasic', './assets/rata_comecablesbasic.png');
         this.load.image('janitor', './assets/janitor.png');
         this.load.image('fondo', './assets/fondo_jantherot.png');
         this.load.image('fondoPasillo', './assets/pasillo_jantherot.png');
