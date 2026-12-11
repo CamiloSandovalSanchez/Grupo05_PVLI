@@ -28,6 +28,7 @@ export default class Pentagon extends EventTarget
     #rotationCooldown; // variable float que indica el cooldown entre rotaciones. en s
     #leader = null; // referencia al objeto lider del pentágono
     #rivalPentagon = null; // referencia al pentágono rival. No incluido en la constructora; usar el método SetRivalPentagon().
+    #rotationBlocked = false; // Variable que permiteo no rotar a los pentágonos
 
     #sprite; // sprite del pentágono
     #clockwiseRotationButton;
@@ -158,7 +159,7 @@ export default class Pentagon extends EventTarget
     // Método para rotar el pentágono a la fuerza. No falla.
     forceRotate(direction)
     {
-        if (this.#isRotating) return;
+        if (this.#isRotating || this.#rotationBlocked) return;
         this.#isRotating = true;
         try {
         if (direction) this.#beasts.unshift(this.#beasts.pop());  // si beasts = [A, B, C, D, E], lo cambia a [E, A, B, C, D]
@@ -364,5 +365,9 @@ export default class Pentagon extends EventTarget
         for (let i = 0; i < 5; i++){
             if (this.#beasts[i] !== null && !this.#beasts[i].isDead() && (this.#beasts[i].getBeastattackElem().getType() !== Element.types.WATER)) this.#beasts[i].addAttack(value);
         }
+    }
+
+    changeRotationLock(bool){
+        if (typeof bool === "boolean") this.#rotationBlocked = bool;
     }
 }

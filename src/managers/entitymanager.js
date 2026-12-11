@@ -25,6 +25,12 @@ import Leviathan from '../attack/beastexclusives/leviathan.js';
 import ApoloDiosDelSol from '../attack/beastexclusives/apolodiosdelsol.js';
 import Djinn from '../attack/beastexclusives/djinn.js';
 import HiddenAttack from '../attack/hiddenattackhandler.js';
+import PenetrateAttack from '../attack/penetrationattackhandler.js';
+import VampAttack from '../attack/vampireattackhandler.js';
+import Gaia from '../attack/beastexclusives/gaia.js';
+import Leshen from '../attack/beastexclusives/leshen.js';
+import AceleradorDeParticulas from '../attack/beastexclusives/particleacc.js';
+import Aracne from '../attack/beastexclusives/aracne.js';
 
 
 export default class EntityManager
@@ -441,7 +447,7 @@ static tags = Object.freeze({
     }
 
     #loadMedusa(){
-        return this.#createBeast(40, 0, 0, 15000, Element.types.EARTH, "medusa", 0.8);
+        return this.#createBeast(40, 0, 0, 15000, Element.types.EARTH, "medusa", 0.8, undefined, AttackInfo.attackTypes.DEATH_TOUCH);
     }
 
     #loadGargolaDePiedra(){
@@ -471,11 +477,11 @@ static tags = Object.freeze({
     }
 
     #loadAceleradorDeParticulas(){
-        return this.#createBeast(90, 5, 0, 8000, Element.types.ELECTRIC, "acelerador");
+        return this.#createBeast(90, 5, 0, 8000, Element.types.ELECTRIC, "acelerador", undefined, AceleradorDeParticulas);
     }
 
     #loadElefanteElectrico(){
-        return this.#createBeast(140, 20, 0, 15000, Element.types.ELECTRIC, "elefante");
+        return this.#createBeast(140, 20, 0, 15000, Element.types.ELECTRIC, "elefante", undefined, PenetrateAttack);
     }
 
     #loadSeth(){
@@ -491,7 +497,7 @@ static tags = Object.freeze({
     }
 
     #loadFenrir(){
-        return this.#createBeast(80, 30, 0, 6000, Element.types.ELECTRIC, "fenrir");
+        return this.#createBeast(80, 30, 0, 6000, Element.types.ELECTRIC, "fenrir", undefined, undefined, undefined, undefined, Taurox);
     }
 
     #loadBestiaEnredadera(){
@@ -503,11 +509,11 @@ static tags = Object.freeze({
     }
 
     #loadGaia(){
-        return this.#createBeast(70, 0, 0, null, Element.types.LIFE, "gaia");
+        return this.#createBeast(70, 0, 0, 15000, Element.types.LIFE, "gaia", undefined ,HiddenAttack, undefined, false ,Gaia);
     }
 
     #loadLeshen(){
-        return this.#createBeast(75, 20, 5, 10000, Element.types.LIFE, "leshen");
+        return this.#createBeast(75, 20, 5, 10000, Element.types.LIFE, "leshen", undefined, undefined, undefined, undefined, Leshen);
     }
 
     #loadNinfa(){
@@ -515,7 +521,7 @@ static tags = Object.freeze({
     }
 
     #loadAracne(){
-        return this.#createBeast(100, 20, 0, 10000, Element.types.DEATH, "aracne");
+        return this.#createBeast(100, 20, 0, 10000, Element.types.DEATH, "aracne", undefined, undefined, undefined, undefined, Aracne);
     }
 
     #loadHades(){
@@ -523,7 +529,7 @@ static tags = Object.freeze({
     }
 
     #loadBaihu(){
-        return this.#createBeast(30, 30, 0, 6000, Element.types.DEATH, "baihu");
+        return this.#createBeast(30, 30, 0, 6000, Element.types.DEATH, "baihu", undefined, VampAttack);
     }
 
     #loadBloodbath(){
