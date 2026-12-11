@@ -52,7 +52,7 @@ export default class Pentagon extends EventTarget
     // Método para establecer a un lider en el pentágono.
     setLeader(leader)
     {
-        console.log(leader);
+        //console.log(leader);
         if (leader instanceof TeamLeader)
         {
             this.#leader = leader;
@@ -65,7 +65,7 @@ export default class Pentagon extends EventTarget
     // Método para establecer a una bestia en el pentágono.
     setBeast(beast, index)
     {
-        console.log(beast, index)
+        //console.log(beast, index)
         if (beast instanceof Beast)
         {
             this.#beasts[index] = beast;

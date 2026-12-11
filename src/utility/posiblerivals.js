@@ -40,7 +40,7 @@ constructor(scene){
             [new RivalInfo(scene, 3, "Rata1", "Seth", "AceleradorDeParticulas", "ElefanteElectrico", "RelojeroMaestro", "Chispas"), true],
            // [new RivalInfo(scene, 3, "T3Enemy2", "Aracne", "Wendigo", "Grifo", "Gaia", "Ninfa"), true],
             [new RivalInfo(scene, 3, "Rata2", "Aracne", "Seth", "Grifo", "Gaia", "Ninfa"), true],
-            [new RivalInfo(scene, 3, "Rata1", "Torbellino", "Arcangel", "Pegaso", "Hada", "AveFenix"), true],
+            [new RivalInfo(scene, 3, "Rata1", "Torbellino", "Arcangel", "Pegaso", "Hada", "LeonDeFuego"), true],
             [new RivalInfo(scene, 3, "Rata2", "Leshen", "Hades", "Hydra", "Bloodbath", "Ninfa"), true],
             [new RivalInfo(scene, 3, "Rata1", "Leviathan", "Kraken", "Sirena", "BarcoPirata", "OraculoDeLasMareas"), true]
 

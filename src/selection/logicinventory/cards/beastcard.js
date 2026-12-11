@@ -11,7 +11,6 @@ export default class BeastCard extends SpriteContainer
     constructor(scene, x, y, scale, texture, frame, bst, tier){
         
         super(scene, x, y, scale, 'cdragbound', null);
-        console.log(x + " " + y);
 
         this.#tier = tier;
         this.beast = bst;

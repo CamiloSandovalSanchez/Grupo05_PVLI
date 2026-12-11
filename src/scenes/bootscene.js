@@ -36,6 +36,8 @@ export default class bootScene extends Phaser.Scene{
         this.load.image('arbolsabio', './assets/criaturas/arbol_jtr.png');
         this.load.image('elefante', './assets/criaturas/elefante_jtr.png');
         this.load.image('fenrir', './assets/criaturas/fenrir_jtr.png');
+        this.load.image('relojero', './assets/criaturas/maestro_jtr.png');
+        this.load.image('hydra', './assets/criaturas/hydra_jtr.png');
         
         //CARTAS
         //reverso cartas por tiers 
@@ -85,6 +87,10 @@ export default class bootScene extends Phaser.Scene{
         this.load.image('cArbolSabio', './assets/cartas/carta_arbolsabio.png');
         this.load.image('cElefanteElectrico', './assets/cartas/carta_elefante.png');
         this.load.image('cOvejaDePiedra', './assets/cartas/carta_sheep.png');
+        this.load.image('cBaihu', './assets/cartas/carta_baihu.png');
+        this.load.image('cRelojeroMaestro', './assets/cartas/carta_relojero.png');
+        this.load.image('cTaurox', './assets/cartas/carta_taurox.png');
+        this.load.image('cHydra', './assets/cartas/carta_hydra.png');
 
 
         this.load.image('logo', './assets/logo_janitortherotator.png');

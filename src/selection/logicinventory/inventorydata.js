@@ -110,7 +110,7 @@ export default class InventoryData
         //Apolo: [130,40,0,12,false,3,false],
         //Cerbero: [75,10,0,4,true,1,false], 
         ElHorno: [55,25,0,5,true,2,false],
-        AveFenix: [55,25,0,5,true,1,false],
+        //AveFenix: [55,25,0,5,true,1,false],
         LeonDeFuego: [55,25,0,5,true,2,false],
         Taurox: [55,25,0,5,true,3,false],
         Ifrit: [55,25,0,5,true,2,false],
@@ -169,7 +169,7 @@ export default class InventoryData
         Aracne: [55,25,0,5,true,3,false],
         Hades: [55,25,0,5,true,3,false],
         Baihu: [55,25,0,5,true,1,false],
-        Wendigo: [55,25,0,5,true,3,false],
+        //Wendigo: [55,25,0,5,true,3,false],
         Bloodbath: [80,1,0,3.5,false,InventoryData.tiers.Bloodbath,false]
     };
     static INVERSEtags = Object.freeze([
@@ -183,7 +183,7 @@ export default class InventoryData
         "SmokePuff", "Hada", "Torbellino", "Grifo", "Djinn",
         "Pegaso", "Arcangel", "Querubin",
         //FUEGO: 3,
-        "LavaSlime", "Apolo", "Cerbero",  "ElHorno", "AveFenix",
+        "LavaSlime", "Apolo", "Cerbero",  "ElHorno",
         "LeonDeFuego", "Taurox", "Ifrit",
         //TIERRA: 4,
         "Golem", "Atlas", "Hecatonquiros", "Medusa", "OvejaDePiedra",
@@ -191,7 +191,7 @@ export default class InventoryData
         //VIDA: 5,
         "BestiaEnredadera", "ArbolSabio", "Gaia", "Leshen", "Ninfa",
         //MUERTE: 6,
-        "Aracne", "Hades", "Baihu", "Wendigo", "Bloodbath"
+        "Aracne", "Hades", "Baihu", "Bloodbath"
     ]);
     
     // Las exceciones ya son controladas a la hora de tratar de crear una bestia asi que no son necesarias en este manager
@@ -291,7 +291,6 @@ export default class InventoryData
     }
     addBeastInventory(bstName, nivelMejora)
     {
-        console.log(bstName)
         let index = Element.types[EntityManager.tags[bstName][1]];
         this.beastInventory[index].set(bstName, [nivelMejora, InventoryData.tags[bstName]]);
         InventoryData.tags[bstName][6] = true;
@@ -301,7 +300,7 @@ export default class InventoryData
     addEveryBeast()
     {
         InventoryData.INVERSEtags.forEach(beastName => { 
-            console.log(beastName)
+            //console.log(beastName)
             let index = Element.types[EntityManager.tags[beastName][1]];
             this.beastInventory[index].set(beastName, ["bleh", InventoryData.tags[beastName]]);
             InventoryData.tags[beastName][6] = true;
@@ -355,7 +354,6 @@ export default class InventoryData
                 xOfst = 0;
                 ++yOfst;
 
-                console.log(this.beastInventory[i]);
             }
 
         return InventContainer;

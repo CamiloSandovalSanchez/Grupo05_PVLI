@@ -23,7 +23,6 @@ export default class DebugControl{
         
         DebugControl.instance = this;
         this.#debugOn = false;
-        //this.invent = new InventoryData(Scene)
 
         this.t = this.#scene.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.T);
         this.o = this.#scene.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.O);
@@ -49,7 +48,6 @@ export default class DebugControl{
                 this.boolsTONI[3] = false;
             }
         });
-        console.log(this)
     }
 
 

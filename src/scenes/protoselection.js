@@ -55,7 +55,7 @@ export default class ProtoSelection extends Phaser.Scene{
                 this.invent.getPlayerInfo().getBeast(i).getSpriteObj().setPosition(-10000, -10000);
             }
         this.invent.getPlayerInfo().getLeader().getSpriteObj().setVisible(false);
-        console.log(this.combatRival)
+        //console.log(this.combatRival)
 
         
         this.bgRect1 = this.add.rectangle( 0, 0, 800, 600, 0x560064, 1).setOrigin(0,0);
@@ -125,7 +125,7 @@ export default class ProtoSelection extends Phaser.Scene{
         this.rivalBeastPos = [];
         for (var i = 0; i < 5; ++i)
             {
-                console.log(this.combatRival.getBeast(i))
+                //console.log(this.combatRival.getBeast(i))
                 let texture = this.combatRival.getBeast(i).getSprite();
 
                 let angle = Phaser.Math.DegToRad(180 + 72*(i-1));
@@ -146,7 +146,7 @@ export default class ProtoSelection extends Phaser.Scene{
                     return;
                 }
                 this.scene.avisoEquipo.setText('');
-                console.log(datosButton);
+                //console.log(datosButton);
                 this.scene.scene.start(
                     'genCombat', 
                     datosButton,

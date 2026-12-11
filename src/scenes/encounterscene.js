@@ -52,7 +52,7 @@ export default class encounterScene extends Phaser.Scene {
         this.buttonCombate.setFuncionality(null, 
             function(datosButton = datos)
             {
-                console.log(datosButton);
+                //console.log(datosButton);
                 this.scene.scene.start(
                     'proto', 
                     datosButton,

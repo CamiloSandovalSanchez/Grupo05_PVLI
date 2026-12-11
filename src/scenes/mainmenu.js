@@ -9,17 +9,15 @@ import DebugControl from '../managers/debugcontrol.js';
     constructor()
     {
         super({key: 'mainmenu'});
-
     }
 
     preload()
     {
-        
 	}
 
     create()
     {
-        this.DebugControl = new DebugControl(this);
+        new DebugControl(this);
         this.createAnims();
 
         const datosPartida = [

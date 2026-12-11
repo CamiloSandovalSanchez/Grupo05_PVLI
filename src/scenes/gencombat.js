@@ -34,7 +34,6 @@ import DebugControl from '../managers/debugcontrol.js';
         this.EntityManager = new EntityManager(this);
         this.GameManager = new GameManager(this);
         this.InventoryData = new InventoryData(this);
-        this.DebugControl = new DebugControl(this);
 
         this.setSceneRival(datos.encuentro.rivalInfo);//INICIALIZA LA VARIABLE DE RIVALINFO
         
@@ -127,7 +126,7 @@ import DebugControl from '../managers/debugcontrol.js';
         this.pentagon1.update(dt);
         this.pentagon2.update(dt);
         this.backButton.update(dt);
-        this.backButton.setVisible(true)
+        this.backButton.setVisible(DebugControl.instance.debug())
     }
 
     setSceneRival(rivalinfo){

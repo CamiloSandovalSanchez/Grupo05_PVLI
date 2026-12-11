@@ -17,7 +17,6 @@ import DebugControl from '../managers/debugcontrol.js';
 
     create()
     {
-        this.DebugControl = new DebugControl(this);
         this.InventoryData = new InventoryData(this);
 
         this.add.rectangle( 0, 0, 800, 600, 0x320045, 1).setOrigin(0,0);
@@ -27,7 +26,7 @@ import DebugControl from '../managers/debugcontrol.js';
         charImage.setFlipX(true);
         charImage.setInteractive({useHandCursor: true});
         charImage.on("pointerdown", () => {
-            if (this.DebugControl.debug()){console.log(this.DebugControl); this.InventoryData.addEveryBeast();};
+            if (DebugControl.instance.debug()){console.log(); this.InventoryData.addEveryBeast();};
         })
 
         var title = this.add.text(100, 80,"Créditos", {fontFamily: 'Georgia, "Times New Roman", Times, serif'});

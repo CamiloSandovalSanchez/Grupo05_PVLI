@@ -146,7 +146,7 @@ export default class mapScene extends Phaser.Scene{
             salidas
         }));
 
-        console.log("casillas hechas");
+        //console.log("casillas hechas");
     
         // Recupera los encuentros ya sorteados
         let encuentrosDelMapa = this.registry.get('encuentrosMapa1');
@@ -329,7 +329,7 @@ export default class mapScene extends Phaser.Scene{
             panelX + 12, panelY + 40, 196, 12, 0xaa44ff
         ).setOrigin(0, 0).setScrollFactor(0).setDepth(12);
 
-        console.log("quedan metodos");
+        //console.log("quedan metodos");
         // Actualiza el texto y la barra con los valores guardados.
         this.actualizarInterfazAura();
         // Si acabamos de volver de una batalla, concede su XP y prepara la eleccion de bestia.
@@ -718,7 +718,7 @@ export default class mapScene extends Phaser.Scene{
             // Falta conectarlos con el inventario real de combate
             this.bestias = [bestia];
             this.registry.set('bestiasRecompensadas', this.bestias);
-            console.log(this.bestias[0])
+            //console.log(this.bestias[0])
             this.invent.addBeastInventory(this.bestias[0].nombre);
 
             // Esta rama gestiona la bestia extra por alcanzar el nivel 5
@@ -765,7 +765,7 @@ export default class mapScene extends Phaser.Scene{
             // Al llegar al nivel 5 deja pendiente la seleccion extra de Tier 3
             if (aura.nivel === 5) {
                 aura.seleccionTier3Pendiente = true;
-                console.log('Tienes pendiente elegir una bestia de Tier 3');
+                //console.log('Tienes pendiente elegir una bestia de Tier 3');
             }
 
             experienciaNecesaria = 25 + aura.nivel * 25;
@@ -780,14 +780,14 @@ export default class mapScene extends Phaser.Scene{
         this.actualizarInterfazAura();
 
         // Al llegar al nivel 5 deja pendiente la seleccion extra de Tier 3
-        if (aura.nivel === 5) {
+        /*if (aura.nivel === 5) {
             console.log('Nivel 5: nivel maximo alcanzado');
         } else {
             console.log(
                 'Nivel: ' + aura.nivel +
                 ' | XP: ' + aura.experiencia + '/' + experienciaNecesaria
             );
-        }
+        }*/
     }
 
     

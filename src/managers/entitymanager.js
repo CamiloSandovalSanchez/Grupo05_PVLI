@@ -54,6 +54,7 @@ static tags = Object.freeze({
     Cerbero: [10, "FIRE"],
     ElHorno: [11, "FIRE"],
     LeonDeFuego: [12, "FIRE"],
+    //AveFenix: [56, "FIRE"],
     Taurox: [13, "FIRE"],
     Ifrit: [14, "FIRE"],
     Apolo: [15, "FIRE"],
@@ -95,7 +96,7 @@ static tags = Object.freeze({
     Aracne: [45, "DEATH"],
     Hades: [46, "DEATH"],
     Baihu: [47, "DEATH"],
-    Wendigo: [55, "DEATH"],
+    //Wendigo: [55, "DEATH"],
     Bloodbath: [48, "DEATH"],
 
     Janitor: 49,
@@ -179,7 +180,8 @@ static tags = Object.freeze({
     {
         case EntityManager.tags.LavaSlime[0]: return this.#loadLavaSlime();
         case EntityManager.tags.Cerbero[0]: return this.#loadCerbero();
-        case EntityManager.tags.ElHorno[0]: return this.#loadElHorno();;
+        case EntityManager.tags.ElHorno[0]: return this.#loadElHorno();
+        //case EntityManager.tags.AveFenix[0]: return this.#loadLeonDeFuego();
         case EntityManager.tags.LeonDeFuego[0]: return this.#loadLeonDeFuego();
         case EntityManager.tags.Taurox[0]: return this.#loadTaurox();
         case EntityManager.tags.Ifrit[0]: return this.#loadIfrit();
@@ -256,6 +258,7 @@ static tags = Object.freeze({
         case EntityManager.tags.Aracne[0]: return this.#loadAracne();
         case EntityManager.tags.Hades[0]: return this.#loadHades();
         case EntityManager.tags.Baihu[0]: return this.#loadBaihu();
+        //case EntityManager.tags.Wendigo[0]: return this.#loadBaihu();
         case EntityManager.tags.Bloodbath[0]: return this.#loadBloodbath();
         default: throw new Error("No se ha encontrado la bestia de muerte.");
     }
@@ -388,7 +391,7 @@ static tags = Object.freeze({
     }
 
     #loadGrifo(){
-        return this.#createBeast(90, 10, 0, 10000, Element.types.AIR, "grifo", undefined, AttackInfo.attackTypes.DIRECT);
+        return this.#createBeast(90, 10, 0, 10000, Element.types.AIR, "grifo", 1, undefined, AttackInfo.attackTypes.DIRECT);
     }
 
     #loadDjinn(){
