@@ -1,6 +1,7 @@
 import menuButton from '../render/menubutton.js';
 import BeastCard from '../selection/logicinventory/cards/beastcard.js';
 import InventoryData from '../selection/logicinventory/inventorydata.js';
+import DebugControl from '../managers/debugcontrol.js';
 
 
  export default class mainmenu extends Phaser.Scene{
@@ -18,6 +19,7 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
 
     create()
     {
+        this.DebugControl = new DebugControl(this);
         this.createAnims();
 
         const datosPartida = [
@@ -40,13 +42,13 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
         this.logoImage.setScale(0.5);
 
 
-        this.startButton = new menuButton("START", this, 0.5, 0.6, 0.4, 0xff00ff, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
-        this.startButton.setFuncionality('combatScene');
+        //this.startButton = new menuButton("START", this, 0.5, 0.6, 0.4, 0xff00ff, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        //this.startButton.setFuncionality('combatScene');
 
-        this.mapButton = new menuButton("MAP", this, 0.5, 0.75, 0.4, 0xcd00cd, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        this.mapButton = new menuButton("MAP", this, 0.5, 0.64, 0.4, 0xcd00cd, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.mapButton.setFuncionality('mapScene');
 
-        this.creditButton = new menuButton("CREDITOS", this, 0.5, 0.9, 0.4, 0xaa00bb, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
+        this.creditButton = new menuButton("CREDITOS", this, 0.5, 0.8, 0.4, 0xaa00bb, {fontFamily: 'Georgia, "Times New Roman", Times, serif'});
         this.creditButton.setFuncionality('creditScene');
     
         
@@ -59,7 +61,7 @@ import InventoryData from '../selection/logicinventory/inventorydata.js';
 
     update(t, dt)
     {
-        this.startButton.update(dt);
+        //this.startButton.update(dt);
         this.mapButton.update(dt);
         this.creditButton.update(dt);
         //this.inventoryAct.y--;

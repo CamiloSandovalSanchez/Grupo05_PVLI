@@ -34,6 +34,7 @@ export default class ProtoSelection extends Phaser.Scene{
     {
         new GameManager(this)
         new EntityManager(this);
+        this.invent = new InventoryData(this);
 
         this.datosCombate = datos;
         this.setSceneRival(datos.encuentro.rivalInfo);//INICIALIZA LA VARIABLE DE RIVALINFO
@@ -46,12 +47,19 @@ export default class ProtoSelection extends Phaser.Scene{
                 this.combatRival.getBeast(i).getSpriteObj().setVisible(false);
             }
         this.combatRival.getLeader().getSpriteObj().setVisible(false);
+        this.invent.getPlayerInfo().changeSceneForBuild(this);//Cambia la escena donde se crean los containers a esta;
+        this.invent.getPlayerInfo().buildRivalConfig();//Crea los containers
+        for (var i = 0; i < 5; ++i)
+            {
+                this.invent.getPlayerInfo().getBeast(i).getSpriteObj().setVisible(false);
+                this.invent.getPlayerInfo().getBeast(i).getSpriteObj().setPosition(-10000, -10000);
+            }
+        this.invent.getPlayerInfo().getLeader().getSpriteObj().setVisible(false);
         console.log(this.combatRival)
 
         
         this.bgRect1 = this.add.rectangle( 0, 0, 800, 600, 0x560064, 1).setOrigin(0,0);
 
-        this.invent = new InventoryData(this);
         this.inventoryAct = new Inventory(this, 100, 0, 'start', 0, 'elementIcons', 5, 50);
         this.inventoryAct.showcaseBeasts(0.12,0.4,0.64);
 
@@ -94,8 +102,16 @@ export default class ProtoSelection extends Phaser.Scene{
                 this.scene.getSelectorCounter().setText(" " + selector.getTargetPosition() + " ");
             }
         );
-        
         this.beastSprite = [null, null, null, null, null];
+        for (var i = 0; i < 5; ++i)
+            {
+                let texture = this.invent.getPlayerInfo().getBeast(i).getSprite();
+                let angle = Phaser.Math.DegToRad( 72*(i-1));
+                this.beastSprite[i] = new SpriteContainer(this, this.selector.xObj, this.selector.yObj, 0.69, texture, null);
+                this.beastSprite[i].x += 90*Math.cos(angle);
+                this.beastSprite[i].y += 90*Math.sin(angle);
+                this.invent.getPlayerInfo().getBeast(i).destroy();
+            }
         this.beastPos = [];
         for (var i = 0; i < 5; ++i)
             {

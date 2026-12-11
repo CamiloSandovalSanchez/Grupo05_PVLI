@@ -45,11 +45,12 @@ export default class RivalInfo
     buildBeastForPos(n){
         this.EntityManager = new EntityManager(this.sceneForBuild);
         
-        return this.beastList[n] = this.EntityManager.spawnBeast(
+        this.beastList[n] = this.EntityManager.spawnBeast(
             new Element(Element.types[EntityManager.tags[this.names[n+1]][1]]), 
             EntityManager.tags[this.names[n+1]]
         );
 
+        return this.beastList[n];
         //console.log(this.leader);
     }
     

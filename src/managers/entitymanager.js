@@ -92,23 +92,8 @@ static tags = Object.freeze({
 
     Janitor: 51,
 
-    T1Enemy1: 52,
-    T1Enemy2: 53,
-    T1Enemy3: 54,
-    T1Enemy4: 55,
-    T1Enemy5: 56,
-    T1Enemy6: 57,
-
-    T2Enemy1: 58,
-    T2Enemy2: 59,
-    T2Enemy3: 60,
-    T2Enemy4: 61,
-
-    T3Enemy1: 62,
-    T3Enemy2: 63,
-    T3Enemy3: 64,
-    T3Enemy4: 65,
-    T3Enemy5: 66
+    Rata1: 52,
+    Rata2: 53
 });
     
     // Las exceciones ya son controladas a la hora de tratar de crear una bestia asi que no son necesarias en este manager
@@ -129,26 +114,9 @@ static tags = Object.freeze({
 
     spawnLeader(tag){
         switch(tag){
-            case (EntityManager.tags.Janitor): return this.#loadJanitor();
-            
-            case (EntityManager.tags.T1Enemy1): return this.#loadEnemy();
-            case (EntityManager.tags.T1Enemy2): return this.#loadEnemy();
-            case (EntityManager.tags.T1Enemy3): return this.#loadEnemy();
-            case (EntityManager.tags.T1Enemy4): return this.#loadEnemy();
-            case (EntityManager.tags.T1Enemy5): return this.#loadEnemy();
-            case (EntityManager.tags.T1Enemy6): return this.#loadEnemy();
-            
-            case (EntityManager.tags.T2Enemy1): return this.#loadEnemy();
-            case (EntityManager.tags.T2Enemy2): return this.#loadEnemy();
-            case (EntityManager.tags.T2Enemy3): return this.#loadEnemy();
-            case (EntityManager.tags.T2Enemy4): return this.#loadEnemy();
-
-            case (EntityManager.tags.T3Enemy1): return this.#loadEnemy();
-            case (EntityManager.tags.T3Enemy2): return this.#loadEnemy();
-            case (EntityManager.tags.T3Enemy3): return this.#loadEnemy();
-            case (EntityManager.tags.T3Enemy4): return this.#loadEnemy();
-            case (EntityManager.tags.T3Enemy5): return this.#loadEnemy();
-            default: return this.#loadEnemy();
+            case (EntityManager.tags.Janitor): return this.#loadJanitor();  
+            case (EntityManager.tags.Rata1): return this.#loadRata();
+            case (EntityManager.tags.Rata2): return this.#loadRataBasic();
         }
     }
 
@@ -302,13 +270,23 @@ static tags = Object.freeze({
         );
     }
 
-    #loadEnemy(){
+    #loadRata(){
         let elementLeader = new Element(Element.types.NEUTRAL);
         return new TeamLeader(
             false,
             new HasHealth(50, 0, elementLeader),
             new DefaultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementLeader), 5000),
-            new SpriteContainer(this.#scene, 0.2, 0, 0.8, 'janitor', 0),
+            new SpriteContainer(this.#scene, 0.2, 0, 0.8, 'rata', 0),
+            new HealthBar(this.#scene, 15, 100, 'healthbarBG', 0, 'healthbarFILL', 0, 50, 50)
+        );
+    }
+    #loadRataBasic(){
+        let elementLeader = new Element(Element.types.NEUTRAL);
+        return new TeamLeader(
+            false,
+            new HasHealth(50, 0, elementLeader),
+            new DefaultAttack(new AttackInfo(0, AttackInfo.attackTypes.NORMAL, elementLeader), 5000),
+            new SpriteContainer(this.#scene, 0.2, 0, 0.8, 'ratabasic', 0),
             new HealthBar(this.#scene, 15, 100, 'healthbarBG', 0, 'healthbarFILL', 0, 50, 50)
         );
     }

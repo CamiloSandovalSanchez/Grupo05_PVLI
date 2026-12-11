@@ -66,6 +66,8 @@ export default class PentagonSelector extends DropZone
                 InventoryData.tags[infoObject.beastName][5]
             );
             infoObject.object.goBackAfterDrop();
+
+            beast.destroy();
         }
         // else if (infoObject.object instanceof DraggableEquipmentCard) // carta de equipamiento
     }

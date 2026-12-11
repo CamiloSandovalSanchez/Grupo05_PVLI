@@ -560,22 +560,7 @@ export default class mapScene extends Phaser.Scene{
     // Con null se sortea el tier de cada una. Si recibe 3, todas seran de Tier 3
     // Otra vez, nos faltan las bestias reales
     sortearBestias(tierFijo = null) {
-        // Catalogo provisional hasta que las bestias reales tengan tiers
-        // Hay tres bestias provisionales de cada tier, suficientes aunque los tres sorteos den el mismo tier
-        const disponibles = [
-            { id: 'bestiaT11', nombre: 'AquaBlob', tier: 1 },
-            { id: 'bestiaT12', nombre: 'SmokePuff', tier: 1 },
-            { id: 'bestiaT13', nombre: 'LavaSlime', tier: 1 },
-            { id: 'bestiaT14', nombre: 'Golem', tier: 1 },
-            { id: 'bestiaT15', nombre: 'LightningSpirit', tier: 1 },
-            { id: 'bestiaT16', nombre: 'LavaSlime', tier: 1 },
-            { id: 'bestiaT2A', nombre: 'Atlas', tier: 2 },
-            { id: 'bestiaT2B', nombre: 'Bestia T2 B', tier: 2 },
-            { id: 'bestiaT2C', nombre: 'BarcoPirata', tier: 2 },
-            { id: 'bestiaT3A', nombre: 'Seth', tier: 3 },
-            { id: 'bestiaT3B', nombre: 'BloodBath', tier: 3 },
-            { id: 'bestiaT3C', nombre: 'Apolo', tier: 3 }
-        ];
+        
         // Empieza una lista vacia donde guardaremos las tres opciones que se mostraran
         const opciones = [];
 
@@ -587,10 +572,6 @@ export default class mapScene extends Phaser.Scene{
             if (tier === null) {
                 tier = this.sortearTierRecompensa();
             }
-
-            // Conserva solo las bestias del tier que acaba de salir.
-            const candidatas = disponibles.filter(bestia => bestia.tier === tier);
-            // Elige una posicion aleatoria dentro de las candidatas
 
             let i = 0;
             let indice = 0;
