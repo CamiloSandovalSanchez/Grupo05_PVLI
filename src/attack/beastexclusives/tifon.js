@@ -13,8 +13,8 @@ export default class Tifon extends Beast
         if (this._position >= 1 && this._position <= 3 && !this.#inversionApplied){
             for (let i = 0; i < 5; i++){
                 this._pentagon.invertStats(i+1)
-                this.#inversionApplied = true;
             }
+            this.#inversionApplied = true;
         }
     }
 
@@ -22,14 +22,14 @@ export default class Tifon extends Beast
         if (this._position >= 1 && this._position <= 3 && !this.#inversionApplied){
             for (let i = 0; i < 5; i++){
                 this._pentagon.invertStats(i+1)
-                this.#inversionApplied = true;
             }
+            this.#inversionApplied = true;
         }
         else if (this._position >= 4 && this._position <= 5 && this.#inversionApplied){
             for (let i = 0; i < 5; i++){
                 this._pentagon.invertStats(i+1)
-                this.#inversionApplied = false;
             }
+            this.#inversionApplied = false;
         }
     }
 
@@ -37,8 +37,8 @@ export default class Tifon extends Beast
         if (this.#inversionApplied){
             for (let i = 0; i < 5; i++){
                 this._pentagon.invertStats(i+1)
-                this.#inversionApplied = false;
             }
+            this.#inversionApplied = false;
         }
         
         super.onDeath(event);
