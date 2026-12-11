@@ -31,6 +31,7 @@ import Gaia from '../attack/beastexclusives/gaia.js';
 import Leshen from '../attack/beastexclusives/leshen.js';
 import AceleradorDeParticulas from '../attack/beastexclusives/particleacc.js';
 import Aracne from '../attack/beastexclusives/aracne.js';
+import Tifon from '../attack/beastexclusives/tifon.js';
 
 
 export default class EntityManager
@@ -449,7 +450,7 @@ static tags = Object.freeze({
     }
 
     #loadTifon(){
-        return this.#createBeast(100, 5, 25, 10000, Element.types.EARTH, "tifon");
+        return this.#createBeast(100, 5, 25, 10000, Element.types.EARTH, "tifon", undefined, undefined, undefined, undefined, Tifon);
     }
 
     #loadLightningSpirit(){

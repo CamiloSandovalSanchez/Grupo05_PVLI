@@ -103,6 +103,11 @@ export default class AttackHandler extends EventTarget
         this._attackInfo.addAttack(value);
     }
 
+    // Forma parte de la cadena para poder settear el ataque de la bestia al prefereido
+    setHAttack(value){
+        this._attackInfo.setAttack(value);
+    }
+
     // Método que permite cambiar el objetivo de ataque del attackInfo
     setAttackTarget(target) {
         this._attackInfo.setAttackTarget(target);
